@@ -1,0 +1,1517 @@
+TURKSPELL BENCHMARK DROPS REPORT
+===============================
+
+================================================================================
+TEST SET: Turkspell Benchmark V1 (TDK-only)
+================================================================================
+
+--- Error Detection Precision (%) Drops (False Positives: 0 words) ---
+Correct words that were incorrectly flagged as misspelled:
+
+--- Error Detection Recall (%) Drops (False Negatives: 314 words) ---
+Misspelled words that were not flagged as misspelled:
+  - Input: '5abağınızın' | Expected (Gold): 'tabağınızın'
+  - Input: '5adabileceği' | Expected (Gold): 'tadabileceği'
+  - Input: '6aramayabilirler' | Expected (Gold): 'yaramayabilirler'
+  - Input: '6eknedekileri' | Expected (Gold): 'teknedekileri'
+  - Input: '6oktan' | Expected (Gold): 'Yoktan'
+  - Input: '6uhafliklari' | Expected (Gold): 'TUHAFLIKLARI'
+  - Input: '6ığınlarındaki' | Expected (Gold): 'yığınlarındaki'
+  - Input: 'Ademci' | Expected (Gold): 'Âdemci'
+  - Input: 'Celali' | Expected (Gold): 'Celâli'
+  - Input: 'Celalilik' | Expected (Gold): 'Celâlilik'
+  - Input: 'Ceylanpınar' | Expected (Gold): 'Ceylânpınar'
+  - Input: 'Computer' | Expected (Gold): ''
+  - Input: 'Egilim' | Expected (Gold): 'Eğilim'
+  - Input: 'Elazığlılık' | Expected (Gold): 'Elâzığlılık'
+  - Input: 'Mağribi' | Expected (Gold): 'Mağribî'
+  - Input: 'Misakımilli' | Expected (Gold): 'Misakımillî'
+  - Input: 'Muhammedi' | Expected (Gold): 'Muhammedî'
+  - Input: 'Sek' | Expected (Gold): 'Şek'
+  - Input: 'Total' | Expected (Gold): ''
+  - Input: 'Turunun' | Expected (Gold): 'Türünün'
+  - Input: 'Yasanan' | Expected (Gold): 'Yaşanan'
+  - Input: 'a5ttırıcılardan' | Expected (Gold): 'arttırıcılardan'
+  - Input: 'aciz' | Expected (Gold): 'âciz'
+  - Input: 'acizleşebilme' | Expected (Gold): 'âcizleşebilme'
+  - Input: 'acizlik' | Expected (Gold): 'âcizlik'
+  - Input: 'adem' | Expected (Gold): 'âdem'
+  - Input: 'ademiyet' | Expected (Gold): 'âdemiyet'
+  - Input: 'adet' | Expected (Gold): 'âdet'
+  - Input: 'aglarla' | Expected (Gold): 'ağlarla'
+  - Input: 'akrabala5ınızda' | Expected (Gold): 'akrabalarınızda'
+  - Input: 'alem' | Expected (Gold): 'âlem'
+  - Input: 'alemşümullük' | Expected (Gold): 'âlemşümullük'
+  - Input: 'alimlik' | Expected (Gold): 'âlimlik'
+  - Input: 'aliyyülala' | Expected (Gold): 'aliyyülâlâ'
+  - Input: 'amalık' | Expected (Gold): 'âmâlık'
+  - Input: 'amin' | Expected (Gold): 'âmin'
+  - Input: 'aq7ascope' | Expected (Gold): 'Aquascope'
+  - Input: 'arasındakile4e' | Expected (Gold): 'arasındakilere'
+  - Input: 'araz' | Expected (Gold): 'âraz'
+  - Input: 'arzuhalci' | Expected (Gold): 'arzuhâlci'
+  - Input: 'arzuhalcilik' | Expected (Gold): 'arzuhâlcilik'
+  - Input: 'askerileşme' | Expected (Gold): 'askerîleşme'
+  - Input: 'askerileşmek' | Expected (Gold): 'askerîleşmek'
+  - Input: 'askerileştirilme' | Expected (Gold): 'askerîleştirilme'
+  - Input: 'askerileştirmek' | Expected (Gold): 'askerîleştirmek'
+  - Input: 'ayan' | Expected (Gold): 'âyan'
+  - Input: 'ayrın5ılardan' | Expected (Gold): 'ayrıntılardan'
+  - Input: 'ayırabili4ler' | Expected (Gold): 'ayırabilirler'
+  - Input: 'azal6mamız' | Expected (Gold): 'azaltmamız'
+  - Input: 'aşmadım' | Expected (Gold): 'almadım'
+  - Input: 'aşık' | Expected (Gold): 'âşık'
+  - Input: 'aşıkane' | Expected (Gold): 'âşıkane'
+  - Input: 'aşıklı' | Expected (Gold): 'âşıklı'
+  - Input: 'aşıklık' | Expected (Gold): 'âşıklık'
+  - Input: 'aşıktaş' | Expected (Gold): 'âşıktaş'
+  - Input: 'b7laşsa' | Expected (Gold): 'bulaşsa'
+  - Input: 'ba4izdi' | Expected (Gold): 'barizdi'
+  - Input: 'bakabilec4ği' | Expected (Gold): 'bakabileceği'
+  - Input: 'basili' | Expected (Gold): 'basılı'
+  - Input: 'bastırma7a' | Expected (Gold): 'bastırmaya'
+  - Input: 'batın' | Expected (Gold): 'bâtın'
+  - Input: 'batıni' | Expected (Gold): 'Bâtıni'
+  - Input: 'başa5ma' | Expected (Gold): 'başarma'
+  - Input: 'bedeni' | Expected (Gold): 'bedenî'
+  - Input: 'behemehal' | Expected (Gold): 'behemehâl'
+  - Input: 'beniadem' | Expected (Gold): 'beniâdem'
+  - Input: 'beslenebildikle4i' | Expected (Gold): 'beslenebildikleri'
+  - Input: 'beşeri' | Expected (Gold): 'beşerî'
+  - Input: 'boynunuz7n' | Expected (Gold): 'boynunuzun'
+  - Input: 'boynız' | Expected (Gold): 'boynuz'
+  - Input: 'bundam' | Expected (Gold): 'Bundan'
+  - Input: 'bölünebilec4ği' | Expected (Gold): 'bölünebileceği'
+  - Input: 'c4hennem' | Expected (Gold): 'cehennem'
+  - Input: 'cebri' | Expected (Gold): 'cebrî'
+  - Input: 'cesar3tlerinden' | Expected (Gold): 'cesaretlerinden'
+  - Input: 'cevizi' | Expected (Gold): 'cevizî'
+  - Input: 'cinsi' | Expected (Gold): 'cinsî'
+  - Input: 'd4nizaltısının' | Expected (Gold): 'denizaltısının'
+  - Input: 'dahi' | Expected (Gold): 'dâhi'
+  - Input: 'dahil' | Expected (Gold): 'dâhil'
+  - Input: 'dahili' | Expected (Gold): 'dâhilî'
+  - Input: 'dahilik' | Expected (Gold): 'dâhilik'
+  - Input: 'dahiliye' | Expected (Gold): 'dâhiliye'
+  - Input: 'dahiliyeci' | Expected (Gold): 'dâhiliyeci'
+  - Input: 'dahiyane' | Expected (Gold): 'dâhiyane'
+  - Input: 'derhal' | Expected (Gold): 'derhâl'
+  - Input: 'derinlikle4i' | Expected (Gold): 'derinlikleri'
+  - Input: 'dini' | Expected (Gold): 'dinî'
+  - Input: 'dizisind3' | Expected (Gold): 'dizisinde'
+  - Input: 'dokumuydu' | Expected (Gold): 'dökümüydü'
+  - Input: 'ebedi' | Expected (Gold): 'ebedî'
+  - Input: 'ebedileşmek' | Expected (Gold): 'ebedîleşmek'
+  - Input: 'ebedileştirme' | Expected (Gold): 'ebedîleştirme'
+  - Input: 'ebedileştirmek' | Expected (Gold): 'ebedîleştirmek'
+  - Input: 'ebedilik' | Expected (Gold): 'ebedîlik'
+  - Input: 'edebi' | Expected (Gold): 'edebî'
+  - Input: 'ehli' | Expected (Gold): 'ehlî'
+  - Input: 'ehlileşmek' | Expected (Gold): 'ehlîleşmek'
+  - Input: 'ehlileştirilme' | Expected (Gold): 'ehlîleştirilme'
+  - Input: 'ehlileştirme' | Expected (Gold): 'ehlîleştirme'
+  - Input: 'ehlileştirmek' | Expected (Gold): 'ehlîleştirmek'
+  - Input: 'el3ktrotlardan' | Expected (Gold): 'elektrotlardan'
+  - Input: 'elifi' | Expected (Gold): 'elifî'
+  - Input: 'erfur6' | Expected (Gold): 'Erfurt'
+  - Input: 'esatiri' | Expected (Gold): 'esatirî'
+  - Input: 'etkili7orlar' | Expected (Gold): 'etkiliyorlar'
+  - Input: 'etkiliy0r' | Expected (Gold): 'etkiliyor'
+  - Input: 'ezelilik' | Expected (Gold): 'ezelîlik'
+  - Input: 'fani' | Expected (Gold): 'fâni'
+  - Input: 'fenni' | Expected (Gold): 'fennî'
+  - Input: 'ferdi' | Expected (Gold): 'ferdî'
+  - Input: 'ferdilik' | Expected (Gold): 'ferdîlik'
+  - Input: 'feri' | Expected (Gold): 'ferî'
+  - Input: 'ficin9' | Expected (Gold): 'Ficino'
+  - Input: 'fiili' | Expected (Gold): 'fiilî'
+  - Input: 'fikri' | Expected (Gold): 'fikrî'
+  - Input: 'ge6irilebileceği' | Expected (Gold): 'getirilebileceği'
+  - Input: 'geleceğinizin' | Expected (Gold): 'Geleceğimizin'
+  - Input: 'ger3kiyor' | Expected (Gold): 'gerekiyor'
+  - Input: 'gizlenebiliy9rlardı' | Expected (Gold): 'gizlenebiliyorlardı'
+  - Input: 'gö5üntülenmiş' | Expected (Gold): 'görüntülenmiş'
+  - Input: 'görüntülerinsen' | Expected (Gold): 'görüntülerinden'
+  - Input: 'göstergelerind3n' | Expected (Gold): 'göstergelerinden'
+  - Input: 'gülgun' | Expected (Gold): 'gülgûn'
+  - Input: 'günaşık' | Expected (Gold): 'günâşık'
+  - Input: 'gıdala5ınızın' | Expected (Gold): 'Gıdalarınızın'
+  - Input: 'hak' | Expected (Gold): 'hâk'
+  - Input: 'hakim' | Expected (Gold): 'hâkim'
+  - Input: 'hakimane' | Expected (Gold): 'hâkimane'
+  - Input: 'hakimevi' | Expected (Gold): 'hâkimevi'
+  - Input: 'hakimiyet' | Expected (Gold): 'hâkimiyet'
+  - Input: 'hakimlik' | Expected (Gold): 'hâkimlik'
+  - Input: 'hakkısükut' | Expected (Gold): 'hakkısükût'
+  - Input: 'halbuki' | Expected (Gold): 'hâlbuki'
+  - Input: 'halele5inde' | Expected (Gold): 'halelerinde'
+  - Input: 'halen' | Expected (Gold): 'hâlen'
+  - Input: 'halet' | Expected (Gold): 'hâlet'
+  - Input: 'haletiruhiye' | Expected (Gold): 'hâletiruhiye'
+  - Input: 'halihazır' | Expected (Gold): 'hâlihazır'
+  - Input: 'halihazırda' | Expected (Gold): 'hâlihazırda'
+  - Input: 'haliyle' | Expected (Gold): 'hâliyle'
+  - Input: 'hallenmek' | Expected (Gold): 'hâllenmek'
+  - Input: 'hallice' | Expected (Gold): 'hâllice'
+  - Input: 'halsiz' | Expected (Gold): 'hâlsiz'
+  - Input: 'halsizce' | Expected (Gold): 'hâlsizce'
+  - Input: 'halsizleşmek' | Expected (Gold): 'hâlsizleşmek'
+  - Input: 'halsizlik' | Expected (Gold): 'hâlsizlik'
+  - Input: 'harbi' | Expected (Gold): 'harbî'
+  - Input: 'harcıalem' | Expected (Gold): 'harcıâlem'
+  - Input: 'hayalilik' | Expected (Gold): 'hayalîlik'
+  - Input: 'hayasız' | Expected (Gold): 'hayâsız'
+  - Input: 'hayasızca' | Expected (Gold): 'hayâsızca'
+  - Input: 'hayasızcasına' | Expected (Gold): 'hayâsızcasına'
+  - Input: 'hazırla6abilecekleri' | Expected (Gold): 'hazırlayabilecekleri'
+  - Input: 'hemhallik' | Expected (Gold): 'hemhâllik'
+  - Input: 'hikemi' | Expected (Gold): 'hikemî'
+  - Input: 'hüc4elerimizde' | Expected (Gold): 'hücrelerimizde'
+  - Input: 'hüsnühal' | Expected (Gold): 'hüsnühâl'
+  - Input: 'ilkim' | Expected (Gold): 'ilkin'
+  - Input: 'ilmi' | Expected (Gold): 'ilmî'
+  - Input: 'ilmihal' | Expected (Gold): 'ilmihâl'
+  - Input: 'ilmilik' | Expected (Gold): 'ilmîlik'
+  - Input: 'im0ulslarımızı' | Expected (Gold): 'impulslarımızı'
+  - Input: 'indirebiliy9rsunuz' | Expected (Gold): 'indirebiliyorsunuz'
+  - Input: 'irsi' | Expected (Gold): 'irsî'
+  - Input: 'islemesi' | Expected (Gold): 'işlemesi'
+  - Input: 'islemeyle' | Expected (Gold): 'işlemeyle'
+  - Input: 'istemeyebilecekl4ri' | Expected (Gold): 'istemeyebilecekleri'
+  - Input: 'isyankarlık' | Expected (Gold): 'isyankârlık'
+  - Input: 'içindekile5in' | Expected (Gold): 'içindekilerin'
+  - Input: 'işar3tlerden' | Expected (Gold): 'işaretlerden'
+  - Input: 'k4çilerinizi' | Expected (Gold): 'Keçilerinizi'
+  - Input: 'ka5ıştırmasını' | Expected (Gold): 'karıştırmasını'
+  - Input: 'kameri' | Expected (Gold): 'kamerî'
+  - Input: 'karlı' | Expected (Gold): 'kârlı'
+  - Input: 'karlıca' | Expected (Gold): 'kârlıca'
+  - Input: 'karlılık' | Expected (Gold): 'kârlılık'
+  - Input: 'karsızca' | Expected (Gold): 'kârsızca'
+  - Input: 'karsızlık' | Expected (Gold): 'kârsızlık'
+  - Input: 'kasi5eritlerden' | Expected (Gold): 'Kasiteritlerden'
+  - Input: 'katabilirs4niz' | Expected (Gold): 'katabilirseniz'
+  - Input: 'katilin' | Expected (Gold): 'katılın'
+  - Input: 'kavmi' | Expected (Gold): 'kavmî'
+  - Input: 'kesbi' | Expected (Gold): 'kesbî'
+  - Input: 'keyfi' | Expected (Gold): 'keyfî'
+  - Input: 'keyfilik' | Expected (Gold): 'keyfîlik'
+  - Input: 'komş7larınız' | Expected (Gold): 'Komşularınız'
+  - Input: 'konakçı7ı' | Expected (Gold): 'konakçıyı'
+  - Input: 'kri̇yoj3ni̇ni̇n' | Expected (Gold): 'KRİYOJENİNİN'
+  - Input: 'kullanılabilec3ğini' | Expected (Gold): 'kullanılabileceğini'
+  - Input: 'kuvve5lendirdiğini' | Expected (Gold): 'kuvvetlendirdiğini'
+  - Input: 'kökeleştirmek' | Expected (Gold): 'köleleştirmek'
+  - Input: 'kümen' | Expected (Gold): 'Lümen'
+  - Input: 'kündekari' | Expected (Gold): 'kündekâri'
+  - Input: 'laciverdi' | Expected (Gold): 'laciverdî'
+  - Input: 'ladini' | Expected (Gold): 'ladinî'
+  - Input: 'lam' | Expected (Gold): 'lâm'
+  - Input: 'm4kiklerinden' | Expected (Gold): 'Mekiklerinden'
+  - Input: 'mahallilik' | Expected (Gold): 'mahallîlik'
+  - Input: 'mahkumane' | Expected (Gold): 'mahkûmane'
+  - Input: 'mani' | Expected (Gold): 'mâni'
+  - Input: 'maniasız' | Expected (Gold): 'mâniasız'
+  - Input: 'mefkure' | Expected (Gold): 'mefkûre'
+  - Input: 'mefkureci' | Expected (Gold): 'mefkûreci'
+  - Input: 'melekut' | Expected (Gold): 'melekût'
+  - Input: 'merkezileşme' | Expected (Gold): 'merkezîleşme'
+  - Input: 'merkezileşmek' | Expected (Gold): 'merkezîleşmek'
+  - Input: 'merkezileştirme' | Expected (Gold): 'merkezîleştirme'
+  - Input: 'merkezileştirmek' | Expected (Gold): 'merkezîleştirmek'
+  - Input: 'merkezilik' | Expected (Gold): 'merkezîlik'
+  - Input: 'metin' | Expected (Gold): 'metîn'
+  - Input: 'metinlik' | Expected (Gold): 'metînlik'
+  - Input: 'meşkuk' | Expected (Gold): 'meşkûk'
+  - Input: 'mikro0lastiklere' | Expected (Gold): 'Mikroplastiklere'
+  - Input: 'milli' | Expected (Gold): 'millî'
+  - Input: 'millicilik' | Expected (Gold): 'millîcilik'
+  - Input: 'millileşme' | Expected (Gold): 'millîleşme'
+  - Input: 'millileştirilmek' | Expected (Gold): 'millîleştirilmek'
+  - Input: 'millileştirmek' | Expected (Gold): 'millîleştirmek'
+  - Input: 'millilik' | Expected (Gold): 'millîlik'
+  - Input: 'mirici' | Expected (Gold): 'mirîci'
+  - Input: 'mu6fağımızdaki' | Expected (Gold): 'mutfağımızdaki'
+  - Input: 'nakli' | Expected (Gold): 'naklî'
+  - Input: 'narıbeyza' | Expected (Gold): 'nârıbeyza'
+  - Input: 'nazım' | Expected (Gold): 'nâzım'
+  - Input: 'neftileşmek' | Expected (Gold): 'neftîleşmek'
+  - Input: 'neftileştirme' | Expected (Gold): 'neftîleştirme'
+  - Input: 'neftileştirmek' | Expected (Gold): 'neftîleştirmek'
+  - Input: 'neokorteks4' | Expected (Gold): 'neokortekse'
+  - Input: 'nörotransmitt3ri' | Expected (Gold): 'nörotransmitteri'
+  - Input: 'oldurdu' | Expected (Gold): 'öldürdü'
+  - Input: 'oldurdunuz' | Expected (Gold): 'öldürdünüz'
+  - Input: 'oluşt8rduğu' | Expected (Gold): 'Oluşturduğu'
+  - Input: 'ormanla5ımızı' | Expected (Gold): 'Ormanlarımızı'
+  - Input: 'paraşütle4den' | Expected (Gold): 'paraşütlerden'
+  - Input: 'piramid3' | Expected (Gold): 'piramide'
+  - Input: 'puls4' | Expected (Gold): 'Pulse'
+  - Input: 're5inalarımızdaki' | Expected (Gold): 'retinalarımızdaki'
+  - Input: 'reddihakim' | Expected (Gold): 'reddihâkim'
+  - Input: 'resmileşme' | Expected (Gold): 'resmîleşme'
+  - Input: 'resmileştirebilmek' | Expected (Gold): 'resmîleştirebilmek'
+  - Input: 'resmileştirme' | Expected (Gold): 'resmîleştirme'
+  - Input: 'resmileştirmek' | Expected (Gold): 'resmîleştirmek'
+  - Input: 'roketlerind4n' | Expected (Gold): 'roketlerinden'
+  - Input: 'rüku' | Expected (Gold): 'rükû'
+  - Input: 's7ları' | Expected (Gold): 'suları'
+  - Input: 'sabi5se' | Expected (Gold): 'sabitse'
+  - Input: 'sadır' | Expected (Gold): 'sâdır'
+  - Input: 'sari' | Expected (Gold): 'sâri'
+  - Input: 'sekilden' | Expected (Gold): 'şekilden'
+  - Input: 'sekillendirin' | Expected (Gold): 'şekillendirin'
+  - Input: 'seçicile5dir' | Expected (Gold): 'seçicilerdir'
+  - Input: 'sol7canı' | Expected (Gold): 'solucanı'
+  - Input: 'sureyi' | Expected (Gold): 'süreyi'
+  - Input: 'sükun' | Expected (Gold): 'sükûn'
+  - Input: 'sükunetli' | Expected (Gold): 'sükûnetli'
+  - Input: 'sükut' | Expected (Gold): 'sükût'
+  - Input: 'sükuti' | Expected (Gold): 'sükûti'
+  - Input: 'sını4ında' | Expected (Gold): 'sınırında'
+  - Input: 't3lefonlarimizi' | Expected (Gold): 'TELEFONLARIMIZI'
+  - Input: 't4pkimelerinden' | Expected (Gold): 'tepkimelerinden'
+  - Input: 'tahmini' | Expected (Gold): 'tahminî'
+  - Input: 'tarihi' | Expected (Gold): 'tarihî'
+  - Input: 'tatbiki' | Expected (Gold): 'tatbikî'
+  - Input: 'tedrici' | Expected (Gold): 'tedricî'
+  - Input: 'teknolojilerinsen' | Expected (Gold): 'teknolojilerinden'
+  - Input: 'teknoloji̇le5i̇nden' | Expected (Gold): 'TEKNOLOJİLERİNDEN'
+  - Input: 'telkihler' | Expected (Gold): 'telkinler'
+  - Input: 'temsili' | Expected (Gold): 'temsilî'
+  - Input: 'tenkidi' | Expected (Gold): 'tenkidî'
+  - Input: 'toplayabilm3miz' | Expected (Gold): 'toplayabilmemiz'
+  - Input: 'topraklarınsan' | Expected (Gold): 'topraklarından'
+  - Input: 'topyekun' | Expected (Gold): 'topyekûn'
+  - Input: 'tu6turulmuştur' | Expected (Gold): 'tutturulmuştur'
+  - Input: 'tüke6meyenlerden' | Expected (Gold): 'tüketmeyenlerden'
+  - Input: 'tüple4i' | Expected (Gold): 'tüpleri'
+  - Input: 'uyd8ramıyor' | Expected (Gold): 'uyduramıyor'
+  - Input: 'uydurma7ı' | Expected (Gold): 'uydurmayı'
+  - Input: 'uygulayabilec3kleri' | Expected (Gold): 'uygulayabilecekleri'
+  - Input: 'vakıa' | Expected (Gold): 'vâkıâ'
+  - Input: 'vakıf' | Expected (Gold): 'vâkıf'
+  - Input: 'varis' | Expected (Gold): 'vâris'
+  - Input: 'varislik' | Expected (Gold): 'vârislik'
+  - Input: 'varissiz' | Expected (Gold): 'vârissiz'
+  - Input: 'y8tacak' | Expected (Gold): 'YUTACAK'
+  - Input: 'yad' | Expected (Gold): 'yâd'
+  - Input: 'yadalarda' | Expected (Gold): 'yasalarda'
+  - Input: 'yar' | Expected (Gold): 'yâr'
+  - Input: 'yaran' | Expected (Gold): 'yâran'
+  - Input: 'yarence' | Expected (Gold): 'yârence'
+  - Input: 'yarenlik' | Expected (Gold): 'yârenlik'
+  - Input: 'yasamazken' | Expected (Gold): 'yaşamazken'
+  - Input: 'yekun' | Expected (Gold): 'yekûn'
+  - Input: 'yeriyi' | Expected (Gold): 'geriyi'
+  - Input: 'yortular' | Expected (Gold): 'tortular'
+  - Input: 'yudumla4ken' | Expected (Gold): 'yudumlarken'
+  - Input: 'yü4ütebileceği' | Expected (Gold): 'yürütebileceği'
+  - Input: 'zahiri' | Expected (Gold): 'zahirî'
+  - Input: 'zati' | Expected (Gold): 'zatî'
+  - Input: 'zecri' | Expected (Gold): 'zecrî'
+  - Input: 'zi4kon' | Expected (Gold): 'Zirkon'
+  - Input: 'zifiri' | Expected (Gold): 'zifirî'
+  - Input: 'zihni' | Expected (Gold): 'zihnî'
+  - Input: 'ç3kirdeklerinin' | Expected (Gold): 'çekirdeklerinin'
+  - Input: 'çak6ığında' | Expected (Gold): 'çaktığında'
+  - Input: 'çalışılabileceğ' | Expected (Gold): 'çalışılabileceği'
+  - Input: 'çekiliy0r' | Expected (Gold): 'çekiliyor'
+  - Input: 'öz3lliklerse' | Expected (Gold): 'özelliklerse'
+  - Input: 'üreyebiliyorla4' | Expected (Gold): 'üreyebiliyorlar'
+  - Input: 'İlahi' | Expected (Gold): 'İlahî'
+  - Input: 'ısı6ıcılarından' | Expected (Gold): 'ısıtıcılarından'
+  - Input: 'şekli' | Expected (Gold): 'şeklî'
+  - Input: 'şemsi' | Expected (Gold): 'şemsî'
+  - Input: 'şimali' | Expected (Gold): 'şimalî'
+
+--- Error Detection F1 (%) Drops (Both False Positives and False Negatives) ---
+Total False Positives: 0
+Total False Negatives: 314
+See above lists for specific words causing these drops.
+
+--- Error Correction Accuracy (%) Drops (Failed Corrections: 552 words) ---
+Misspelled words where the correct suggestion was not returned:
+  - Input: '6aramayabilirler' | Expected (Gold): 'yaramayabilirler' | Suggestions Returned: [None]
+  - Input: 'Ademci' | Expected (Gold): 'Âdemci' | Suggestions Returned: [None]
+  - Input: 'Alcakgonullu' | Expected (Gold): 'Alçakgönüllü' | Suggestions Returned: [None]
+  - Input: 'Alinan' | Expected (Gold): 'Alınan' | Suggestions Returned: [Alinin, Atinan, Ali nan, Ali-nan, Alin an, Alin-an, Alınan, Aşinan, Balinan]
+  - Input: 'Already' | Expected (Gold): '' | Suggestions Returned: [Radyal]
+  - Input: 'Appear' | Expected (Gold): '' | Suggestions Returned: [Aparar]
+  - Input: 'Arastirmamizda' | Expected (Gold): 'Araştırmamızda' | Suggestions Returned: [None]
+  - Input: 'BAGLARI' | Expected (Gold): 'BAĞLARI' | Suggestions Returned: [None]
+  - Input: 'BILESEN' | Expected (Gold): 'BİLEŞEN' | Suggestions Returned: [BİLESEN, BİLEŞEN, BELESEN]
+  - Input: 'Bring' | Expected (Gold): '' | Suggestions Returned: [Ring, B ring, Brifing]
+  - Input: 'Cagirma' | Expected (Gold): 'Çağırma' | Suggestions Returned: [None]
+  - Input: 'Careful' | Expected (Gold): '' | Suggestions Returned: [Carrefoursa]
+  - Input: 'Celalilik' | Expected (Gold): 'Celâlilik' | Suggestions Returned: [None]
+  - Input: 'Chocolate' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Choice' | Expected (Gold): '' | Suggestions Returned: [Cehrice]
+  - Input: 'Cloudy' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Complete' | Expected (Gold): '' | Suggestions Returned: [Computere]
+  - Input: 'Computer' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Dream' | Expected (Gold): '' | Suggestions Returned: [Dram]
+  - Input: 'EDILDI' | Expected (Gold): 'EDİLDİ' | Suggestions Returned: [ADILDI, EDİLDİ]
+  - Input: 'Egilim' | Expected (Gold): 'Eğilim' | Suggestions Returned: [None]
+  - Input: 'Elazığlılık' | Expected (Gold): 'Elâzığlılık' | Suggestions Returned: [None]
+  - Input: 'Excited' | Expected (Gold): '' | Suggestions Returned: [Tedrici]
+  - Input: 'Family' | Expected (Gold): '' | Suggestions Returned: [Familya]
+  - Input: 'Freedom' | Expected (Gold): '' | Suggestions Returned: [Pedometre]
+  - Input: 'GENISLIYOR' | Expected (Gold): 'GENİŞLİYOR' | Suggestions Returned: [GEN ISLIYOR, GEN-ISLIYOR]
+  - Input: 'Grass' | Expected (Gold): '' | Suggestions Returned: [Gratis]
+  - Input: 'HIKAYENIN' | Expected (Gold): 'HİKÂYENİN' | Suggestions Returned: [kayınının]
+  - Input: 'Hjşeıu' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Isinla' | Expected (Gold): 'Işınla' | Suggestions Returned: [None]
+  - Input: 'Island' | Expected (Gold): '' | Suggestions Returned: [Islanr, Islan, Islandı, Islana, Isla nd, Isla-nd, Islan d]
+  - Input: 'Isolde' | Expected (Gold): 'İsolde' | Suggestions Returned: [None]
+  - Input: 'Kabe' | Expected (Gold): 'Kâbe' | Suggestions Returned: [Abe, Kâbe, Kebe, Kaba, Kabı, Akabe, Kalbe, Kabre, Kabl, Kale, Kare, Kame, Kaşe, Kafe]
+  - Input: 'Kayakcilar' | Expected (Gold): 'Kayakçılar' | Suggestions Returned: [Karayakalar]
+  - Input: 'Kubit' | Expected (Gold): 'Kübit' | Suggestions Returned: [Kubat, Ku bit, Ku-bit]
+  - Input: 'Kullanildiktan' | Expected (Gold): 'Kullanıldıktan' | Suggestions Returned: [Kullanımlıktan]
+  - Input: 'Kurbaganin' | Expected (Gold): 'Kurbağanın' | Suggestions Returned: [Kurbağan]
+  - Input: 'Matter' | Expected (Gold): '' | Suggestions Returned: [Mader, Master, Mattır]
+  - Input: 'Mention' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Misakımilli' | Expected (Gold): 'Misakımillî' | Suggestions Returned: [None]
+  - Input: 'Misirbilimcilerden' | Expected (Gold): 'Mısırbilimcilerden' | Suggestions Returned: [None]
+  - Input: 'Muhammedi' | Expected (Gold): 'Muhammedî' | Suggestions Returned: [None]
+  - Input: 'NETLESIYOR' | Expected (Gold): 'NETLEŞİYOR' | Suggestions Returned: [netle sıyor, netle-sıyor]
+  - Input: 'Needle' | Expected (Gold): '' | Suggestions Returned: [Ne edle, Ne-edle, Nedenle]
+  - Input: 'Neighbour' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Night' | Expected (Gold): '' | Suggestions Returned: [Nigâhban]
+  - Input: 'Night' | Expected (Gold): '' | Suggestions Returned: [Nigâhban]
+  - Input: 'Often' | Expected (Gold): '' | Suggestions Returned: [Öften, Eften, Oftan, Ofken, Oftun]
+  - Input: 'PARASUTCU' | Expected (Gold): 'PARAŞÜTÇÜ' | Suggestions Returned: [None]
+  - Input: 'Press' | Expected (Gold): '' | Suggestions Returned: [Pres, Presse, Prese, Presi, Prens, Pres s]
+  - Input: 'Prionlarin' | Expected (Gold): 'Prionların' | Suggestions Returned: [None]
+  - Input: 'Raİo' | Expected (Gold): '' | Suggestions Returned: [Zirai]
+  - Input: 'Remind' | Expected (Gold): '' | Suggestions Returned: [Remine, Remin, Reminde, Remindi, Remdin, Remini, Remi nd, Remi-nd, Remin d, Deminden]
+  - Input: 'Speak' | Expected (Gold): '' | Suggestions Returned: [Sperma]
+  - Input: 'TASIYABILIR' | Expected (Gold): 'TAŞIYABİLİR' | Suggestions Returned: [tasarımlatılır]
+  - Input: 'TFHÇj' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Table' | Expected (Gold): '' | Suggestions Returned: [Tabla, Tablı, Tabl, Tablet]
+  - Input: 'Teach' | Expected (Gold): '' | Suggestions Returned: [Tenhaca]
+  - Input: 'These' | Expected (Gold): '' | Suggestions Returned: [Th ese, Th-ese, Herkese]
+  - Input: 'Tonight' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Total' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Turunun' | Expected (Gold): 'Türünün' | Suggestions Returned: [None]
+  - Input: 'UPöDpa' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Vegetable' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Vistul' | Expected (Gold): 'Vistül' | Suggestions Returned: [İslavist]
+  - Input: 'Without' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Worst' | Expected (Gold): '' | Suggestions Returned: [Horst]
+  - Input: 'YDpf' | Expected (Gold): '' | Suggestions Returned: [Fayda]
+  - Input: 'Yasanan' | Expected (Gold): 'Yaşanan' | Suggestions Returned: [None]
+  - Input: 'Yayilan' | Expected (Gold): 'Yayılan' | Suggestions Returned: [None]
+  - Input: 'Yaziyi' | Expected (Gold): 'Yazıyı' | Suggestions Returned: [Naziyi, Maziyi, Gaziyi, Zayiyi, Yaniyi, Yaz iyi, Yaz-iyi, Riyaziyi]
+  - Input: 'Zarfi' | Expected (Gold): 'Zarfı' | Suggestions Returned: [Harfi, Zarfı, Zarif, Zarf, Zari, Zarifi, Zarfil, Zarfa]
+  - Input: 'aciklamis' | Expected (Gold): 'açıklamış' | Suggestions Returned: [misvaklama]
+  - Input: 'aciz' | Expected (Gold): 'âciz' | Suggestions Returned: [None]
+  - Input: 'acizleşebilme' | Expected (Gold): 'âcizleşebilme' | Suggestions Returned: [None]
+  - Input: 'adet' | Expected (Gold): 'âdet' | Suggestions Returned: [None]
+  - Input: 'aerinlemek' | Expected (Gold): 'serinlemek' | Suggestions Returned: [None]
+  - Input: 'agizlarina' | Expected (Gold): 'ağızlarına' | Suggestions Returned: [algarinana]
+  - Input: 'aklınun' | Expected (Gold): 'aklının' | Suggestions Returned: [None]
+  - Input: 'akrabala5ınızda' | Expected (Gold): 'akrabalarınızda' | Suggestions Returned: [None]
+  - Input: 'aktarabilselerdk' | Expected (Gold): 'aktarabilselerdi' | Suggestions Returned: [aktarabilselerdik, aktarabilselerdi]
+  - Input: 'alaşımlzrdaki' | Expected (Gold): 'Alaşımlardaki' | Suggestions Returned: [None]
+  - Input: 'alem' | Expected (Gold): 'âlem' | Suggestions Returned: [None]
+  - Input: 'alemşümullük' | Expected (Gold): 'âlemşümullük' | Suggestions Returned: [None]
+  - Input: 'aliskanliginin' | Expected (Gold): 'alışkanlığının' | Suggestions Returned: [psikanalistinin]
+  - Input: 'aliyyülala' | Expected (Gold): 'aliyyülâlâ' | Suggestions Returned: [None]
+  - Input: 'alişkanşiklarin' | Expected (Gold): 'ALIŞKANLIKLARIN' | Suggestions Returned: [None]
+  - Input: 'alınwbiliyorlar' | Expected (Gold): 'alınabiliyorlar' | Suggestions Returned: [alınabililiyorlar, alınabiliyorlar]
+  - Input: 'alıştırkak' | Expected (Gold): 'alıştırmak' | Suggestions Returned: [alıştırsak, alıştırmak, alıştır kak, alıştır-kak, alıştırılmak]
+  - Input: 'alışverişlerikizi' | Expected (Gold): 'alışverişlerimizi' | Suggestions Returned: [alışverişlerinizi, alışverişlerimizi]
+  - Input: 'amallı' | Expected (Gold): 'Amaçlı' | Suggestions Returned: [None]
+  - Input: 'amaçlwrından' | Expected (Gold): 'amaçlarından' | Suggestions Returned: [amaçlılığından]
+  - Input: 'amerikalılardaj' | Expected (Gold): 'Amerikalılardan' | Suggestions Returned: [amerikalılarda, amerikalılardan, amerikalılarda j, amerikalılaşmak]
+  - Input: 'ammonitlereen' | Expected (Gold): 'ammonitlerden' | Suggestions Returned: [anonimleştiren]
+  - Input: 'anilardir' | Expected (Gold): 'anılardır' | Suggestions Returned: [anilerdir]
+  - Input: 'anlahabildiğimiz' | Expected (Gold): 'Anlayabildiğimiz' | Suggestions Returned: [ahlanabildiğimiz, anlanabildiğimiz, anlayabildiğimiz]
+  - Input: 'antikuqrklar' | Expected (Gold): 'antikuarklar' | Suggestions Returned: [antikalıklar]
+  - Input: 'arabaizdaki' | Expected (Gold): 'arabamızdaki' | Suggestions Returned: [arabasızdaki]
+  - Input: 'arastirmalarimla' | Expected (Gold): 'araştırmalarımla' | Suggestions Returned: [None]
+  - Input: 'araz' | Expected (Gold): 'âraz' | Suggestions Returned: [None]
+  - Input: 'araştırmzlardan' | Expected (Gold): 'araştırmalardan' | Suggestions Returned: [None]
+  - Input: 'arnigera' | Expected (Gold): 'armigera' | Suggestions Returned: [şarniyer]
+  - Input: 'arzuhalcilik' | Expected (Gold): 'arzuhâlcilik' | Suggestions Returned: [None]
+  - Input: 'arşilanamıyorsa' | Expected (Gold): 'karşılanamıyorsa' | Suggestions Returned: [arşlanamıyorsa]
+  - Input: 'asilarimi' | Expected (Gold): 'aşılarımı' | Suggestions Returned: [asilerimi]
+  - Input: 'askerileşmek' | Expected (Gold): 'askerîleşmek' | Suggestions Returned: [None]
+  - Input: 'atardamarlarındakk' | Expected (Gold): 'atardamarlarındaki' | Suggestions Returned: [karındanbacaklılar]
+  - Input: 'attiginiza' | Expected (Gold): 'attığınıza' | Suggestions Returned: [zatıaliniz]
+  - Input: 'ayaginizin' | Expected (Gold): 'ayağınızın' | Suggestions Returned: [ayalinizin]
+  - Input: 'ayan' | Expected (Gold): 'âyan' | Suggestions Returned: [None]
+  - Input: 'ayrilmadiklari' | Expected (Gold): 'ayrılmadıkları' | Suggestions Returned: [gayrimaddilik]
+  - Input: 'azaltacagindan' | Expected (Gold): 'azaltacağından' | Suggestions Returned: [azalttırmandan]
+  - Input: 'aşmadım' | Expected (Gold): 'almadım' | Suggestions Returned: [None]
+  - Input: 'aşçıasi' | Expected (Gold): 'aşçısı' | Suggestions Returned: [aşçı asi, aşçı-asi, aşçıbaşı]
+  - Input: 'aşık' | Expected (Gold): 'âşık' | Suggestions Returned: [None]
+  - Input: 'aşıklı' | Expected (Gold): 'âşıklı' | Suggestions Returned: [None]
+  - Input: 'aşıktaş' | Expected (Gold): 'âşıktaş' | Suggestions Returned: [None]
+  - Input: 'b7laşsa' | Expected (Gold): 'bulaşsa' | Suggestions Returned: [None]
+  - Input: 'ba4izdi' | Expected (Gold): 'barizdi' | Suggestions Returned: [None]
+  - Input: 'bacaklarinis' | Expected (Gold): 'BACAKLARINIZ' | Suggestions Returned: [bacaklılar]
+  - Input: 'bacallarıyla' | Expected (Gold): 'bacaklarıyla' | Suggestions Returned: [badallarıyla, bacaklarıyla, bacalarıyla, bacalılarıyla, bakallarıyla, basallarıyla, bazallarıyla]
+  - Input: 'bakabilec4ği' | Expected (Gold): 'bakabileceği' | Suggestions Returned: [None]
+  - Input: 'bakışlarınuzı' | Expected (Gold): 'bakışlarınızı' | Suggestions Returned: [None]
+  - Input: 'barindirdi' | Expected (Gold): 'barındırdı' | Suggestions Returned: [None]
+  - Input: 'bartolomei' | Expected (Gold): 'Bartolomeo' | Suggestions Returned: [barometresiz]
+  - Input: 'basili' | Expected (Gold): 'basılı' | Suggestions Returned: [None]
+  - Input: 'baskanini' | Expected (Gold): 'başkanını' | Suggestions Returned: [bas kanini, bas-kanini, bask anini, bask-anini, baska nini, baska-nini, baskilini]
+  - Input: 'baskinlik' | Expected (Gold): 'baskınlık' | Suggestions Returned: [baskillik, bas kinlik, bas-kinlik, bask inlik, bask-inlik]
+  - Input: 'bastırma7a' | Expected (Gold): 'bastırmaya' | Suggestions Returned: [None]
+  - Input: 'batıni' | Expected (Gold): 'Bâtıni' | Suggestions Returned: [None]
+  - Input: 'berrakligi' | Expected (Gold): 'berraklığı' | Suggestions Returned: [berrak ligi, berrak-ligi, berraklık]
+  - Input: 'beyinlerinceki' | Expected (Gold): 'beyinlerindeki' | Suggestions Returned: [None]
+  - Input: 'bigane' | Expected (Gold): 'bigâne' | Suggestions Returned: [None]
+  - Input: 'biini' | Expected (Gold): 'bikini' | Suggestions Returned: [bini, bilini, birini, bitini, bikini, binini, bisini, biyini, bibini, bişini, bizini, bicini, bipini, Şiini, tabiini]
+  - Input: 'bildireboldi' | Expected (Gold): 'bildirebildi' | Suggestions Returned: [None]
+  - Input: 'biliniykrdu' | Expected (Gold): 'biliniyordu' | Suggestions Returned: [bilinirlik]
+  - Input: 'bipdiri' | Expected (Gold): 'bildiri' | Suggestions Returned: [bipidir, bildiri, dipdiri, bip diri, bip-diri, birdirbiri]
+  - Input: 'bklgece' | Expected (Gold): 'Bilgece' | Suggestions Returned: [bölgece, belgece, bilgece]
+  - Input: 'bkyo' | Expected (Gold): 'Biyo' | Suggestions Returned: [bk yo, bk-yo, tokyo]
+  - Input: 'blaeer' | Expected (Gold): 'Blaser' | Suggestions Returned: [bilader]
+  - Input: 'blunmadiklarını' | Expected (Gold): 'bulunmadıklarını' | Suggestions Returned: [bulunmazlıklarını]
+  - Input: 'bozguhcuların' | Expected (Gold): 'bozguncuların' | Suggestions Returned: [None]
+  - Input: 'boşaleım' | Expected (Gold): 'boşaltım' | Suggestions Returned: [boşaldım, boşalım, boşaltım]
+  - Input: 'boşaptacak' | Expected (Gold): 'boşaltacak' | Suggestions Returned: [boşatacak, boşaltacak, boşattacak]
+  - Input: 'bpçimlendirebilir' | Expected (Gold): 'biçimlendirebilir' | Suggestions Returned: [biçimlendirebililir, çimlendirebilebilir, biçimlendirebilir, çimlendirebililir]
+  - Input: 'buluşlarıhdan' | Expected (Gold): 'buluşlarından' | Suggestions Returned: [None]
+  - Input: 'buyumekle' | Expected (Gold): 'büyümekle' | Suggestions Returned: [buyum ekle, buyum-ekle, buyurabilmek]
+  - Input: 'böbremlerindeki' | Expected (Gold): 'böbreklerindeki' | Suggestions Returned: [None]
+  - Input: 'bğimama' | Expected (Gold): 'binama' | Suggestions Returned: [başimama]
+  - Input: 'calışıldi' | Expected (Gold): 'çalışıldı' | Suggestions Returned: [alışılabildi]
+  - Input: 'cebri' | Expected (Gold): 'cebrî' | Suggestions Returned: [None]
+  - Input: 'celemgine' | Expected (Gold): 'çelengine' | Suggestions Returned: [incelemecine]
+  - Input: 'cesar3tlerinden' | Expected (Gold): 'cesaretlerinden' | Suggestions Returned: [None]
+  - Input: 'chqrama' | Expected (Gold): 'Charama' | Suggestions Returned: [mahramama]
+  - Input: 'cikardiginizi' | Expected (Gold): 'çıkardığınızı' | Suggestions Returned: [kardikeninizi]
+  - Input: 'cozup' | Expected (Gold): 'çözüp' | Suggestions Returned: [None]
+  - Input: 'curur' | Expected (Gold): 'çürür' | Suggestions Returned: [vurur, durur, cudur, kurur, cubur, burur, gurur]
+  - Input: 'cyprees' | Expected (Gold): 'Cypress' | Suggestions Returned: [presesyon]
+  - Input: 'd4nizaltısının' | Expected (Gold): 'denizaltısının' | Suggestions Returned: [None]
+  - Input: 'dahi' | Expected (Gold): 'dâhi' | Suggestions Returned: [None]
+  - Input: 'dahil' | Expected (Gold): 'dâhil' | Suggestions Returned: [None]
+  - Input: 'dahili' | Expected (Gold): 'dâhilî' | Suggestions Returned: [None]
+  - Input: 'dahilik' | Expected (Gold): 'dâhilik' | Suggestions Returned: [None]
+  - Input: 'dahiliye' | Expected (Gold): 'dâhiliye' | Suggestions Returned: [None]
+  - Input: 'dahiyane' | Expected (Gold): 'dâhiyane' | Suggestions Returned: [None]
+  - Input: 'dakhls' | Expected (Gold): 'Dakhla' | Suggestions Returned: [daksil]
+  - Input: 'dalabilkyorlar' | Expected (Gold): 'dalabiliyorlar' | Suggestions Returned: [daralabilmek]
+  - Input: 'daralttigini' | Expected (Gold): 'daralttığını' | Suggestions Returned: [daraltabilmeni]
+  - Input: 'dekonjestajdaki' | Expected (Gold): 'Dekonjestandaki' | Suggestions Returned: [otojestiyondaki]
+  - Input: 'deneyimleriyşe' | Expected (Gold): 'deneyimleriyle' | Suggestions Returned: [deneyimleriyse, deneyimleriyle]
+  - Input: 'deneyi̇mledi̇n' | Expected (Gold): 'DENEYİMLERİN' | Suggestions Returned: [deneyimlenmen]
+  - Input: 'derdlerinizle' | Expected (Gold): 'derslerinizle' | Suggestions Returned: [dertlerinizle, derslerinizle, derelerinizle, derlerinizle, derdilerinizle, derilerinizle, derklerinizle, derzlerinizle, derçlerinizle]
+  - Input: 'değişiklikoerden' | Expected (Gold): 'değişikliklerden' | Suggestions Returned: [None]
+  - Input: 'değğşikliklerinden' | Expected (Gold): 'değişikliklerinden' | Suggestions Returned: [değişinimciliklerinden]
+  - Input: 'dizisind3' | Expected (Gold): 'dizisinde' | Suggestions Returned: [None]
+  - Input: 'dişünebilecekleri' | Expected (Gold): 'düşünebilecekleri' | Suggestions Returned: [böceklenebilmeleri]
+  - Input: 'dkziliyorlar' | Expected (Gold): 'diziliyorlar' | Suggestions Returned: [diziliveriyorlar]
+  - Input: 'dogurmustu' | Expected (Gold): 'doğurmuştu' | Suggestions Returned: [None]
+  - Input: 'doitorlardan' | Expected (Gold): 'doktorlardan' | Suggestions Returned: [torunlarlardan]
+  - Input: 'dokumuydu' | Expected (Gold): 'dökümüydü' | Suggestions Returned: [None]
+  - Input: 'dovusmek' | Expected (Gold): 'dövüşmek' | Suggestions Returned: [doğuvermek]
+  - Input: 'duhularımızı' | Expected (Gold): 'Duyularımızı' | Suggestions Returned: [ruhularımızı, duyularımızı, durularımızı, dutularımızı, dudularımızı, duşularımızı, puhularımızı]
+  - Input: 'duredun' | Expected (Gold): 'durdun' | Suggestions Returned: [None]
+  - Input: 'durmuslardir' | Expected (Gold): 'durmuşlardır' | Suggestions Returned: [durdurabildir]
+  - Input: 'dusmesin' | Expected (Gold): 'düşmesin' | Suggestions Returned: [kesmesin]
+  - Input: 'duymayacagi' | Expected (Gold): 'duymayacağı' | Suggestions Returned: [duymazlanma]
+  - Input: 'ebedi' | Expected (Gold): 'ebedî' | Suggestions Returned: [None]
+  - Input: 'ebedileştirme' | Expected (Gold): 'ebedîleştirme' | Suggestions Returned: [None]
+  - Input: 'eddingtoh' | Expected (Gold): 'Eddington' | Suggestions Returned: [redingot]
+  - Input: 'edebilordiniz' | Expected (Gold): 'edebilirdiniz' | Suggestions Returned: [None]
+  - Input: 'effeleri' | Expected (Gold): 'efeleri' | Suggestions Returned: [None]
+  - Input: 'efkarlanma' | Expected (Gold): 'efkârlanma' | Suggestions Returned: [None]
+  - Input: 'ehli' | Expected (Gold): 'ehlî' | Suggestions Returned: [None]
+  - Input: 'ehlileşmek' | Expected (Gold): 'ehlîleşmek' | Suggestions Returned: [None]
+  - Input: 'ehlileştirilme' | Expected (Gold): 'ehlîleştirilme' | Suggestions Returned: [None]
+  - Input: 'ehlileştirme' | Expected (Gold): 'ehlîleştirme' | Suggestions Returned: [None]
+  - Input: 'ehlileştirmek' | Expected (Gold): 'ehlîleştirmek' | Suggestions Returned: [None]
+  - Input: 'eiitimi' | Expected (Gold): 'eğitimi' | Suggestions Returned: [eşitimi, elitimi, eğitimi]
+  - Input: 'ekleditseniz' | Expected (Gold): 'eklediyseniz' | Suggestions Returned: [ekledirseniz, eklediyseniz, ekledikseniz]
+  - Input: 'eksleri' | Expected (Gold): 'seksleri' | Suggestions Returned: [kesleri, ekseri, ekleri, esleri, eksileri, seksleri, ekserli, eksiler, sekleri, ekeleri, ekileri, iksleri, eksperi, ekserleri]
+  - Input: 'enzijlerimiz' | Expected (Gold): 'enzimlerimiz' | Suggestions Returned: [None]
+  - Input: 'erfur6' | Expected (Gold): 'Erfurt' | Suggestions Returned: [None]
+  - Input: 'esatiri' | Expected (Gold): 'esatirî' | Suggestions Returned: [None]
+  - Input: 'eslestirmesinin' | Expected (Gold): 'eşleştirmesinin' | Suggestions Returned: [None]
+  - Input: 'etrokimyanşın' | Expected (Gold): 'petrokimyanın' | Suggestions Returned: [petrokimyacın]
+  - Input: 'ettirebildiiimize' | Expected (Gold): 'ettirebildiğimize' | Suggestions Returned: [kaydettirebilmemize]
+  - Input: 'eunumsa' | Expected (Gold): 'sunumsa' | Suggestions Returned: [runumsa, dunumsa, unumsa, tunumsa, nunumsa, sunumsa, bunumsa, şunumsa, hunumsa, e unumsa]
+  - Input: 'euçlama' | Expected (Gold): 'SUÇLAMA' | Suggestions Returned: [uçlama, suçlama, e uçlama]
+  - Input: 'ezelilik' | Expected (Gold): 'ezelîlik' | Suggestions Returned: [None]
+  - Input: 'fabrikasınıj' | Expected (Gold): 'fabrikasının' | Suggestions Returned: [None]
+  - Input: 'fani' | Expected (Gold): 'fâni' | Suggestions Returned: [None]
+  - Input: 'feri' | Expected (Gold): 'ferî' | Suggestions Returned: [None]
+  - Input: 'ficin9' | Expected (Gold): 'Ficino' | Suggestions Returned: [None]
+  - Input: 'findiklari' | Expected (Gold): 'fındıkları' | Suggestions Returned: [finlandiya]
+  - Input: 'fisleyenleri' | Expected (Gold): 'fişleyenleri' | Suggestions Returned: [None]
+  - Input: 'fi̇ki̇d' | Expected (Gold): 'FİKİR' | Suggestions Returned: [None]
+  - Input: 'frekanslarindan' | Expected (Gold): 'frekanslarından' | Suggestions Returned: [None]
+  - Input: 'fındılkıran' | Expected (Gold): 'Fındıkkıran' | Suggestions Returned: [None]
+  - Input: 'ge6irilebileceği' | Expected (Gold): 'getirilebileceği' | Suggestions Returned: [None]
+  - Input: 'gecirdigim' | Expected (Gold): 'geçirdiğim' | Suggestions Returned: [indirgecim]
+  - Input: 'geciremempisti' | Expected (Gold): 'geçirememişti' | Suggestions Returned: [geciktirebilme]
+  - Input: 'gejder' | Expected (Gold): 'gender' | Suggestions Returned: [geder, ejder, g ejder]
+  - Input: 'geleceğinizin' | Expected (Gold): 'Geleceğimizin' | Suggestions Returned: [None]
+  - Input: 'ger3kiyor' | Expected (Gold): 'gerekiyor' | Suggestions Returned: [None]
+  - Input: 'gerceklestigiydi' | Expected (Gold): 'gerçekleştiğiydi' | Suggestions Returned: [gerçekleştiriciydi]
+  - Input: 'gerçekleötireceklerinden' | Expected (Gold): 'gerçekleştireceklerinden' | Suggestions Returned: [gerçekleştirilebilmelerinden]
+  - Input: 'gerçekleştiememenin' | Expected (Gold): 'gerçekleştirememenin' | Suggestions Returned: [gerçekleştirmemenin, gerçekleştememenin, gerçekleştilememenin, gerçekleştirememenin]
+  - Input: 'gexznmelkten' | Expected (Gold): 'gezinmekten' | Suggestions Returned: [genelgelemekten]
+  - Input: 'gidanin' | Expected (Gold): 'gıdanın' | Suggestions Returned: [gidenin, gidinin]
+  - Input: 'gizlenebiliy9rlardı' | Expected (Gold): 'gizlenebiliyorlardı' | Suggestions Returned: [None]
+  - Input: 'goldilovks' | Expected (Gold): 'GOLDILOCKS' | Suggestions Returned: [dilovası]
+  - Input: 'gorişimlerden' | Expected (Gold): 'girişimlerden' | Suggestions Returned: [None]
+  - Input: 'gormemisti' | Expected (Gold): 'görmemişti' | Suggestions Returned: [None]
+  - Input: 'gorunmesinler' | Expected (Gold): 'görünmesinler' | Suggestions Returned: [erginlenmesinler]
+  - Input: 'gosterip' | Expected (Gold): 'gösterip' | Suggestions Returned: [None]
+  - Input: 'gqndalf' | Expected (Gold): 'Gandalf' | Suggestions Returned: [dalfidan]
+  - Input: 'guclendirip' | Expected (Gold): 'güçlendirip' | Suggestions Returned: [cinlendiririp]
+  - Input: 'gçrebilmişler' | Expected (Gold): 'görebilmişler' | Suggestions Returned: [None]
+  - Input: 'görüntülerinsen' | Expected (Gold): 'görüntülerinden' | Suggestions Returned: [None]
+  - Input: 'göstergelerind3n' | Expected (Gold): 'göstergelerinden' | Suggestions Returned: [None]
+  - Input: 'götürmyorsa' | Expected (Gold): 'götürmüyorsa' | Suggestions Returned: [natürmortsa]
+  - Input: 'göxlemlerimizin' | Expected (Gold): 'gözlemlerimizin' | Suggestions Returned: [None]
+  - Input: 'gözxeleri' | Expected (Gold): 'gözdeleri' | Suggestions Returned: [gözeleri, gözleleri, gözdeleri, gözelerleri]
+  - Input: 'gülgun' | Expected (Gold): 'gülgûn' | Suggestions Returned: [None]
+  - Input: 'güyün' | Expected (Gold): 'tüyün' | Suggestions Returned: [gutun, tüyün, büyün, güzün, güyan, gülün, gürün, güdün, günün, süyün, gümün, göyün, gücün, güçün]
+  - Input: 'güçlendirebilğrsiniz' | Expected (Gold): 'güçlendirebilirsiniz' | Suggestions Returned: [güçlendirebiliniz]
+  - Input: 'gıdzlarımıza' | Expected (Gold): 'gıdalarımıza' | Suggestions Returned: [None]
+  - Input: 'hahatimizi' | Expected (Gold): 'HAYATIMIZI' | Suggestions Returned: [hayatimizi, hah atimizi, hah-atimizi, haha timizi, haha-timizi, hatimemizi]
+  - Input: 'hakimiyet' | Expected (Gold): 'hâkimiyet' | Suggestions Returned: [None]
+  - Input: 'halbuki' | Expected (Gold): 'hâlbuki' | Suggestions Returned: [None]
+  - Input: 'hallice' | Expected (Gold): 'hâllice' | Suggestions Returned: [None]
+  - Input: 'halsiz' | Expected (Gold): 'hâlsiz' | Suggestions Returned: [None]
+  - Input: 'halsizlik' | Expected (Gold): 'hâlsizlik' | Suggestions Returned: [None]
+  - Input: 'haritalarınsaki' | Expected (Gold): 'haritalarındaki' | Suggestions Returned: [None]
+  - Input: 'harmanciyi' | Expected (Gold): 'harmancıyı' | Suggestions Returned: [harmaniyi, harmaniciyi, harmaniyeyi]
+  - Input: 'hastalanka' | Expected (Gold): 'hastalanma' | Suggestions Returned: [None]
+  - Input: 'hastanelerdej' | Expected (Gold): 'Hastanelerden' | Suggestions Returned: [hastanelerde, hastanelerden, hastanelerde j, hastanelik]
+  - Input: 'hastaulansnlar' | Expected (Gold): 'hastalananlar' | Suggestions Returned: [hastalanmalar]
+  - Input: 'hayalilik' | Expected (Gold): 'hayalîlik' | Suggestions Returned: [None]
+  - Input: 'hayasızca' | Expected (Gold): 'hayâsızca' | Suggestions Returned: [None]
+  - Input: 'hayasızcasına' | Expected (Gold): 'hayâsızcasına' | Suggestions Returned: [None]
+  - Input: 'hazırla6abilecekleri' | Expected (Gold): 'hazırlayabilecekleri' | Suggestions Returned: [None]
+  - Input: 'haşon' | Expected (Gold): 'halon' | Suggestions Returned: [haşan, haşin, faşon, haraşon]
+  - Input: 'hedefledigi' | Expected (Gold): 'hedeflediği' | Suggestions Returned: [None]
+  - Input: 'helikkpterlerin' | Expected (Gold): 'Helikopterlerin' | Suggestions Returned: [None]
+  - Input: 'hemhallik' | Expected (Gold): 'hemhâllik' | Suggestions Returned: [None]
+  - Input: 'heryüzünden' | Expected (Gold): 'Yeryüzünden' | Suggestions Returned: [None]
+  - Input: 'hikemi' | Expected (Gold): 'hikemî' | Suggestions Returned: [None]
+  - Input: 'hilimcilerden' | Expected (Gold): 'bilimcilerden' | Suggestions Returned: [None]
+  - Input: 'hoyugunun' | Expected (Gold): 'höyüğünün' | Suggestions Returned: [hoyuğunun]
+  - Input: 'hpssedebilecekleri' | Expected (Gold): 'hissedebilecekleri' | Suggestions Returned: [hissedilebilmeleri]
+  - Input: 'hyatı' | Expected (Gold): 'hayatlı' | Suggestions Returned: [hayıt, yatı, hayatı, h yatı]
+  - Input: 'hörülmüşlerdir' | Expected (Gold): 'görülmüşlerdir' | Suggestions Returned: [None]
+  - Input: 'hüc4elerimizde' | Expected (Gold): 'hücrelerimizde' | Suggestions Returned: [None]
+  - Input: 'hükumet' | Expected (Gold): 'hükûmet' | Suggestions Returned: [None]
+  - Input: 'idanını' | Expected (Gold): 'idamını' | Suggestions Returned: [inadını, iranını, idamını, danını, ildanını, idmanını, fidanını, ilanını, inanını, imanını, izanını, i danını, anındanı]
+  - Input: 'idealistsm' | Expected (Gold): 'idealistim' | Suggestions Returned: [idealistsem, idealistse, idealistim, idealist sm, idealist-sm, idealist]
+  - Input: 'iieceğinizden' | Expected (Gold): 'içeceğinizden' | Suggestions Returned: [değinmecenizden]
+  - Input: 'ilkim' | Expected (Gold): 'ilkin' | Suggestions Returned: [None]
+  - Input: 'illerüm' | Expected (Gold): 'illerim' | Suggestions Returned: [None]
+  - Input: 'ilmihal' | Expected (Gold): 'ilmihâl' | Suggestions Returned: [None]
+  - Input: 'im0ulslarımızı' | Expected (Gold): 'impulslarımızı' | Suggestions Returned: [None]
+  - Input: 'inanislari' | Expected (Gold): 'inanışları' | Suggestions Returned: [insansılar]
+  - Input: 'incepeyebilirsiniz' | Expected (Gold): 'inceleyebilirsiniz' | Suggestions Returned: [inceleyebililirsiniz, inceleyebilirsiniz, inceleyebilebilirsiniz, inceleyebilyebilirsiniz]
+  - Input: 'incigtmeyiniz' | Expected (Gold): 'incitmeyiniz' | Suggestions Returned: [incittmeyiniz, incitmeyiniz]
+  - Input: 'indirebiliy9rsunuz' | Expected (Gold): 'indirebiliyorsunuz' | Suggestions Returned: [None]
+  - Input: 'inikas' | Expected (Gold): 'inikâs' | Suggestions Returned: [None]
+  - Input: 'ipliklrrinden' | Expected (Gold): 'ipliklerinden' | Suggestions Returned: [None]
+  - Input: 'iplimçiklerini' | Expected (Gold): 'iplikçiklerini' | Suggestions Returned: [iplikçiliklerini, ipliklenmelerini]
+  - Input: 'irsi' | Expected (Gold): 'irsî' | Suggestions Returned: [None]
+  - Input: 'iskolikti' | Expected (Gold): 'işkolikti' | Suggestions Returned: [None]
+  - Input: 'islemeyle' | Expected (Gold): 'işlemeyle' | Suggestions Returned: [None]
+  - Input: 'iwırıklarını' | Expected (Gold): 'Isırıklarını' | Suggestions Returned: [arınırlıklarını]
+  - Input: 'izleyebilrceği' | Expected (Gold): 'izleyebileceği' | Suggestions Returned: [None]
+  - Input: 'içindekile5in' | Expected (Gold): 'içindekilerin' | Suggestions Returned: [None]
+  - Input: 'içlemiypor' | Expected (Gold): 'işlemiyor' | Suggestions Returned: [kerpiçleme]
+  - Input: 'i̇ki̇si̇' | Expected (Gold): 'İKİZİ' | Suggestions Returned: [None]
+  - Input: 'i̇nfi̇' | Expected (Gold): 'İNDİ' | Suggestions Returned: [infial]
+  - Input: 'i̇çli' | Expected (Gold): 'İçki' | Suggestions Returned: [içli, inçli]
+  - Input: 'jşrondenlerle' | Expected (Gold): 'Jirondenlerle' | Suggestions Returned: [None]
+  - Input: 'kabus' | Expected (Gold): 'kâbus' | Suggestions Returned: [None]
+  - Input: 'kafalafın' | Expected (Gold): 'kafaların' | Suggestions Returned: [None]
+  - Input: 'kafiristan' | Expected (Gold): 'kâfiristan' | Suggestions Returned: [None]
+  - Input: 'kaldirildigini' | Expected (Gold): 'kaldırıldığını' | Suggestions Returned: [kadirbilirini]
+  - Input: 'kaldirilmis' | Expected (Gold): 'kaldırılmış' | Suggestions Returned: [sildirilmek]
+  - Input: 'kalitimdan' | Expected (Gold): 'kalıtımdan' | Suggestions Returned: [kalitamdan]
+  - Input: 'kameralarran' | Expected (Gold): 'kameralardan' | Suggestions Returned: [None]
+  - Input: 'kameri' | Expected (Gold): 'kamerî' | Suggestions Returned: [None]
+  - Input: 'kamilen' | Expected (Gold): 'kâmilen' | Suggestions Returned: [None]
+  - Input: 'kapatamaacaksinız' | Expected (Gold): 'kapatamayacaksınız' | Suggestions Returned: [kalmamacasınanız]
+  - Input: 'kapattiklari' | Expected (Gold): 'kapattıkları' | Suggestions Returned: [karizmatiklik]
+  - Input: 'kapsulune' | Expected (Gold): 'kapsülüne' | Suggestions Returned: [kapıkulene]
+  - Input: 'karincikta' | Expected (Gold): 'karıncıkta' | Suggestions Returned: [kantincilik]
+  - Input: 'karlı' | Expected (Gold): 'kârlı' | Suggestions Returned: [None]
+  - Input: 'karşılaşacaoları' | Expected (Gold): 'karşılaşacakları' | Suggestions Returned: [None]
+  - Input: 'kasaltan' | Expected (Gold): 'kasaptan' | Suggestions Returned: [kalastan, kasalan, kasalatan, kısaltan, kasaptan]
+  - Input: 'kase' | Expected (Gold): 'kâse' | Suggestions Returned: [None]
+  - Input: 'katataslarından' | Expected (Gold): 'kafataslarından' | Suggestions Returned: [katar katarlarından, katar katarından]
+  - Input: 'katilanlara' | Expected (Gold): 'katılanlara' | Suggestions Returned: [None]
+  - Input: 'katilin' | Expected (Gold): 'katılın' | Suggestions Returned: [None]
+  - Input: 'kaybedrebilşrler' | Expected (Gold): 'kaybedebilirler' | Suggestions Returned: [kaybedebilmeler]
+  - Input: 'kaydikca' | Expected (Gold): 'kaydıkça' | Suggestions Returned: [kaydaca]
+  - Input: 'kelişler' | Expected (Gold): 'Keşişler' | Suggestions Returned: [gelişler, şelikler, yelişler, keşişler, keliler, elişler, kelmişler, klişeler, keşliler, keleşler, delişler, kelikler, kenişler, kesişler, çelişler]
+  - Input: 'keyfilik' | Expected (Gold): 'keyfîlik' | Suggestions Returned: [None]
+  - Input: 'kilica' | Expected (Gold): 'kılıca' | Suggestions Returned: [None]
+  - Input: 'kimusun' | Expected (Gold): 'kimüsün' | Suggestions Returned: [kamusun, kumusun, ki musun, ki-musun, kim usun, kim-usun, kimyonusun]
+  - Input: 'kiordine' | Expected (Gold): 'Koordine' | Suggestions Returned: [koordinene]
+  - Input: 'kipırıntılarını' | Expected (Gold): 'kırıntılarını' | Suggestions Returned: [ayrıntılamalarını]
+  - Input: 'klorucusu' | Expected (Gold): 'korucusu' | Suggestions Returned: [klorcusu, korucusu, lorucusu, klorlucusu, k lorucusu, klor ucusu, klor-ucusu, kloru cusu, kloru-cusu]
+  - Input: 'komş7larınız' | Expected (Gold): 'Komşularınız' | Suggestions Returned: [None]
+  - Input: 'konektörldrdir' | Expected (Gold): 'konektörlerdir' | Suggestions Returned: [örneklendirdir]
+  - Input: 'koronqgraflardan' | Expected (Gold): 'koronagraflardan' | Suggestions Returned: [akselerograflardan]
+  - Input: 'korumayacagini' | Expected (Gold): 'korumayacağını' | Suggestions Returned: [koruyabilmeni]
+  - Input: 'koylerimiz' | Expected (Gold): 'köylerimiz' | Suggestions Returned: [None]
+  - Input: 'kpsina' | Expected (Gold): 'kupasına' | Suggestions Returned: [sinaps]
+  - Input: 'kri̇yoj3ni̇ni̇n' | Expected (Gold): 'KRİYOJENİNİN' | Suggestions Returned: [None]
+  - Input: 'krğptograflar' | Expected (Gold): 'kriptograflar' | Suggestions Returned: [kartograflar]
+  - Input: 'kullanabioirsiniz' | Expected (Gold): 'kullanabilirsiniz' | Suggestions Returned: [None]
+  - Input: 'kullznılabilirler' | Expected (Gold): 'kullanılabilirler' | Suggestions Returned: [None]
+  - Input: 'kumandasi' | Expected (Gold): 'kumandası' | Suggestions Returned: [None]
+  - Input: 'kurese' | Expected (Gold): 'kürese' | Suggestions Returned: [None]
+  - Input: 'kurtulmalarini' | Expected (Gold): 'kurtulmalarını' | Suggestions Returned: [kurtulabilmeni]
+  - Input: 'kurtumamıza' | Expected (Gold): 'kurtulmamıza' | Suggestions Returned: [None]
+  - Input: 'kutukler' | Expected (Gold): 'kütükler' | Suggestions Returned: [None]
+  - Input: 'kömürp' | Expected (Gold): 'kömürü' | Suggestions Returned: [kömür, kömüre, kömür p]
+  - Input: 'kühit' | Expected (Gold): 'Kübit' | Suggestions Returned: [kürit]
+  - Input: 'kümen' | Expected (Gold): 'Lümen' | Suggestions Returned: [None]
+  - Input: 'kündekari' | Expected (Gold): 'kündekâri' | Suggestions Returned: [None]
+  - Input: 'lakabini' | Expected (Gold): 'lakabını' | Suggestions Returned: [la kabini, la-kabini, lak abini, lak-abini, laka bini, laka-bini, kabinini]
+  - Input: 'larçalanmamalarına' | Expected (Gold): 'parçalanmamalarına' | Suggestions Returned: [çaprazlamasınalarına]
+  - Input: 'loggolarin' | Expected (Gold): 'logoların' | Suggestions Returned: [logaritmiğin]
+  - Input: 'lğrenebileceklerini' | Expected (Gold): 'öğrenebileceklerini' | Suggestions Returned: [desteklenebilmelerini]
+  - Input: 'madenvilik' | Expected (Gold): 'Madencilik' | Suggestions Returned: [None]
+  - Input: 'mahallilik' | Expected (Gold): 'mahallîlik' | Suggestions Returned: [None]
+  - Input: 'mahkukat' | Expected (Gold): 'mahkûkât' | Suggestions Returned: [mahkûkat, mahkûkât, mahkukta, mahlukat, mahkuka, mahrukat]
+  - Input: 'mani' | Expected (Gold): 'mâni' | Suggestions Returned: [None]
+  - Input: 'maniasız' | Expected (Gold): 'mâniasız' | Suggestions Returned: [None]
+  - Input: 'mattuews' | Expected (Gold): 'MATTHEWS' | Suggestions Returned: [malumattar]
+  - Input: 'mefkureci' | Expected (Gold): 'mefkûreci' | Suggestions Returned: [None]
+  - Input: 'memiğimiz' | Expected (Gold): 'kemiğimiz' | Suggestions Returned: [emiğimiz, mimiğimiz, meliğimiz, mekiğimiz, kemiğimiz, m emiğimiz, mem iğimiz, mem-iğimiz]
+  - Input: 'merkezilik' | Expected (Gold): 'merkezîlik' | Suggestions Returned: [None]
+  - Input: 'mikro0lastiklere' | Expected (Gold): 'Mikroplastiklere' | Suggestions Returned: [None]
+  - Input: 'mikzil' | Expected (Gold): 'Mikail' | Suggestions Returned: [mikâil]
+  - Input: 'milli' | Expected (Gold): 'millî' | Suggestions Returned: [None]
+  - Input: 'millilik' | Expected (Gold): 'millîlik' | Suggestions Returned: [None]
+  - Input: 'mirici' | Expected (Gold): 'mirîci' | Suggestions Returned: [None]
+  - Input: 'mizragidir' | Expected (Gold): 'mızrağıdır' | Suggestions Returned: [mizaçgiridir]
+  - Input: 'mrdqasal' | Expected (Gold): 'medyasal' | Suggestions Returned: [masalsal]
+  - Input: 'mtodunu' | Expected (Gold): 'metodunu' | Suggestions Returned: [None]
+  - Input: 'muteahhitleerdir' | Expected (Gold): 'müteahhitlerdir' | Suggestions Returned: [mutlak değerdir]
+  - Input: 'mürwttebat' | Expected (Gold): 'mürettebat' | Suggestions Returned: [None]
+  - Input: 'mısırpılardan' | Expected (Gold): 'Mısırlılardan' | Suggestions Returned: [mısırılardan]
+  - Input: 'nDşMIU' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'nazım' | Expected (Gold): 'nâzım' | Suggestions Returned: [None]
+  - Input: 'neftileştirme' | Expected (Gold): 'neftîleştirme' | Suggestions Returned: [None]
+  - Input: 'neokorteks4' | Expected (Gold): 'neokortekse' | Suggestions Returned: [None]
+  - Input: 'nesneperinden' | Expected (Gold): 'nesnelerinden' | Suggestions Returned: [nesnelliğinden]
+  - Input: 'nimbux' | Expected (Gold): 'Nimbus' | Suggestions Returned: [None]
+  - Input: 'nissq' | Expected (Gold): 'Nissa' | Suggestions Returned: [nispi]
+  - Input: 'nogu' | Expected (Gold): 'notu' | Suggestions Returned: [noku, notu, nomu]
+  - Input: 'nosissptörlerden' | Expected (Gold): 'nosiseptörlerden' | Suggestions Returned: [fotoreseptörlerden]
+  - Input: 'nörotransmitt3ri' | Expected (Gold): 'nörotransmitteri' | Suggestions Returned: [None]
+  - Input: 'nötrinopardan' | Expected (Gold): 'nötrinolardan' | Suggestions Returned: [antiloplardan]
+  - Input: 'ogretimdeki' | Expected (Gold): 'öğretimdeki' | Suggestions Returned: [retinografimdeki]
+  - Input: 'ogutup' | Expected (Gold): 'öğütüp' | Suggestions Returned: [okutup, ocutup]
+  - Input: 'olculup' | Expected (Gold): 'ölçülüp' | Suggestions Returned: [olculuğ, olculu, olulup, olculuk, olcu lup, olcu-lup, olculu p]
+  - Input: 'olmadigi' | Expected (Gold): 'olmadığı' | Suggestions Returned: [olmadık]
+  - Input: 'opliklerinizi' | Expected (Gold): 'ipliklerinizi' | Suggestions Returned: [apliklerinizi, ipliklerinizi, optiklerinizi]
+  - Input: 'ormanla5ımızı' | Expected (Gold): 'Ormanlarımızı' | Suggestions Returned: [None]
+  - Input: 'ormanıj' | Expected (Gold): 'ormanın' | Suggestions Returned: [ormanım, ormanı, ormanın, ormanız, ormanı j, ormancı]
+  - Input: 'ornegindeki' | Expected (Gold): 'örneğindeki' | Suggestions Returned: [ornitorengindeki]
+  - Input: 'ortaokuk' | Expected (Gold): 'Ortaokul' | Suggestions Returned: [None]
+  - Input: 'panelperdeki' | Expected (Gold): 'Panellerdeki' | Suggestions Returned: [panelerdeki, panellerdeki, panel perdeki, panel-perdeki, pervanelideki]
+  - Input: 'panzerlerijin' | Expected (Gold): 'panzerlerinin' | Suggestions Returned: [panzerlerimin]
+  - Input: 'parcalayacak' | Expected (Gold): 'parçalayacak' | Suggestions Returned: [None]
+  - Input: 'parcalayinca' | Expected (Gold): 'parçalayınca' | Suggestions Returned: [None]
+  - Input: 'parcalayip' | Expected (Gold): 'parçalayıp' | Suggestions Returned: [parlayabilip]
+  - Input: 'parsomenin' | Expected (Gold): 'parşömenin' | Suggestions Returned: [parsellemenin]
+  - Input: 'perdelerdekp' | Expected (Gold): 'perdelerdeki' | Suggestions Returned: [None]
+  - Input: 'pizzalarinin' | Expected (Gold): 'pizzalarının' | Suggestions Returned: [alizarininin]
+  - Input: 'profesyoçnelliğinizği' | Expected (Gold): 'profesyonelliğinizi' | Suggestions Returned: [profesyonelleştirme]
+  - Input: 'prosedurfde' | Expected (Gold): 'prosedürde' | Suggestions Returned: [None]
+  - Input: 'psikedeloklerin' | Expected (Gold): 'Psikedeliklerin' | Suggestions Returned: [psikotekniklerin]
+  - Input: 'pwsi̇fi̇k' | Expected (Gold): 'PASİFİK' | Suggestions Returned: [None]
+  - Input: 'raorundan' | Expected (Gold): 'raporundan' | Suggestions Returned: [None]
+  - Input: 're5inalarımızdaki' | Expected (Gold): 'retinalarımızdaki' | Suggestions Returned: [None]
+  - Input: 'reeearcher' | Expected (Gold): 'researcher' | Suggestions Returned: [None]
+  - Input: 'reportwd' | Expected (Gold): 'reported' | Suggestions Returned: [None]
+  - Input: 'reservstions' | Expected (Gold): 'reservations' | Suggestions Returned: [restitüsyon]
+  - Input: 'ritüwllerinden' | Expected (Gold): 'ritüellerinden' | Suggestions Returned: [None]
+  - Input: 'rsngimiz' | Expected (Gold): 'rengimiz' | Suggestions Returned: [None]
+  - Input: 's7ları' | Expected (Gold): 'suları' | Suggestions Returned: [None]
+  - Input: 'sadır' | Expected (Gold): 'sâdır' | Suggestions Returned: [None]
+  - Input: 'safmallardan' | Expected (Gold): 'sarmallardan' | Suggestions Returned: [mafsallardan, sarmallardan]
+  - Input: 'saglamadigini' | Expected (Gold): 'sağlamadığını' | Suggestions Returned: [samanrengini]
+  - Input: 'saglayabilecegimizi' | Expected (Gold): 'sağlayabileceğimizi' | Suggestions Returned: [None]
+  - Input: 'sahtekarlık' | Expected (Gold): 'sahtekârlık' | Suggestions Returned: [None]
+  - Input: 'satilacak' | Expected (Gold): 'satılacak' | Suggestions Returned: [None]
+  - Input: 'satiliga' | Expected (Gold): 'satılığa' | Suggestions Returned: [sathilik]
+  - Input: 'sekillendirin' | Expected (Gold): 'şekillendirin' | Suggestions Returned: [None]
+  - Input: 'serptigimiz' | Expected (Gold): 'serptiğimiz' | Suggestions Returned: [None]
+  - Input: 'sesimş' | Expected (Gold): 'sesimi' | Suggestions Returned: [sesmiş, sesimi, sesim, sesime, sesim ş, seselim]
+  - Input: 'seytanlastirildi' | Expected (Gold): 'şeytanlaştırıldı' | Suggestions Returned: [sanayileştirildi]
+  - Input: 'sigiri' | Expected (Gold): 'sığırı' | Suggestions Returned: [siniri, yedigiri]
+  - Input: 'sinagoglarinin' | Expected (Gold): 'sinagoglarının' | Suggestions Returned: [sloganvarinin]
+  - Input: 'sksyalistlerden' | Expected (Gold): 'sosyalistlerden' | Suggestions Returned: [sosyalistliklerden]
+  - Input: 'sliverildik' | Expected (Gold): 'salıverildik' | Suggestions Returned: [siliverildik]
+  - Input: 'sol7canı' | Expected (Gold): 'solucanı' | Suggestions Returned: [None]
+  - Input: 'sptamsamiz' | Expected (Gold): 'saptamamız' | Suggestions Returned: [samimimiz]
+  - Input: 'stelka' | Expected (Gold): 'Stella' | Suggestions Returned: [kestel]
+  - Input: 'stereosilyayi' | Expected (Gold): 'stereosilyayı' | Suggestions Returned: [stereografiyi]
+  - Input: 'stle' | Expected (Gold): 'etle' | Suggestions Returned: [setle, stile, sitle, sele, etle, sile, itle, ötle, İtle, elestle]
+  - Input: 'sunhcu' | Expected (Gold): 'sunucu' | Suggestions Returned: [sunacu, sunicu, sunucu]
+  - Input: 'superbilgisayarı' | Expected (Gold): 'süperbilgisayarı' | Suggestions Returned: [elbilgisayarı]
+  - Input: 'sureyi' | Expected (Gold): 'süreyi' | Suggestions Returned: [None]
+  - Input: 'surukledikce' | Expected (Gold): 'sürükledikçe' | Suggestions Returned: [nakledilmece]
+  - Input: 'suruletr' | Expected (Gold): 'sürüler' | Suggestions Returned: [susturul]
+  - Input: 'söylediklerinkzin' | Expected (Gold): 'söylediklerinizin' | Suggestions Returned: [None]
+  - Input: 'süktaz' | Expected (Gold): 'sükraz' | Suggestions Returned: [laktaz]
+  - Input: 'sükun' | Expected (Gold): 'sükûn' | Suggestions Returned: [None]
+  - Input: 'sükunetli' | Expected (Gold): 'sükûnetli' | Suggestions Returned: [None]
+  - Input: 'sükut' | Expected (Gold): 'sükût' | Suggestions Returned: [None]
+  - Input: 'sükuti' | Expected (Gold): 'sükûti' | Suggestions Returned: [None]
+  - Input: 'sürülerijden' | Expected (Gold): 'sürülerinden' | Suggestions Returned: [None]
+  - Input: 'sımartırlar' | Expected (Gold): 'şımartırlar' | Suggestions Returned: [None]
+  - Input: 'sını4ında' | Expected (Gold): 'sınırında' | Suggestions Returned: [None]
+  - Input: 'sıonuncuan' | Expected (Gold): 'sonuncudan' | Suggestions Returned: [sonuncun]
+  - Input: 'sızdirılan' | Expected (Gold): 'sızdırılan' | Suggestions Returned: [None]
+  - Input: 'taggibg' | Expected (Gold): 'tagging' | Suggestions Returned: [tagaddi]
+  - Input: 'tanismamizin' | Expected (Gold): 'tanışmamızın' | Suggestions Returned: [tamirhanemizin]
+  - Input: 'tarihi' | Expected (Gold): 'tarihî' | Suggestions Returned: [None]
+  - Input: 'tartisilmisti' | Expected (Gold): 'tartışılmıştı' | Suggestions Returned: [militaristi]
+  - Input: 'tedrici' | Expected (Gold): 'tedricî' | Suggestions Returned: [None]
+  - Input: 'tehditkar' | Expected (Gold): 'tehditkâr' | Suggestions Returned: [None]
+  - Input: 'tekapu' | Expected (Gold): 'tekâpu' | Suggestions Returned: [None]
+  - Input: 'teknimlerden' | Expected (Gold): 'tekniklerden' | Suggestions Returned: [teknikerlerden, terimlerlerden, terimlerden]
+  - Input: 'teknolojilerimğzin' | Expected (Gold): 'teknolojilerimizin' | Suggestions Returned: [None]
+  - Input: 'telkihler' | Expected (Gold): 'telkinler' | Suggestions Returned: [None]
+  - Input: 'temizlenmemis' | Expected (Gold): 'temizlenmemiş' | Suggestions Returned: [None]
+  - Input: 'tenkidi' | Expected (Gold): 'tenkidî' | Suggestions Returned: [None]
+  - Input: 'tesilcilerindweni' | Expected (Gold): 'temsilcilerindendi' | Suggestions Returned: [ötesinde berisindeni]
+  - Input: 'tiderildikten' | Expected (Gold): 'giderildikten' | Suggestions Returned: [None]
+  - Input: 'tqşıyabilecekleri' | Expected (Gold): 'taşıyabilecekleri' | Suggestions Returned: [None]
+  - Input: 'tugamazdık' | Expected (Gold): 'tutamazdık' | Suggestions Returned: [None]
+  - Input: 'turkcelestirmiş' | Expected (Gold): 'türkçeleştirmiş' | Suggestions Returned: [None]
+  - Input: 'tutacajsınız' | Expected (Gold): 'tutacaksınız' | Suggestions Returned: [None]
+  - Input: 'tüple4i' | Expected (Gold): 'tüpleri' | Suggestions Returned: [None]
+  - Input: 'uameson' | Expected (Gold): 'Jameson' | Suggestions Returned: [None]
+  - Input: 'uclusu' | Expected (Gold): 'üçlüsü' | Suggestions Returned: [uçlusu, culusu, uslucu, ucusu, ulusu, uculusu, lucusu, urlusu, utlusu, unlusu, uslusu, uylusu, uzlusu, uflusu]
+  - Input: 'ulasmamizi' | Expected (Gold): 'ulaşmamızı' | Suggestions Returned: [None]
+  - Input: 'uramıyordum' | Expected (Gold): 'duramıyordum' | Suggestions Returned: [ıramıyordum, utamıyordum, unamıyordum, duramıyordum, kuramıyordum, buramıyordum, vuramıyordum, uğramıyordum]
+  - Input: 'uyariyi' | Expected (Gold): 'uyarıyı' | Suggestions Returned: [uy ariyi, uy-ariyi, uyar iyi, uyar-iyi, ihtiyariyi]
+  - Input: 'uyarlamaşı' | Expected (Gold): 'Uyarlamalı' | Suggestions Returned: [uyarlaması, uyarlamışa, uyarlamalı, uyarlamışı, uyarlamadı, uyarlamanı, uyarlamamı, uyarlamayı, uyarlamazı, uyarlamacı]
+  - Input: 'uydurma7ı' | Expected (Gold): 'uydurmayı' | Suggestions Returned: [None]
+  - Input: 'uygupayabileceğimize' | Expected (Gold): 'uygulayabileceğimize' | Suggestions Returned: [uygulanabilirliğimize]
+  - Input: 'uyumsuzluiu' | Expected (Gold): 'uyumsuzluğu' | Suggestions Returned: [uyumsuzlulu, uyumsuzlunu, uyumsuzlusu, uyumsuzlumu, uyumsuzluyu, uyumsuzlucu, uyumsuzluğu]
+  - Input: 'uzaklastirmayi' | Expected (Gold): 'uzaklaştırmayı' | Suggestions Returned: [uzaklaştırmak]
+  - Input: 'uçabiliykrlar' | Expected (Gold): 'uçabiliyorlar' | Suggestions Returned: [uçarbalıklarlar]
+  - Input: 'uçaklarınxan' | Expected (Gold): 'uçaklarından' | Suggestions Returned: [uçaklarınsan]
+  - Input: 'vadisndedir' | Expected (Gold): 'vadisindedir' | Suggestions Returned: [vadindedir, vadisindedir]
+  - Input: 'vahsi' | Expected (Gold): 'vahşi' | Suggestions Returned: [None]
+  - Input: 'vakıa' | Expected (Gold): 'vâkıâ' | Suggestions Returned: [None]
+  - Input: 'vakıf' | Expected (Gold): 'vâkıf' | Suggestions Returned: [None]
+  - Input: 'varis' | Expected (Gold): 'vâris' | Suggestions Returned: [None]
+  - Input: 'varislik' | Expected (Gold): 'vârislik' | Suggestions Returned: [None]
+  - Input: 'varissiz' | Expected (Gold): 'vârissiz' | Suggestions Returned: [None]
+  - Input: 'varsahabiliriz' | Expected (Gold): 'varsayabiliriz' | Suggestions Returned: [None]
+  - Input: 'varsayacaklardk' | Expected (Gold): 'varsayacaklardı' | Suggestions Returned: [None]
+  - Input: 'villagda' | Expected (Gold): 'Villagra' | Suggestions Returned: [villada, villanda, villamda, villa gda, villa-gda]
+  - Input: 'vurmasini' | Expected (Gold): 'vurmasını' | Suggestions Returned: [vurma sini, vurma-sini, vurabilmesini]
+  - Input: 'wkciğerlerinizi' | Expected (Gold): 'akciğerlerinizi' | Suggestions Returned: [akciğerlilerinizi]
+  - Input: 'wlışkanlıklarınıza' | Expected (Gold): 'alışkanlıklarınıza' | Suggestions Returned: [ışınkararlılıklarınıza]
+  - Input: 'wwapons' | Expected (Gold): 'weapons' | Suggestions Returned: [ponponsuz]
+  - Input: 'xhamp' | Expected (Gold): 'Champ' | Suggestions Returned: [hampayı]
+  - Input: 'xsorarsan' | Expected (Gold): 'sorarsan' | Suggestions Returned: [None]
+  - Input: 'yVVEzL' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'yaatıvılıktan' | Expected (Gold): 'yaratıcılıktan' | Suggestions Returned: [yatılılıktan]
+  - Input: 'yad' | Expected (Gold): 'yâd' | Suggestions Returned: [None]
+  - Input: 'yakildikca' | Expected (Gold): 'yakıldıkça' | Suggestions Returned: [tiryakilik]
+  - Input: 'yanindaydim' | Expected (Gold): 'yanındaydım' | Suggestions Returned: [yanindeydim]
+  - Input: 'yapabildigimize' | Expected (Gold): 'yapabildiğimize' | Suggestions Returned: [None]
+  - Input: 'yapilmistir' | Expected (Gold): 'yapılmıştır' | Suggestions Returned: [yampiriliktir]
+  - Input: 'yapmasaydıo' | Expected (Gold): 'yapmasaydık' | Suggestions Returned: [yapmasaydı, yapmasaydık, yapmasaydın, yapmasaydım, yapmasaydı o, yapmacıksız]
+  - Input: 'yar' | Expected (Gold): 'yâr' | Suggestions Returned: [None]
+  - Input: 'yaralqayıci' | Expected (Gold): 'yaralayıcı' | Suggestions Returned: [yaralayış]
+  - Input: 'yaran' | Expected (Gold): 'yâran' | Suggestions Returned: [None]
+  - Input: 'yarlik' | Expected (Gold): 'yârlik' | Suggestions Returned: [None]
+  - Input: 'yasaklanmamisti' | Expected (Gold): 'yasaklanmamıştı' | Suggestions Returned: [yasaklanmak]
+  - Input: 'yasamayacaklari' | Expected (Gold): 'yaşamayacakları' | Suggestions Returned: [yasamayacakları, yasamayacaklar, yasamayacaklara]
+  - Input: 'yasamlarinin' | Expected (Gold): 'yaşamlarının' | Suggestions Returned: [yasaklayabilinin]
+  - Input: 'yataginin' | Expected (Gold): 'yatağının' | Suggestions Returned: [yatabilinin]
+  - Input: 'yatgılarımızın' | Expected (Gold): 'yargılarımızın' | Suggestions Returned: [None]
+  - Input: 'yayşimlanirken' | Expected (Gold): 'yayımlanırken' | Suggestions Returned: [yayımlayabilirken]
+  - Input: 'yaşayabkleceğini' | Expected (Gold): 'yaşayabileceğini' | Suggestions Returned: [yaprakböceğini]
+  - Input: 'yegah' | Expected (Gold): 'yegâh' | Suggestions Returned: [None]
+  - Input: 'yeriyi' | Expected (Gold): 'geriyi' | Suggestions Returned: [None]
+  - Input: 'yetkisii' | Expected (Gold): 'yetkisinin' | Suggestions Returned: [yetkisi, yetkisili, yetkisini, yetkisisi, yetkisimi, yetkisiyi, yetkisizi, yetkisici, yetkisin, yetkisim, yetkisiz, yetkisi i]
+  - Input: 'yikilir' | Expected (Gold): 'yıkılır' | Suggestions Returned: [yiyilir, yitilir, dikilir, sikilir, yirmilik]
+  - Input: 'yildirimlar' | Expected (Gold): 'yıldırımlar' | Suggestions Returned: [None]
+  - Input: 'yudumla4ken' | Expected (Gold): 'yudumlarken' | Suggestions Returned: [None]
+  - Input: 'yukurtaliklar' | Expected (Gold): 'YUMURTALIKLAR' | Suggestions Returned: [None]
+  - Input: 'yumurtwnin' | Expected (Gold): 'YUMURTANIN' | Suggestions Returned: [yumurtan]
+  - Input: 'yöntemlsrimiz' | Expected (Gold): 'yöntemlerimiz' | Suggestions Returned: [yöntemliliğimiz]
+  - Input: 'yırtıcılarındwn' | Expected (Gold): 'yırtıcılarından' | Suggestions Returned: [yırtıcıların]
+  - Input: 'zageri̇' | Expected (Gold): 'ZAFERİ' | Suggestions Returned: [geriatri]
+  - Input: 'zati' | Expected (Gold): 'zatî' | Suggestions Returned: [None]
+  - Input: 'zaçamayacağimı' | Expected (Gold): 'açamayacağımı' | Suggestions Returned: [yağlamayağımı]
+  - Input: 'zifiri' | Expected (Gold): 'zifirî' | Suggestions Returned: [None]
+  - Input: 'zorundadir' | Expected (Gold): 'zorundadır' | Suggestions Returned: [None]
+  - Input: 'ç3kirdeklerinin' | Expected (Gold): 'çekirdeklerinin' | Suggestions Returned: [None]
+  - Input: 'çekiliy0r' | Expected (Gold): 'çekiliyor' | Suggestions Returned: [None]
+  - Input: 'çeksbileceğini' | Expected (Gold): 'çekebileceğini' | Suggestions Returned: [bilecenliğini]
+  - Input: 'çözeceğimizp' | Expected (Gold): 'çözeceğimizi' | Suggestions Returned: [çözeceğimiz, çözeceğimize, çözeceğimizi, çözeceğimiz p, örümceğimsi]
+  - Input: 'çıkabkleceklerini' | Expected (Gold): 'çıkabileceklerini' | Suggestions Returned: [kabukböceklerilerini]
+  - Input: 'çıkacqğınızı' | Expected (Gold): 'çıkacağınızı' | Suggestions Returned: [None]
+  - Input: 'çıoarabiliyorlar' | Expected (Gold): 'çıkarabiliyorlar' | Suggestions Returned: [çıkarabililiyorlar, çıkarabiliyorlar, çığırabililiyorlar, çığırabiliyorlar]
+  - Input: 'öPLUG' | Expected (Gold): '' | Suggestions Returned: [luga]
+  - Input: 'öekirdeklerden' | Expected (Gold): 'çekirdeklerden' | Suggestions Returned: [None]
+  - Input: 'ögrenilememis' | Expected (Gold): 'öğrenilememiş' | Suggestions Returned: [direnilebilme]
+  - Input: 'öngörülpyor' | Expected (Gold): 'öngörülüyor' | Suggestions Returned: [öngörülülük]
+  - Input: 'özelleştirilıemelidir' | Expected (Gold): 'özelleştirilmemelidir' | Suggestions Returned: [özelleştirebilmelidir]
+  - Input: 'özgprüz' | Expected (Gold): 'özgürüz' | Suggestions Returned: [None]
+  - Input: 'ükCĞM' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'ğodcast' | Expected (Gold): 'Podcast' | Suggestions Returned: [soğdca]
+  - Input: 'ılmamıştır' | Expected (Gold): 'yılmamıştır' | Suggestions Returned: [ulmamıştır, olmamıştır, rılmamıştır, ılımamıştır, kılmamıştır, yılmamıştır, almamıştır, ılgamıştır, ıhmamıştır]
+  - Input: 'ısı6ıcılarından' | Expected (Gold): 'ısıtıcılarından' | Suggestions Returned: [None]
+  - Input: 'ızgaralwrdan' | Expected (Gold): 'ızgaralardan' | Suggestions Returned: [ızgaralıdan]
+  - Input: 'şekli' | Expected (Gold): 'şeklî' | Suggestions Returned: [None]
+  - Input: 'şemsi' | Expected (Gold): 'şemsî' | Suggestions Returned: [None]
+  - Input: 'şikayet' | Expected (Gold): 'şikâyet' | Suggestions Returned: [None]
+  - Input: 'şimali' | Expected (Gold): 'şimalî' | Suggestions Returned: [None]
+  - Input: 'şistiten' | Expected (Gold): 'şiştikten' | Suggestions Returned: [şistten]
+
+
+================================================================================
+TEST SET: Turkspell Benchmark V1 (TDK + Dil Derneği)
+================================================================================
+
+--- Error Detection Precision (%) Drops (False Positives: 0 words) ---
+Correct words that were incorrectly flagged as misspelled:
+
+--- Error Detection Recall (%) Drops (False Negatives: 169 words) ---
+Misspelled words that were not flagged as misspelled:
+  - Input: '5abağınızın' | Expected (Gold): 'tabağınızın'
+  - Input: '5adabileceği' | Expected (Gold): 'tadabileceği'
+  - Input: '6aramayabilirler' | Expected (Gold): 'yaramayabilirler'
+  - Input: '6eknedekileri' | Expected (Gold): 'teknedekileri'
+  - Input: '6oktan' | Expected (Gold): 'Yoktan'
+  - Input: '6uhafliklari' | Expected (Gold): 'TUHAFLIKLARI'
+  - Input: '6ığınlarındaki' | Expected (Gold): 'yığınlarındaki'
+  - Input: 'Ademci' | Expected (Gold): 'Âdemci'
+  - Input: 'Celalilik' | Expected (Gold): 'Celâlilik'
+  - Input: 'Computer' | Expected (Gold): ''
+  - Input: 'Egilim' | Expected (Gold): 'Eğilim'
+  - Input: 'Elazığlılık' | Expected (Gold): 'Elâzığlılık'
+  - Input: 'Turunun' | Expected (Gold): 'Türünün'
+  - Input: 'Yasanan' | Expected (Gold): 'Yaşanan'
+  - Input: 'a5ttırıcılardan' | Expected (Gold): 'arttırıcılardan'
+  - Input: 'acizleşebilme' | Expected (Gold): 'âcizleşebilme'
+  - Input: 'acizlik' | Expected (Gold): 'âcizlik'
+  - Input: 'aglarla' | Expected (Gold): 'ağlarla'
+  - Input: 'akrabala5ınızda' | Expected (Gold): 'akrabalarınızda'
+  - Input: 'alemşümullük' | Expected (Gold): 'âlemşümullük'
+  - Input: 'alimlik' | Expected (Gold): 'âlimlik'
+  - Input: 'aliyyülala' | Expected (Gold): 'aliyyülâlâ'
+  - Input: 'amalık' | Expected (Gold): 'âmâlık'
+  - Input: 'aq7ascope' | Expected (Gold): 'Aquascope'
+  - Input: 'arasındakile4e' | Expected (Gold): 'arasındakilere'
+  - Input: 'ayrın5ılardan' | Expected (Gold): 'ayrıntılardan'
+  - Input: 'ayırabili4ler' | Expected (Gold): 'ayırabilirler'
+  - Input: 'azal6mamız' | Expected (Gold): 'azaltmamız'
+  - Input: 'aşmadım' | Expected (Gold): 'almadım'
+  - Input: 'aşıkane' | Expected (Gold): 'âşıkane'
+  - Input: 'aşıklı' | Expected (Gold): 'âşıklı'
+  - Input: 'aşıklık' | Expected (Gold): 'âşıklık'
+  - Input: 'aşıktaş' | Expected (Gold): 'âşıktaş'
+  - Input: 'b7laşsa' | Expected (Gold): 'bulaşsa'
+  - Input: 'ba4izdi' | Expected (Gold): 'barizdi'
+  - Input: 'bakabilec4ği' | Expected (Gold): 'bakabileceği'
+  - Input: 'basili' | Expected (Gold): 'basılı'
+  - Input: 'bastırma7a' | Expected (Gold): 'bastırmaya'
+  - Input: 'batıni' | Expected (Gold): 'Bâtıni'
+  - Input: 'başa5ma' | Expected (Gold): 'başarma'
+  - Input: 'beniadem' | Expected (Gold): 'beniâdem'
+  - Input: 'beslenebildikle4i' | Expected (Gold): 'beslenebildikleri'
+  - Input: 'boynunuz7n' | Expected (Gold): 'boynunuzun'
+  - Input: 'boynız' | Expected (Gold): 'boynuz'
+  - Input: 'bundam' | Expected (Gold): 'Bundan'
+  - Input: 'bölünebilec4ği' | Expected (Gold): 'bölünebileceği'
+  - Input: 'c4hennem' | Expected (Gold): 'cehennem'
+  - Input: 'cesar3tlerinden' | Expected (Gold): 'cesaretlerinden'
+  - Input: 'd4nizaltısının' | Expected (Gold): 'denizaltısının'
+  - Input: 'dahilik' | Expected (Gold): 'dâhilik'
+  - Input: 'dahiyane' | Expected (Gold): 'dâhiyane'
+  - Input: 'derinlikle4i' | Expected (Gold): 'derinlikleri'
+  - Input: 'dizisind3' | Expected (Gold): 'dizisinde'
+  - Input: 'dokumuydu' | Expected (Gold): 'dökümüydü'
+  - Input: 'el3ktrotlardan' | Expected (Gold): 'elektrotlardan'
+  - Input: 'erfur6' | Expected (Gold): 'Erfurt'
+  - Input: 'etkili7orlar' | Expected (Gold): 'etkiliyorlar'
+  - Input: 'etkiliy0r' | Expected (Gold): 'etkiliyor'
+  - Input: 'ficin9' | Expected (Gold): 'Ficino'
+  - Input: 'ge6irilebileceği' | Expected (Gold): 'getirilebileceği'
+  - Input: 'geleceğinizin' | Expected (Gold): 'Geleceğimizin'
+  - Input: 'ger3kiyor' | Expected (Gold): 'gerekiyor'
+  - Input: 'gizlenebiliy9rlardı' | Expected (Gold): 'gizlenebiliyorlardı'
+  - Input: 'gö5üntülenmiş' | Expected (Gold): 'görüntülenmiş'
+  - Input: 'görüntülerinsen' | Expected (Gold): 'görüntülerinden'
+  - Input: 'göstergelerind3n' | Expected (Gold): 'göstergelerinden'
+  - Input: 'gülgun' | Expected (Gold): 'gülgûn'
+  - Input: 'günaşık' | Expected (Gold): 'günâşık'
+  - Input: 'gıdala5ınızın' | Expected (Gold): 'Gıdalarınızın'
+  - Input: 'hakimevi' | Expected (Gold): 'hâkimevi'
+  - Input: 'hakimiyet' | Expected (Gold): 'hâkimiyet'
+  - Input: 'hakimlik' | Expected (Gold): 'hâkimlik'
+  - Input: 'hakkısükut' | Expected (Gold): 'hakkısükût'
+  - Input: 'halele5inde' | Expected (Gold): 'halelerinde'
+  - Input: 'halsizleşmek' | Expected (Gold): 'hâlsizleşmek'
+  - Input: 'harcıalem' | Expected (Gold): 'harcıâlem'
+  - Input: 'hayasız' | Expected (Gold): 'hayâsız'
+  - Input: 'hayasızca' | Expected (Gold): 'hayâsızca'
+  - Input: 'hayasızcasına' | Expected (Gold): 'hayâsızcasına'
+  - Input: 'hazırla6abilecekleri' | Expected (Gold): 'hazırlayabilecekleri'
+  - Input: 'hemhallik' | Expected (Gold): 'hemhâllik'
+  - Input: 'hüc4elerimizde' | Expected (Gold): 'hücrelerimizde'
+  - Input: 'ilkim' | Expected (Gold): 'ilkin'
+  - Input: 'im0ulslarımızı' | Expected (Gold): 'impulslarımızı'
+  - Input: 'indirebiliy9rsunuz' | Expected (Gold): 'indirebiliyorsunuz'
+  - Input: 'islemesi' | Expected (Gold): 'işlemesi'
+  - Input: 'islemeyle' | Expected (Gold): 'işlemeyle'
+  - Input: 'istemeyebilecekl4ri' | Expected (Gold): 'istemeyebilecekleri'
+  - Input: 'içindekile5in' | Expected (Gold): 'içindekilerin'
+  - Input: 'işar3tlerden' | Expected (Gold): 'işaretlerden'
+  - Input: 'k4çilerinizi' | Expected (Gold): 'Keçilerinizi'
+  - Input: 'ka5ıştırmasını' | Expected (Gold): 'karıştırmasını'
+  - Input: 'karsızca' | Expected (Gold): 'kârsızca'
+  - Input: 'kasi5eritlerden' | Expected (Gold): 'Kasiteritlerden'
+  - Input: 'katabilirs4niz' | Expected (Gold): 'katabilirseniz'
+  - Input: 'katilin' | Expected (Gold): 'katılın'
+  - Input: 'komş7larınız' | Expected (Gold): 'Komşularınız'
+  - Input: 'konakçı7ı' | Expected (Gold): 'konakçıyı'
+  - Input: 'kri̇yoj3ni̇ni̇n' | Expected (Gold): 'KRİYOJENİNİN'
+  - Input: 'kullanılabilec3ğini' | Expected (Gold): 'kullanılabileceğini'
+  - Input: 'kuvve5lendirdiğini' | Expected (Gold): 'kuvvetlendirdiğini'
+  - Input: 'kökeleştirmek' | Expected (Gold): 'köleleştirmek'
+  - Input: 'kümen' | Expected (Gold): 'Lümen'
+  - Input: 'm4kiklerinden' | Expected (Gold): 'Mekiklerinden'
+  - Input: 'mahkumane' | Expected (Gold): 'mahkûmane'
+  - Input: 'maniasız' | Expected (Gold): 'mâniasız'
+  - Input: 'mefkure' | Expected (Gold): 'mefkûre'
+  - Input: 'mefkureci' | Expected (Gold): 'mefkûreci'
+  - Input: 'melekut' | Expected (Gold): 'melekût'
+  - Input: 'meşkuk' | Expected (Gold): 'meşkûk'
+  - Input: 'mikro0lastiklere' | Expected (Gold): 'Mikroplastiklere'
+  - Input: 'mu6fağımızdaki' | Expected (Gold): 'mutfağımızdaki'
+  - Input: 'neokorteks4' | Expected (Gold): 'neokortekse'
+  - Input: 'nörotransmitt3ri' | Expected (Gold): 'nörotransmitteri'
+  - Input: 'oldurdu' | Expected (Gold): 'öldürdü'
+  - Input: 'oldurdunuz' | Expected (Gold): 'öldürdünüz'
+  - Input: 'oluşt8rduğu' | Expected (Gold): 'Oluşturduğu'
+  - Input: 'ormanla5ımızı' | Expected (Gold): 'Ormanlarımızı'
+  - Input: 'paraşütle4den' | Expected (Gold): 'paraşütlerden'
+  - Input: 'piramid3' | Expected (Gold): 'piramide'
+  - Input: 'puls4' | Expected (Gold): 'Pulse'
+  - Input: 're5inalarımızdaki' | Expected (Gold): 'retinalarımızdaki'
+  - Input: 'reddihakim' | Expected (Gold): 'reddihâkim'
+  - Input: 'roketlerind4n' | Expected (Gold): 'roketlerinden'
+  - Input: 'rüku' | Expected (Gold): 'rükû'
+  - Input: 's7ları' | Expected (Gold): 'suları'
+  - Input: 'sabi5se' | Expected (Gold): 'sabitse'
+  - Input: 'sekilden' | Expected (Gold): 'şekilden'
+  - Input: 'sekillendirin' | Expected (Gold): 'şekillendirin'
+  - Input: 'seçicile5dir' | Expected (Gold): 'seçicilerdir'
+  - Input: 'sol7canı' | Expected (Gold): 'solucanı'
+  - Input: 'sureyi' | Expected (Gold): 'süreyi'
+  - Input: 'sükun' | Expected (Gold): 'sükûn'
+  - Input: 'sükunetli' | Expected (Gold): 'sükûnetli'
+  - Input: 'sükut' | Expected (Gold): 'sükût'
+  - Input: 'sükuti' | Expected (Gold): 'sükûti'
+  - Input: 'sını4ında' | Expected (Gold): 'sınırında'
+  - Input: 't3lefonlarimizi' | Expected (Gold): 'TELEFONLARIMIZI'
+  - Input: 't4pkimelerinden' | Expected (Gold): 'tepkimelerinden'
+  - Input: 'teknolojilerinsen' | Expected (Gold): 'teknolojilerinden'
+  - Input: 'teknoloji̇le5i̇nden' | Expected (Gold): 'TEKNOLOJİLERİNDEN'
+  - Input: 'telkihler' | Expected (Gold): 'telkinler'
+  - Input: 'toplayabilm3miz' | Expected (Gold): 'toplayabilmemiz'
+  - Input: 'topraklarınsan' | Expected (Gold): 'topraklarından'
+  - Input: 'topyekun' | Expected (Gold): 'topyekûn'
+  - Input: 'tu6turulmuştur' | Expected (Gold): 'tutturulmuştur'
+  - Input: 'tüke6meyenlerden' | Expected (Gold): 'tüketmeyenlerden'
+  - Input: 'tüple4i' | Expected (Gold): 'tüpleri'
+  - Input: 'uyd8ramıyor' | Expected (Gold): 'uyduramıyor'
+  - Input: 'uydurma7ı' | Expected (Gold): 'uydurmayı'
+  - Input: 'uygulayabilec3kleri' | Expected (Gold): 'uygulayabilecekleri'
+  - Input: 'varislik' | Expected (Gold): 'vârislik'
+  - Input: 'y8tacak' | Expected (Gold): 'YUTACAK'
+  - Input: 'yadalarda' | Expected (Gold): 'yasalarda'
+  - Input: 'yaran' | Expected (Gold): 'yâran'
+  - Input: 'yasamazken' | Expected (Gold): 'yaşamazken'
+  - Input: 'yekun' | Expected (Gold): 'yekûn'
+  - Input: 'yeriyi' | Expected (Gold): 'geriyi'
+  - Input: 'yortular' | Expected (Gold): 'tortular'
+  - Input: 'yudumla4ken' | Expected (Gold): 'yudumlarken'
+  - Input: 'yü4ütebileceği' | Expected (Gold): 'yürütebileceği'
+  - Input: 'zi4kon' | Expected (Gold): 'Zirkon'
+  - Input: 'ç3kirdeklerinin' | Expected (Gold): 'çekirdeklerinin'
+  - Input: 'çak6ığında' | Expected (Gold): 'çaktığında'
+  - Input: 'çalışılabileceğ' | Expected (Gold): 'çalışılabileceği'
+  - Input: 'çekiliy0r' | Expected (Gold): 'çekiliyor'
+  - Input: 'öz3lliklerse' | Expected (Gold): 'özelliklerse'
+  - Input: 'üreyebiliyorla4' | Expected (Gold): 'üreyebiliyorlar'
+  - Input: 'ısı6ıcılarından' | Expected (Gold): 'ısıtıcılarından'
+
+--- Error Detection F1 (%) Drops (Both False Positives and False Negatives) ---
+Total False Positives: 0
+Total False Negatives: 169
+See above lists for specific words causing these drops.
+
+--- Error Correction Accuracy (%) Drops (Failed Corrections: 441 words) ---
+Misspelled words where the correct suggestion was not returned:
+  - Input: '5abağınızın' | Expected (Gold): 'tabağınızın' | Suggestions Returned: [None]
+  - Input: '5adabileceği' | Expected (Gold): 'tadabileceği' | Suggestions Returned: [None]
+  - Input: '6eknedekileri' | Expected (Gold): 'teknedekileri' | Suggestions Returned: [None]
+  - Input: '6uhafliklari' | Expected (Gold): 'TUHAFLIKLARI' | Suggestions Returned: [None]
+  - Input: 'ATMOSFERININ' | Expected (Gold): 'ATMOSFERİNİN' | Suggestions Returned: [atmosferik]
+  - Input: 'Already' | Expected (Gold): '' | Suggestions Returned: [Radyal]
+  - Input: 'Arastirmamizda' | Expected (Gold): 'Araştırmamızda' | Suggestions Returned: [None]
+  - Input: 'Bring' | Expected (Gold): '' | Suggestions Returned: [Ring, B ring, Brifing]
+  - Input: 'CANTASI' | Expected (Gold): 'ÇANTASI' | Suggestions Returned: [None]
+  - Input: 'CELISEN' | Expected (Gold): 'ÇELİŞEN' | Suggestions Returned: [CELSEN, CELPSEN]
+  - Input: 'Choice' | Expected (Gold): '' | Suggestions Returned: [Cehrice]
+  - Input: 'Cloudy' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Cocukken' | Expected (Gold): 'Çocukken' | Suggestions Returned: [Bocukken, Gocukken, Çocukken, Cocuyken, Colukken, Cocunken, Cocumken]
+  - Input: 'CsŞCM' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Elazığlılık' | Expected (Gold): 'Elâzığlılık' | Suggestions Returned: [None]
+  - Input: 'Every' | Expected (Gold): '' | Suggestions Returned: [Ever, Everye, Verye, Evere, Ever y]
+  - Input: 'Excited' | Expected (Gold): '' | Suggestions Returned: [Tedrici]
+  - Input: 'Exercise' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Finish' | Expected (Gold): '' | Suggestions Returned: [Finiş]
+  - Input: 'First' | Expected (Gold): '' | Suggestions Returned: [Fihrist]
+  - Input: 'Fotografcilik' | Expected (Gold): 'Fotoğrafçılık' | Suggestions Returned: [None]
+  - Input: 'Friendly' | Expected (Gold): '' | Suggestions Returned: [Frenleyici]
+  - Input: 'Hotel' | Expected (Gold): '' | Suggestions Returned: [Otel, Motel, Hostel, H otel, Ho tel, Ho-tel]
+  - Input: 'Ihtiyaclarimi' | Expected (Gold): 'İhtiyaçlarımı' | Suggestions Returned: [Gayriihtiyarimi]
+  - Input: 'Ikisinde' | Expected (Gold): 'İkisinde' | Suggestions Returned: [Kisinde, Ekisinde, İkisinde, Skisinde, Ökisinde, Irkisinde, I kisinde]
+  - Input: 'Isimizle' | Expected (Gold): 'İşimizle' | Suggestions Returned: [Simizle, Asimizle, Esimizle, İsimizle, Irsimizle, I simizle, İzlemimizle]
+  - Input: 'Island' | Expected (Gold): '' | Suggestions Returned: [Islanr, Islan, Islandı, Islana, Isla nd, Isla-nd, Islan d]
+  - Input: 'Kayakcilar' | Expected (Gold): 'Kayakçılar' | Suggestions Returned: [None]
+  - Input: 'Killa' | Expected (Gold): 'Kılla' | Suggestions Returned: [İlla, Villa, Kılla, Kille, Kikla, Kalla, Killi, Kulla]
+  - Input: 'Kubit' | Expected (Gold): 'Kübit' | Suggestions Returned: [Kubat, Ku bit, Ku-bit]
+  - Input: 'Kurbaganin' | Expected (Gold): 'Kurbağanın' | Suggestions Returned: [Kurbağan]
+  - Input: 'Kurdanin' | Expected (Gold): 'Kürdanın' | Suggestions Returned: [Kurda nin, Kurda-nin, Kurdan in, Kurdan-in, Kokurdan]
+  - Input: 'Matter' | Expected (Gold): '' | Suggestions Returned: [Mader, Master, Mattır]
+  - Input: 'Measure' | Expected (Gold): '' | Suggestions Returned: [Maksure]
+  - Input: 'MÇdRİ' | Expected (Gold): '' | Suggestions Returned: [Müdriri]
+  - Input: 'NETLESIYOR' | Expected (Gold): 'NETLEŞİYOR' | Suggestions Returned: [None]
+  - Input: 'Needle' | Expected (Gold): '' | Suggestions Returned: [Ne edle, Ne-edle, Nedenle]
+  - Input: 'Night' | Expected (Gold): '' | Suggestions Returned: [Nigâhban]
+  - Input: 'Polite' | Expected (Gold): '' | Suggestions Returned: [Kolite, Polide, Poliye, Polise, Poliste, Polipte, Poline, Polime, Polibe, Police, Poliçe]
+  - Input: 'Press' | Expected (Gold): '' | Suggestions Returned: [Pres, Presse, Prese, Presi, Prens, Pres s]
+  - Input: 'Raİo' | Expected (Gold): '' | Suggestions Returned: [Zirai]
+  - Input: 'Science' | Expected (Gold): '' | Suggestions Returned: [Secince, Sencence]
+  - Input: 'Speak' | Expected (Gold): '' | Suggestions Returned: [Sperma]
+  - Input: 'Strong' | Expected (Gold): '' | Suggestions Returned: [Astronot]
+  - Input: 'Supersicim' | Expected (Gold): 'Süpersicim' | Suggestions Returned: [Superisicim]
+  - Input: 'Sword' | Expected (Gold): '' | Suggestions Returned: [Sordur]
+  - Input: 'Table' | Expected (Gold): '' | Suggestions Returned: [Tabla, Tablı, Tabl, Tablet]
+  - Input: 'Tamamlayici' | Expected (Gold): 'Tamamlayıcı' | Suggestions Returned: [None]
+  - Input: 'Teach' | Expected (Gold): '' | Suggestions Returned: [Tenhaca]
+  - Input: 'Timas' | Expected (Gold): 'Timaş' | Suggestions Returned: [Temas, Ti mas, Ti-mas, Tim as, Tim-as, İltimas]
+  - Input: 'Turunun' | Expected (Gold): 'Türünün' | Suggestions Returned: [None]
+  - Input: 'Türkkari' | Expected (Gold): 'Türkkâri' | Suggestions Returned: [Türk kari, Türk-kari, Türkkâri, Türkvari]
+  - Input: 'Understand' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Vegetable' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Vistul' | Expected (Gold): 'Vistül' | Suggestions Returned: [İslavist]
+  - Input: 'Why' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'Wide' | Expected (Gold): '' | Suggestions Returned: [Wida, İde, Lide, Tide, Dide, Kide, Nide, Side, Mide, Bide, Cide, Gide, Çide, Pide, Fide]
+  - Input: 'Without' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'YDpf' | Expected (Gold): '' | Suggestions Returned: [Fayda]
+  - Input: 'Yasanan' | Expected (Gold): 'Yaşanan' | Suggestions Returned: [None]
+  - Input: 'Yuzdurme' | Expected (Gold): 'Yüzdürme' | Suggestions Returned: [None]
+  - Input: 'Zarfi' | Expected (Gold): 'Zarfı' | Suggestions Returned: [Harfi, Zarfı, Zarif, Zarf, Zari, Zarifi, Zarfil, Zarfa]
+  - Input: 'aciklamasinin' | Expected (Gold): 'açıklamasının' | Suggestions Returned: [klasikleşmesinin]
+  - Input: 'acmasiyla' | Expected (Gold): 'açmasıyla' | Suggestions Returned: [siyasacıyla]
+  - Input: 'akrabala5ınızda' | Expected (Gold): 'akrabalarınızda' | Suggestions Returned: [None]
+  - Input: 'akrabalwrınızın' | Expected (Gold): 'akrabalarınızın' | Suggestions Returned: [akkarıncalarınızın]
+  - Input: 'aktarabilselerdk' | Expected (Gold): 'aktarabilselerdi' | Suggestions Returned: [aktarabilselerdik]
+  - Input: 'albılarımızın' | Expected (Gold): 'algılarımızın' | Suggestions Returned: [ablılarımızın, alnılarımızın, algılarımızın]
+  - Input: 'alernatftir' | Expected (Gold): 'alternatiftir' | Suggestions Returned: [None]
+  - Input: 'algilamalari' | Expected (Gold): 'algılamaları' | Suggestions Returned: [amalgamlama]
+  - Input: 'aliyyülala' | Expected (Gold): 'aliyyülâlâ' | Suggestions Returned: [None]
+  - Input: 'alişkanşiklarin' | Expected (Gold): 'ALIŞKANLIKLARIN' | Suggestions Returned: [mekanikleştirin]
+  - Input: 'alınwbiliyorlar' | Expected (Gold): 'alınabiliyorlar' | Suggestions Returned: [alınabililiyorlar, alınabiliyorlar]
+  - Input: 'alışverişlerikizi' | Expected (Gold): 'alışverişlerimizi' | Suggestions Returned: [alışverişlerinizi, alışverişlerimizi]
+  - Input: 'ammonitlereen' | Expected (Gold): 'ammonitlerden' | Suggestions Returned: [anonimleştiren]
+  - Input: 'anlahabildiğimiz' | Expected (Gold): 'Anlayabildiğimiz' | Suggestions Returned: [ahlanabildiğimiz, anlanabildiğimiz, anlayabildiğimiz]
+  - Input: 'anlarxan' | Expected (Gold): 'anlardan' | Suggestions Returned: [anlarsan, anlardan, kalanlar]
+  - Input: 'antikuqrklar' | Expected (Gold): 'antikuarklar' | Suggestions Returned: [antikalıklar]
+  - Input: 'antiviyotiklerden' | Expected (Gold): 'antibiyotiklerden' | Suggestions Returned: [None]
+  - Input: 'arayisinda' | Expected (Gold): 'arayışında' | Suggestions Returned: [sinaranda]
+  - Input: 'arnigera' | Expected (Gold): 'armigera' | Suggestions Returned: [şarniyer]
+  - Input: 'arıfmaya' | Expected (Gold): 'arıtmaya' | Suggestions Returned: [farımaya, arıtmaya, arınmaya, yarımaya]
+  - Input: 'asidakilerle' | Expected (Gold): 'aşıdakilerle' | Suggestions Returned: [asıdakilerle, asidekilerle, isadakilerle, asadakilerle]
+  - Input: 'asilarimi' | Expected (Gold): 'aşılarımı' | Suggestions Returned: [asilerimi]
+  - Input: 'atanmısken' | Expected (Gold): 'atanmışken' | Suggestions Returned: [None]
+  - Input: 'atardamarlarındakk' | Expected (Gold): 'atardamarlarındaki' | Suggestions Returned: [karındanbacaklılar]
+  - Input: 'attiginiza' | Expected (Gold): 'attığınıza' | Suggestions Returned: [zatıaliniz]
+  - Input: 'aydinlatin' | Expected (Gold): 'aydınlatın' | Suggestions Returned: [latinliktin]
+  - Input: 'ayrilmadiklari' | Expected (Gold): 'ayrılmadıkları' | Suggestions Returned: [gayrimaddilik]
+  - Input: 'ayrilmazlığ' | Expected (Gold): 'ayrılmazlığı' | Suggestions Returned: [ayrılmazlık]
+  - Input: 'azaltabişdiği' | Expected (Gold): 'azaltabildiği' | Suggestions Returned: [None]
+  - Input: 'açlansi' | Expected (Gold): 'balansı' | Suggestions Returned: [açlansa, açlan si, açlan-si, ilaçlan]
+  - Input: 'aşmadım' | Expected (Gold): 'almadım' | Suggestions Returned: [None]
+  - Input: 'aşıklık' | Expected (Gold): 'âşıklık' | Suggestions Returned: [None]
+  - Input: 'b7laşsa' | Expected (Gold): 'bulaşsa' | Suggestions Returned: [None]
+  - Input: 'bacallarıyla' | Expected (Gold): 'bacaklarıyla' | Suggestions Returned: [badallarıyla, bacaklarıyla, bacalarıyla, bacalılarıyla, bakallarıyla, basallarıyla, bazallarıyla]
+  - Input: 'balarisi' | Expected (Gold): 'balarısı' | Suggestions Returned: [basarili, basarisi, bal arisi, bal-arisi, balar isi, balar-isi, balonvarisi]
+  - Input: 'bartolomei' | Expected (Gold): 'Bartolomeo' | Suggestions Returned: [barometresiz]
+  - Input: 'basili' | Expected (Gold): 'basılı' | Suggestions Returned: [None]
+  - Input: 'baskinliginin' | Expected (Gold): 'baskınlığının' | Suggestions Returned: [basketçiliğinin]
+  - Input: 'basrolunu' | Expected (Gold): 'başrolünü' | Suggestions Returned: [barolunu, bassolunu, basurlunu]
+  - Input: 'bastırma7a' | Expected (Gold): 'bastırmaya' | Suggestions Returned: [None]
+  - Input: 'başa5ma' | Expected (Gold): 'başarma' | Suggestions Returned: [None]
+  - Input: 'başlatıldkktan' | Expected (Gold): 'başlatıldıktan' | Suggestions Returned: [None]
+  - Input: 'bedenlerindej' | Expected (Gold): 'bedenlerinden' | Suggestions Returned: [bedenlerinde, bedenlerinden, bedenlerinde j, beraberinde]
+  - Input: 'beniadem' | Expected (Gold): 'beniâdem' | Suggestions Returned: [None]
+  - Input: 'biini' | Expected (Gold): 'bikini' | Suggestions Returned: [bini, bilini, birini, bitini, bikini, binini, bisini, biyini, bibini, bişini, bizini, bicini, bipini, Şiini, tabiini]
+  - Input: 'bipdiri' | Expected (Gold): 'bildiri' | Suggestions Returned: [bipidir, bildiri, dipdiri, bip diri, bip-diri, birdirbiri]
+  - Input: 'birakilaxak' | Expected (Gold): 'BIRAKILACAK' | Suggestions Returned: [bırakılabil]
+  - Input: 'biyüklüklerine' | Expected (Gold): 'büyüklüklerine' | Suggestions Returned: [bireyüstülüklerine]
+  - Input: 'bkyo' | Expected (Gold): 'Biyo' | Suggestions Returned: [bk yo, bk-yo, tokyo]
+  - Input: 'blaeer' | Expected (Gold): 'Blaser' | Suggestions Returned: [bilader]
+  - Input: 'blunmadiklarını' | Expected (Gold): 'bulunmadıklarını' | Suggestions Returned: [bulunmazlıklarını]
+  - Input: 'boyalad' | Expected (Gold): 'boyalar' | Suggestions Returned: [boyalat, boyalar, boyala, boyaladı, boyalan, boyalaş]
+  - Input: 'boynunuz7n' | Expected (Gold): 'boynunuzun' | Suggestions Returned: [None]
+  - Input: 'boynız' | Expected (Gold): 'boynuz' | Suggestions Returned: [None]
+  - Input: 'bozkırdam' | Expected (Gold): 'bozkırdan' | Suggestions Returned: [bozkırsam, bozkırdan, bozkırda, bozkırdım, bozkır dam, bozkır-dam, bozkırda m, bozkırlaşmam]
+  - Input: 'boşaleım' | Expected (Gold): 'boşaltım' | Suggestions Returned: [boşaldım, boşalım, boşaltım]
+  - Input: 'boşaptacak' | Expected (Gold): 'boşaltacak' | Suggestions Returned: [boşatacak, boşaltacak, boşattacak]
+  - Input: 'bulunamadigi' | Expected (Gold): 'bulunamadığı' | Suggestions Returned: [bulunabilme]
+  - Input: 'buyukluktedir' | Expected (Gold): 'büyüklüktedir' | Suggestions Returned: [kabuklu bittedir]
+  - Input: 'buyukten' | Expected (Gold): 'büyükten' | Suggestions Returned: [buketten]
+  - Input: 'c4hennem' | Expected (Gold): 'cehennem' | Suggestions Returned: [None]
+  - Input: 'calistirilmanin' | Expected (Gold): 'çalıştırılmanın' | Suggestions Returned: [None]
+  - Input: 'canlandırılabkleceği' | Expected (Gold): 'canlandırılabileceği' | Suggestions Returned: [canlandırılabilmek]
+  - Input: 'celisir' | Expected (Gold): 'çelişir' | Suggestions Returned: [celidir, celisin, celisi, cerlisi, celisiz, celi sir, celi-sir, celisi r, sinirceli]
+  - Input: 'cercevesine' | Expected (Gold): 'çerçevesine' | Suggestions Returned: [cengâvercesine]
+  - Input: 'cesar3tlerinden' | Expected (Gold): 'cesaretlerinden' | Suggestions Returned: [None]
+  - Input: 'cig' | Expected (Gold): 'çiğ' | Suggestions Returned: [None]
+  - Input: 'cikardiginizi' | Expected (Gold): 'çıkardığınızı' | Suggestions Returned: [None]
+  - Input: 'cikarimlari' | Expected (Gold): 'çıkarımları' | Suggestions Returned: [karinalılar]
+  - Input: 'cirakligi' | Expected (Gold): 'çıraklığı' | Suggestions Returned: [cihangirlik]
+  - Input: 'circls' | Expected (Gold): 'Circle' | Suggestions Returned: [ikircil]
+  - Input: 'cizilimin' | Expected (Gold): 'dizilimin' | Suggestions Returned: [çizilimin, dizilimin, izilimin, izcilimin, cicilimin, gizilimin, civilimin]
+  - Input: 'clqy' | Expected (Gold): 'Clay' | Suggestions Returned: [cl]
+  - Input: 'cografyaya' | Expected (Gold): 'coğrafyaya' | Suggestions Returned: [None]
+  - Input: 'curur' | Expected (Gold): 'çürür' | Suggestions Returned: [vurur, durur, cudur, kurur, cubur, burur, gurur]
+  - Input: 'dahilik' | Expected (Gold): 'dâhilik' | Suggestions Returned: [None]
+  - Input: 'dahiyane' | Expected (Gold): 'dâhiyane' | Suggestions Returned: [None]
+  - Input: 'dakhls' | Expected (Gold): 'Dakhla' | Suggestions Returned: [daksil]
+  - Input: 'daralttigini' | Expected (Gold): 'daralttığını' | Suggestions Returned: [daraltabilmeni]
+  - Input: 'dedekti̇flerk̇' | Expected (Gold): 'DEDEKTİFLERİ' | Suggestions Returned: [dedektiflik]
+  - Input: 'defterlerindeoi' | Expected (Gold): 'defterlerindeki' | Suggestions Returned: [None]
+  - Input: 'dekonjestajdaki' | Expected (Gold): 'Dekonjestandaki' | Suggestions Returned: [otojestiyondaki]
+  - Input: 'deneyimleriyşe' | Expected (Gold): 'deneyimleriyle' | Suggestions Returned: [deneyimleriyse, deneyimleriyle]
+  - Input: 'deneyi̇mledi̇n' | Expected (Gold): 'DENEYİMLERİN' | Suggestions Returned: [deneyimlenmen]
+  - Input: 'denisovalolar' | Expected (Gold): 'Denisovalılar' | Suggestions Returned: [denizalasılar]
+  - Input: 'deni̇zanalarş' | Expected (Gold): 'DENİZANALARI' | Suggestions Returned: [denizlaleleri]
+  - Input: 'derinlgine' | Expected (Gold): 'derinliğine' | Suggestions Returned: [derinline, derginline]
+  - Input: 'dizisind3' | Expected (Gold): 'dizisinde' | Suggestions Returned: [None]
+  - Input: 'diğarken' | Expected (Gold): 'doğarken' | Suggestions Returned: [None]
+  - Input: 'dokumuydu' | Expected (Gold): 'dökümüydü' | Suggestions Returned: [None]
+  - Input: 'donecegine' | Expected (Gold): 'döneceğine' | Suggestions Returned: [doludizgine]
+  - Input: 'dopardan' | Expected (Gold): 'dolardan' | Suggestions Returned: [topardan, depardan, dolardan, şopardan]
+  - Input: 'dsnizaltıların' | Expected (Gold): 'Denizaltıların' | Suggestions Returned: [denizaltıcıların]
+  - Input: 'dudağıjızı' | Expected (Gold): 'dudağınızı' | Suggestions Returned: [dudağımızı, dudağınızı, dudaksızı]
+  - Input: 'duhularımızı' | Expected (Gold): 'Duyularımızı' | Suggestions Returned: [ruhularımızı, duyularımızı, durularımızı, dutularımızı, dudularımızı, duşularımızı, puhularımızı]
+  - Input: 'durmuslardir' | Expected (Gold): 'durmuşlardır' | Suggestions Returned: [durdurabildir]
+  - Input: 'dusmelere' | Expected (Gold): 'düşmelere' | Suggestions Returned: [besmelelere]
+  - Input: 'dusunmedigini' | Expected (Gold): 'düşünmediğini' | Suggestions Returned: [dinlenmedenini]
+  - Input: 'duymayacagi' | Expected (Gold): 'duymayacağı' | Suggestions Returned: [duymazlanma]
+  - Input: 'dwvredebildiklerini' | Expected (Gold): 'devredebildiklerini' | Suggestions Returned: [None]
+  - Input: 'döneceğinozin' | Expected (Gold): 'döneceğinizin' | Suggestions Returned: [dönerciliğin]
+  - Input: 'dükkancı' | Expected (Gold): 'dükkâncı' | Suggestions Returned: [None]
+  - Input: 'dğrektuvarı' | Expected (Gold): 'Direktuvarı' | Suggestions Returned: [None]
+  - Input: 'edkittik' | Expected (Gold): 'eskittik' | Suggestions Returned: [etkittik, eskittik, ekittik]
+  - Input: 'efmezse' | Expected (Gold): 'etmezse' | Suggestions Returned: [ermezse, elmezse, etmezse, ekmezse, esmezse, emmezse, eşmezse, ezmezse, eğmezse]
+  - Input: 'el3ktrotlardan' | Expected (Gold): 'elektrotlardan' | Suggestions Returned: [None]
+  - Input: 'emekkiye' | Expected (Gold): 'emekliye' | Suggestions Returned: [None]
+  - Input: 'erfur6' | Expected (Gold): 'Erfurt' | Suggestions Returned: [None]
+  - Input: 'erisebilecegine' | Expected (Gold): 'erişebileceğine' | Suggestions Returned: [None]
+  - Input: 'eslesiyor' | Expected (Gold): 'eşleşiyor' | Suggestions Returned: [None]
+  - Input: 'etkiliy0r' | Expected (Gold): 'etkiliyor' | Suggestions Returned: [None]
+  - Input: 'ettirebildiiimize' | Expected (Gold): 'ettirebildiğimize' | Suggestions Returned: [kaydettirebilmemize]
+  - Input: 'ettirmeyceklerihni' | Expected (Gold): 'ettirmeyeceklerini' | Suggestions Returned: [gevişgetirmeyenleri]
+  - Input: 'eunumsa' | Expected (Gold): 'sunumsa' | Suggestions Returned: [runumsa, dunumsa, unumsa, tunumsa, nunumsa, sunumsa, bunumsa, şunumsa, hunumsa, e unumsa]
+  - Input: 'fabrikasınıj' | Expected (Gold): 'fabrikasının' | Suggestions Returned: [fabrikasınım, fabrikasını, fabrikasının, fabrikasınız, fabrikasını j, fabrikası]
+  - Input: 'fetuste' | Expected (Gold): 'fetüste' | Suggestions Returned: [None]
+  - Input: 'ficin9' | Expected (Gold): 'Ficino' | Suggestions Returned: [None]
+  - Input: 'fiksasyobu' | Expected (Gold): 'fiksasyonu' | Suggestions Returned: [fabrikasyonu]
+  - Input: 'fi̇ki̇d' | Expected (Gold): 'FİKİR' | Suggestions Returned: [None]
+  - Input: 'flaviw' | Expected (Gold): 'Flavia' | Suggestions Returned: [flavta]
+  - Input: 'gLfBkC' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'gejder' | Expected (Gold): 'gender' | Suggestions Returned: [geder, ejder, g ejder]
+  - Input: 'geleceğinizin' | Expected (Gold): 'Geleceğimizin' | Suggestions Returned: [None]
+  - Input: 'gerceklestigiydi' | Expected (Gold): 'gerçekleştiğiydi' | Suggestions Returned: [gerçekleştiriciydi]
+  - Input: 'gerçekleötireceklerinden' | Expected (Gold): 'gerçekleştireceklerinden' | Suggestions Returned: [gerçekletireceklerinden]
+  - Input: 'gexznmelkten' | Expected (Gold): 'gezinmekten' | Suggestions Returned: [genelgelemekten]
+  - Input: 'gizlenebiliy9rlardı' | Expected (Gold): 'gizlenebiliyorlardı' | Suggestions Returned: [None]
+  - Input: 'gordukleriyle' | Expected (Gold): 'gördükleriyle' | Suggestions Returned: [porsukgilleriyle]
+  - Input: 'gormemisti' | Expected (Gold): 'görmemişti' | Suggestions Returned: [reformisti]
+  - Input: 'gorunmesinler' | Expected (Gold): 'görünmesinler' | Suggestions Returned: [erginlenmesinler]
+  - Input: 'gorusecegiz' | Expected (Gold): 'görüşeceğiz' | Suggestions Returned: [None]
+  - Input: 'gprişebilirler' | Expected (Gold): 'girişebilirler' | Suggestions Returned: [girişebililirler, girişebilirler, girişebilebilirler, erişebilebilirler]
+  - Input: 'gqndalf' | Expected (Gold): 'Gandalf' | Suggestions Returned: [dalfidan]
+  - Input: 'gradyanlari' | Expected (Gold): 'gradyanları' | Suggestions Returned: [gardiyanlık]
+  - Input: 'görebilmekeri' | Expected (Gold): 'görebilmeleri' | Suggestions Returned: [None]
+  - Input: 'görinüşlerimizdeki' | Expected (Gold): 'görünüşlerimizdeki' | Suggestions Returned: [görmüş geçirmişlerimizdeki]
+  - Input: 'görüntülerinsen' | Expected (Gold): 'görüntülerinden' | Suggestions Returned: [None]
+  - Input: 'görüşmelerindej' | Expected (Gold): 'görüşmelerinden' | Suggestions Returned: [görüşmelerinde, görüşmelerinden, görüşmelerinde j, görüşülebilme]
+  - Input: 'gözlenlenemez' | Expected (Gold): 'gözlemlenemez' | Suggestions Returned: [None]
+  - Input: 'gülgun' | Expected (Gold): 'gülgûn' | Suggestions Returned: [None]
+  - Input: 'güçlendirebilğrsiniz' | Expected (Gold): 'güçlendirebilirsiniz' | Suggestions Returned: [güçlendirebiliniz]
+  - Input: 'gıdala5ınızın' | Expected (Gold): 'Gıdalarınızın' | Suggestions Returned: [None]
+  - Input: 'hakimevi' | Expected (Gold): 'hâkimevi' | Suggestions Returned: [None]
+  - Input: 'hakimlik' | Expected (Gold): 'hâkimlik' | Suggestions Returned: [None]
+  - Input: 'harcıalem' | Expected (Gold): 'harcıâlem' | Suggestions Returned: [None]
+  - Input: 'hastanelerdej' | Expected (Gold): 'Hastanelerden' | Suggestions Returned: [hastanelerde, hastanelerden, hastanelerde j, hastanelik]
+  - Input: 'hayasızca' | Expected (Gold): 'hayâsızca' | Suggestions Returned: [None]
+  - Input: 'hayasızcasına' | Expected (Gold): 'hayâsızcasına' | Suggestions Returned: [None]
+  - Input: 'hazzin' | Expected (Gold): 'hazzın' | Suggestions Returned: [None]
+  - Input: 'hemhallik' | Expected (Gold): 'hemhâllik' | Suggestions Returned: [None]
+  - Input: 'hilimcilerden' | Expected (Gold): 'bilimcilerden' | Suggestions Returned: [ilimcilerden]
+  - Input: 'himayalad' | Expected (Gold): 'Himayalar' | Suggestions Returned: [himalaya]
+  - Input: 'hişancılasını' | Expected (Gold): 'nişancılarını' | Suggestions Returned: [sancılanmasını]
+  - Input: 'hölgelerdeki' | Expected (Gold): 'bölgelerdeki' | Suggestions Returned: [None]
+  - Input: 'hüc4elerimizde' | Expected (Gold): 'hücrelerimizde' | Suggestions Returned: [None]
+  - Input: 'hşintlilr' | Expected (Gold): 'hintliler' | Suggestions Returned: [hintli]
+  - Input: 'idanını' | Expected (Gold): 'idamını' | Suggestions Returned: [inadını, iranını, idamını, danını, ildanını, idmanını, fidanını, ilanını, inanını, imanını, izanını, i danını, anındanı]
+  - Input: 'ifadelerimiale' | Expected (Gold): 'ifadelerimizle' | Suggestions Returned: [None]
+  - Input: 'ihtikarcılık' | Expected (Gold): 'ihtikârcılık' | Suggestions Returned: [None]
+  - Input: 'iieceğinizden' | Expected (Gold): 'içeceğinizden' | Suggestions Returned: [değinmecenizden]
+  - Input: 'ilkim' | Expected (Gold): 'ilkin' | Suggestions Returned: [None]
+  - Input: 'incepeyebilirsiniz' | Expected (Gold): 'inceleyebilirsiniz' | Suggestions Returned: [inceleyebililirsiniz, inceleyebilirsiniz, inceleyebilebilirsiniz, inceleyebilyebilirsiniz]
+  - Input: 'incigmeskn' | Expected (Gold): 'incitmesin' | Suggestions Returned: [incinmek]
+  - Input: 'incigtmeyiniz' | Expected (Gold): 'incitmeyiniz' | Suggestions Returned: [incittmeyiniz, incitmeyiniz]
+  - Input: 'iplimçiklerini' | Expected (Gold): 'iplikçiklerini' | Suggestions Returned: [iplikçiliklerini, ipliklenmelerini]
+  - Input: 'istahta' | Expected (Gold): 'iştahta' | Suggestions Returned: [None]
+  - Input: 'istemeyebilecekl4ri' | Expected (Gold): 'istemeyebilecekleri' | Suggestions Returned: [None]
+  - Input: 'istihkamcı' | Expected (Gold): 'istihkâmcı' | Suggestions Returned: [None]
+  - Input: 'istismqrcıların' | Expected (Gold): 'istismarcıların' | Suggestions Returned: [None]
+  - Input: 'itlas' | Expected (Gold): 'iflas' | Suggestions Returned: [atlas, ihlas, itlaf, iflas]
+  - Input: 'iıkarabilseler' | Expected (Gold): 'çıkarabilseler' | Suggestions Returned: [None]
+  - Input: 'işar3tlerden' | Expected (Gold): 'işaretlerden' | Suggestions Returned: [None]
+  - Input: 'işleyebileceğk' | Expected (Gold): 'işleyebileceği' | Suggestions Returned: [işleyebileceğ, işleyebilecek, işleyebileceğe, işleyebileceği]
+  - Input: 'i̇daresihin' | Expected (Gold): 'İdaresinin' | Suggestions Returned: [idaresizin]
+  - Input: 'i̇ki̇si̇' | Expected (Gold): 'İKİZİ' | Suggestions Returned: [None]
+  - Input: 'i̇ngilizlefden' | Expected (Gold): 'İngilizlerden' | Suggestions Returned: [ingilizcesiden]
+  - Input: 'i̇çli' | Expected (Gold): 'İçki' | Suggestions Returned: [içli, inçli]
+  - Input: 'ka5ıştırmasını' | Expected (Gold): 'karıştırmasını' | Suggestions Returned: [None]
+  - Input: 'kaairgalardan' | Expected (Gold): 'KASIRGALARDAN' | Suggestions Returned: [alacakargalardan]
+  - Input: 'kacakcinin' | Expected (Gold): 'kaçakçının' | Suggestions Returned: [kantincinin]
+  - Input: 'kaldirildigini' | Expected (Gold): 'kaldırıldığını' | Suggestions Returned: [kadirbilirini]
+  - Input: 'kaldirilmis' | Expected (Gold): 'kaldırılmış' | Suggestions Returned: [sildirilmek]
+  - Input: 'kalemkar' | Expected (Gold): 'kalemkâr' | Suggestions Returned: [None]
+  - Input: 'kalkişimız' | Expected (Gold): 'kalkışımız' | Suggestions Returned: [kalkışmamız]
+  - Input: 'kamillik' | Expected (Gold): 'kâmillik' | Suggestions Returned: [None]
+  - Input: 'kanmala' | Expected (Gold): 'kamala' | Suggestions Returned: [kanamla, kalmana, kanlama, kanala, kamala, kanmalar, kanmakla, kanmalan, kanmanla, kanmamla, kanmayla, kanmalaş, kanmazla, anmakla, kamanla]
+  - Input: 'kanunuevvel' | Expected (Gold): 'kânunuevvel' | Suggestions Returned: [None]
+  - Input: 'kapatilip' | Expected (Gold): 'kapatılıp' | Suggestions Returned: [kapabilip, kapat ilip, kapat-ilip, kapatabilip]
+  - Input: 'kaplanabğliyor' | Expected (Gold): 'kaplanabiliyor' | Suggestions Returned: [kaplayabiliyor]
+  - Input: 'karadeliğo' | Expected (Gold): 'Karadeliği' | Suggestions Returned: [karadeliğe, karadeliği, karadelik]
+  - Input: 'karşılaşacaoları' | Expected (Gold): 'karşılaşacakları' | Suggestions Returned: [karşılaşmacıları]
+  - Input: 'katilin' | Expected (Gold): 'katılın' | Suggestions Returned: [None]
+  - Input: 'kaybedrebilşrler' | Expected (Gold): 'kaybedebilirler' | Suggestions Returned: [kaybedebilmeler]
+  - Input: 'kaydikca' | Expected (Gold): 'kaydıkça' | Suggestions Returned: [kaydaca]
+  - Input: 'kaçabolsinler' | Expected (Gold): 'kaçabilsinler' | Suggestions Returned: [None]
+  - Input: 'kağıtlamak' | Expected (Gold): 'kâğıtlamak' | Suggestions Returned: [None]
+  - Input: 'kelişler' | Expected (Gold): 'Keşişler' | Suggestions Returned: [gelişler, şelikler, yelişler, keşişler, keliler, elişler, kelmişler, klişeler, keşliler, keleşler, delişler, kelikler, kenişler, kesişler, çelişler]
+  - Input: 'kicrobrite' | Expected (Gold): 'MicroBrite' | Suggestions Returned: [kibritte]
+  - Input: 'kilica' | Expected (Gold): 'kılıca' | Suggestions Returned: [kilice, kilici]
+  - Input: 'kimusun' | Expected (Gold): 'kimüsün' | Suggestions Returned: [kamusun, kumusun, ki musun, ki-musun, kim usun, kim-usun, kimyonusun]
+  - Input: 'kisitlamasinda' | Expected (Gold): 'kısıtlamasında' | Suggestions Returned: [None]
+  - Input: 'kofvamiz' | Expected (Gold): 'kovamız' | Suggestions Returned: [koftimiz]
+  - Input: 'kogacaksınız' | Expected (Gold): 'koyacaksınız' | Suggestions Returned: [None]
+  - Input: 'komş7larınız' | Expected (Gold): 'Komşularınız' | Suggestions Returned: [None]
+  - Input: 'konakçı7ı' | Expected (Gold): 'konakçıyı' | Suggestions Returned: [None]
+  - Input: 'kondebsatlar' | Expected (Gold): 'Kondensatlar' | Suggestions Returned: [None]
+  - Input: 'koyduklarini' | Expected (Gold): 'koyduklarını' | Suggestions Returned: [kuklavarini]
+  - Input: 'kpsina' | Expected (Gold): 'kupasına' | Suggestions Returned: [sinaps]
+  - Input: 'kri̇yoj3ni̇ni̇n' | Expected (Gold): 'KRİYOJENİNİN' | Suggestions Returned: [None]
+  - Input: 'kuculmeden' | Expected (Gold): 'küçülmeden' | Suggestions Returned: [kusabilmeden]
+  - Input: 'kukurtten' | Expected (Gold): 'kükürtten' | Suggestions Returned: [kuartetten]
+  - Input: 'kulaklarımızdaj' | Expected (Gold): 'kulaklarımızdan' | Suggestions Returned: [kulaklarımızda, kulaklarımızdan, kulaklarımızda j, kulaklarında]
+  - Input: 'kuralini' | Expected (Gold): 'kuralını' | Suggestions Returned: [None]
+  - Input: 'kömürp' | Expected (Gold): 'kömürü' | Suggestions Returned: [None]
+  - Input: 'kühit' | Expected (Gold): 'Kübit' | Suggestions Returned: [kürit]
+  - Input: 'kğşisinin' | Expected (Gold): 'kişisinin' | Suggestions Returned: [konisisinin]
+  - Input: 'lakabini' | Expected (Gold): 'lakabını' | Suggestions Returned: [la kabini, la-kabini, lak abini, lak-abini, laka bini, laka-bini, kabinini]
+  - Input: 'llcock' | Expected (Gold): 'Locock' | Suggestions Returned: [None]
+  - Input: 'm4kiklerinden' | Expected (Gold): 'Mekiklerinden' | Suggestions Returned: [None]
+  - Input: 'maaslarimiza' | Expected (Gold): 'maaşlarımıza' | Suggestions Returned: [maslahatgüzar]
+  - Input: 'madenvilik' | Expected (Gold): 'Madencilik' | Suggestions Returned: [None]
+  - Input: 'materyalleeinden' | Expected (Gold): 'materyallerinden' | Suggestions Returned: [None]
+  - Input: 'meeanenizdeki' | Expected (Gold): 'mesanenizdeki' | Suggestions Returned: [None]
+  - Input: 'miiropların' | Expected (Gold): 'Mikropların' | Suggestions Returned: [mikropluların]
+  - Input: 'mikro0lastiklere' | Expected (Gold): 'Mikroplastiklere' | Suggestions Returned: [None]
+  - Input: 'miteliklerden' | Expected (Gold): 'niteliklerden' | Suggestions Returned: [mideliklerden, metiliklerden, niteliklerden, miyeliklerden, mitliklerden, iteliklerden]
+  - Input: 'mizragidir' | Expected (Gold): 'mızrağıdır' | Suggestions Returned: [mizaçgiridir]
+  - Input: 'modeke' | Expected (Gold): 'Modele' | Suggestions Returned: [mokede, modele, modeme, mo deke, mo-deke, mod eke, mod-eke]
+  - Input: 'monarşilerijden' | Expected (Gold): 'monarşilerinden' | Suggestions Returned: [monarşilerimden]
+  - Input: 'mutasyonlardaj' | Expected (Gold): 'mutasyonlardan' | Suggestions Returned: [mutasyonlarda, mutasyonlardan, mutasyonlarda j, mutasyonist]
+  - Input: 'muteahhitleerdir' | Expected (Gold): 'müteahhitlerdir' | Suggestions Returned: [mutlak değerdir]
+  - Input: 'möldürttüğü' | Expected (Gold): 'öldürttüğü' | Suggestions Returned: [None]
+  - Input: 'mısırpılardan' | Expected (Gold): 'Mısırlılardan' | Suggestions Returned: [mısırılardan]
+  - Input: 'nDşMIU' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'neokorteks4' | Expected (Gold): 'neokortekse' | Suggestions Returned: [None]
+  - Input: 'odaklajmaları' | Expected (Gold): 'odaklanmaları' | Suggestions Returned: [odaklamaları, odaklatmaları, odaklanmaları, odaklaşmaları]
+  - Input: 'ogutup' | Expected (Gold): 'öğütüp' | Suggestions Returned: [okutup, ocutup]
+  - Input: 'okmazsa' | Expected (Gold): 'olmazsa' | Suggestions Returned: [None]
+  - Input: 'okyanuslarımoz' | Expected (Gold): 'Okyanuslarımız' | Suggestions Returned: [None]
+  - Input: 'olculerinde' | Expected (Gold): 'ölçülerinde' | Suggestions Returned: [derincelerinde]
+  - Input: 'oldurdunuz' | Expected (Gold): 'öldürdünüz' | Suggestions Returned: [None]
+  - Input: 'olusmaliydi' | Expected (Gold): 'oluşmalıydı' | Suggestions Returned: [somaliliydi]
+  - Input: 'oplikçiğinden' | Expected (Gold): 'iplikçiğinden' | Suggestions Returned: [iplikçiliğinden, optikçiliğinden]
+  - Input: 'orgut' | Expected (Gold): 'örgüt' | Suggestions Returned: [orgu, orgun, orgum, orguz, org ut, org-ut, orgu t]
+  - Input: 'ormanla5ımızı' | Expected (Gold): 'Ormanlarımızı' | Suggestions Returned: [None]
+  - Input: 'ornegindeki' | Expected (Gold): 'örneğindeki' | Suggestions Returned: [ornitorengindeki]
+  - Input: 'oseiküllerden' | Expected (Gold): 'ossiküllerden' | Suggestions Returned: [sekülerliklerden]
+  - Input: 'panzerlerijin' | Expected (Gold): 'panzerlerinin' | Suggestions Returned: [panzerlerimin]
+  - Input: 'parsomenin' | Expected (Gold): 'parşömenin' | Suggestions Returned: [parsellemenin]
+  - Input: 'pazrlamadwaöki' | Expected (Gold): 'pazarlamadaki' | Suggestions Returned: [pazarlamacılık]
+  - Input: 'pieamitleri' | Expected (Gold): 'Piramitleri' | Suggestions Returned: [None]
+  - Input: 'pizzalarinin' | Expected (Gold): 'pizzalarının' | Suggestions Returned: [None]
+  - Input: 'profesyoçnelliğinizği' | Expected (Gold): 'profesyonelliğinizi' | Suggestions Returned: [profesyonelleştirme]
+  - Input: 'proteinlerindsn' | Expected (Gold): 'proteinlerinden' | Suggestions Returned: [proteinsizlik]
+  - Input: 'pthİ' | Expected (Gold): '' | Suggestions Returned: [pehi, sathi]
+  - Input: 'puls4' | Expected (Gold): 'Pulse' | Suggestions Returned: [None]
+  - Input: 'puskurttuk' | Expected (Gold): 'püskürttük' | Suggestions Returned: [pus kurttuk, pus-kurttuk, susturttuk]
+  - Input: 'qverage' | Expected (Gold): 'average' | Suggestions Returned: [varagele]
+  - Input: 're5inalarımızdaki' | Expected (Gold): 'retinalarımızdaki' | Suggestions Returned: [None]
+  - Input: 'reportwd' | Expected (Gold): 'reported' | Suggestions Returned: [reeksport]
+  - Input: 'rügalarinizi' | Expected (Gold): 'RÜYALARINIZI' | Suggestions Returned: [alizarininizi]
+  - Input: 'safmallardan' | Expected (Gold): 'sarmallardan' | Suggestions Returned: [mafsallardan, sarmallardan]
+  - Input: 'saglamadigini' | Expected (Gold): 'sağlamadığını' | Suggestions Returned: [samanrengini]
+  - Input: 'sahtekarlık' | Expected (Gold): 'sahtekârlık' | Suggestions Returned: [None]
+  - Input: 'saldırabipecekleri' | Expected (Gold): 'saldırabilecekleri' | Suggestions Returned: [başkaldırabilmeleri]
+  - Input: 'sarçak' | Expected (Gold): 'sarmak' | Suggestions Returned: [çarsak, sarkaç, barçak, sarmak, sarak, saçak, sarsak, sar çak, sar-çak]
+  - Input: 'sasatası' | Expected (Gold): 'safsatası' | Suggestions Returned: [savsatası, safsatası, salatası, sasıtası, yasatası, susatası, pasatası, sa satası, sa-satası, satasıyası, sataştası, satasıya, sataşası]
+  - Input: 'satiliga' | Expected (Gold): 'satılığa' | Suggestions Returned: [sathilik]
+  - Input: 'savaslarinin' | Expected (Gold): 'savaşlarının' | Suggestions Returned: [sloganvarinin]
+  - Input: 'sedeyle' | Expected (Gold): 'sedyeyle' | Suggestions Returned: [sadeyle, zedeyle, dedeyle, sereyle, edeyle, sedyeyle, secdeyle, sideyle, seleyle, sekeyle, seneyle, sedeyse, seveyle, sedefle]
+  - Input: 'sekilden' | Expected (Gold): 'şekilden' | Suggestions Returned: [None]
+  - Input: 'sekillendirin' | Expected (Gold): 'şekillendirin' | Suggestions Returned: [None]
+  - Input: 'sektorunun' | Expected (Gold): 'sektörünün' | Suggestions Returned: [doktorunun]
+  - Input: 'seripus' | Expected (Gold): 'serious' | Suggestions Returned: [seri pus, seri-pus, serip us, serip-us, serseri]
+  - Input: 'sesimş' | Expected (Gold): 'sesimi' | Suggestions Returned: [sesmiş, sesimi, sesim, sesime, sesim ş, seselim]
+  - Input: 'seçicile5dir' | Expected (Gold): 'seçicilerdir' | Suggestions Returned: [None]
+  - Input: 'sifali' | Expected (Gold): 'şifalı' | Suggestions Returned: [safili, sifli, sif ali, sif-ali, sifilisi]
+  - Input: 'sigiri' | Expected (Gold): 'sığırı' | Suggestions Returned: [siniri, yedigiri]
+  - Input: 'sikilma' | Expected (Gold): 'sıkılma' | Suggestions Returned: [sikilme]
+  - Input: 'silahlaromızı' | Expected (Gold): 'silahlarımızı' | Suggestions Returned: [None]
+  - Input: 'simulatorlerde' | Expected (Gold): 'simülatörlerde' | Suggestions Returned: [dilatometrelerde]
+  - Input: 'sinagoglarinin' | Expected (Gold): 'sinagoglarının' | Suggestions Returned: [sloganvarinin]
+  - Input: 'sistrenmatiktir' | Expected (Gold): 'sistematiktir' | Suggestions Returned: [sistematikliktir]
+  - Input: 'sliverildik' | Expected (Gold): 'salıverildik' | Suggestions Returned: [siliverildik]
+  - Input: 'snYSnk' | Expected (Gold): '' | Suggestions Returned: [snopluk]
+  - Input: 'sogukkanliydim' | Expected (Gold): 'soğukkanlıydım' | Suggestions Returned: [güveykandiliydim]
+  - Input: 'sohbetiniaden' | Expected (Gold): 'sohbetinizden' | Suggestions Returned: [None]
+  - Input: 'superpozisyonundadir' | Expected (Gold): 'süperpozisyonundadır' | Suggestions Returned: [None]
+  - Input: 'suruletr' | Expected (Gold): 'sürüler' | Suggestions Returned: [susturul]
+  - Input: 'söylediklerinkzin' | Expected (Gold): 'söylediklerinizin' | Suggestions Returned: [derisidikenlilerin]
+  - Input: 'süktaz' | Expected (Gold): 'sükraz' | Suggestions Returned: [None]
+  - Input: 'sükunetli' | Expected (Gold): 'sükûnetli' | Suggestions Returned: [None]
+  - Input: 'sükut' | Expected (Gold): 'sükût' | Suggestions Returned: [None]
+  - Input: 'sürülerijden' | Expected (Gold): 'sürülerinden' | Suggestions Returned: [sürülerimden]
+  - Input: 'süürse' | Expected (Gold): 'süpürse' | Suggestions Returned: [sürüse, sürse, sürürse, südürse, sünürse, süsürse, süyürse, süzürse, süpürse, süvürse, süğürse, süsüre, sütrse, sünrse, sürçürse]
+  - Input: 'sını4ında' | Expected (Gold): 'sınırında' | Suggestions Returned: [None]
+  - Input: 'tanilanmasi' | Expected (Gold): 'tanılanması' | Suggestions Returned: [nişastalanma]
+  - Input: 'tanismamizin' | Expected (Gold): 'tanışmamızın' | Suggestions Returned: [tamirhanemizin]
+  - Input: 'tanitan' | Expected (Gold): 'tanıtan' | Suggestions Returned: [None]
+  - Input: 'tanrisiydi' | Expected (Gold): 'tanrısıydı' | Suggestions Returned: [tanyerisiydi]
+  - Input: 'taramalarındam' | Expected (Gold): 'taramalarından' | Suggestions Returned: [taramalarımdan, taramalarınsam, taramalarından, taramalarında]
+  - Input: 'tartisilmisti' | Expected (Gold): 'tartışılmıştı' | Suggestions Returned: [militaristi]
+  - Input: 'tasimazlar' | Expected (Gold): 'taşımazlar' | Suggestions Returned: [taslatmazlar]
+  - Input: 'tasiyabilirsiniz' | Expected (Gold): 'taşıyabilirsiniz' | Suggestions Returned: [taslayabilirsiniz, taslayabililirsiniz, tasarlayabilirsiniz, tarayabililirsiniz]
+  - Input: 'tekasül' | Expected (Gold): 'tekâsül' | Suggestions Returned: [None]
+  - Input: 'teknimlerden' | Expected (Gold): 'tekniklerden' | Suggestions Returned: [teknikerlerden, terimlerlerden, terimlerden]
+  - Input: 'teknolojilerimğzin' | Expected (Gold): 'teknolojilerimizin' | Suggestions Returned: [mikroteknolojiğin]
+  - Input: 'teknolojilerinsen' | Expected (Gold): 'teknolojilerinden' | Suggestions Returned: [None]
+  - Input: 'teknoloji̇le5i̇nden' | Expected (Gold): 'TEKNOLOJİLERİNDEN' | Suggestions Returned: [None]
+  - Input: 'tezgah' | Expected (Gold): 'tezgâh' | Suggestions Returned: [None]
+  - Input: 'timurcuklanmaktadır' | Expected (Gold): 'tomurcuklanmaktadır' | Suggestions Returned: [tomurcuklandırmaktadır]
+  - Input: 'tolladıkları' | Expected (Gold): 'topladıkları' | Suggestions Returned: [yolladıkları, kolladıkları, solladıkları, tonladıkları, tosladıkları, toyladıkları, topladıkları]
+  - Input: 'topraklarınsan' | Expected (Gold): 'topraklarından' | Suggestions Returned: [None]
+  - Input: 'topyekun' | Expected (Gold): 'topyekûn' | Suggestions Returned: [None]
+  - Input: 'trkrarlardan' | Expected (Gold): 'tekrarlardan' | Suggestions Returned: [None]
+  - Input: 'tu6turulmuştur' | Expected (Gold): 'tutturulmuştur' | Suggestions Returned: [None]
+  - Input: 'turkcelestirmiş' | Expected (Gold): 'türkçeleştirmiş' | Suggestions Returned: [sirkeleştirirmiş]
+  - Input: 'tutusuyor' | Expected (Gold): 'tutuşuyor' | Suggestions Returned: [None]
+  - Input: 'tyapidaydık' | Expected (Gold): 'yapıdaydık' | Suggestions Returned: [apaydındaydık]
+  - Input: 'tüke6meyenlerden' | Expected (Gold): 'tüketmeyenlerden' | Suggestions Returned: [None]
+  - Input: 'tükettkğine' | Expected (Gold): 'tükettiğine' | Suggestions Returned: [tükettirine]
+  - Input: 'tüple4i' | Expected (Gold): 'tüpleri' | Suggestions Returned: [None]
+  - Input: 'uameson' | Expected (Gold): 'Jameson' | Suggestions Returned: [mesamen]
+  - Input: 'uclusu' | Expected (Gold): 'üçlüsü' | Suggestions Returned: [uçlusu, culusu, uslucu, ucusu, ulusu, uculusu, lucusu, urlusu, utlusu, unlusu, uslusu, uylusu, uzlusu, uflusu]
+  - Input: 'uramıyordum' | Expected (Gold): 'duramıyordum' | Suggestions Returned: [ıramıyordum, utamıyordum, unamıyordum, duramıyordum, kuramıyordum, buramıyordum, vuramıyordum, uğramıyordum, aramıyordum, ulamıyordum, umamıyordum, uyamıyordum, uzamıyordum, uçamıyordum]
+  - Input: 'uuyamazsan' | Expected (Gold): 'uyuyamazsan' | Suggestions Returned: [yuyamazsan, uyyamazsan, uyamazsan, uluyamazsan, uyuyamazsan]
+  - Input: 'uyariyi' | Expected (Gold): 'uyarıyı' | Suggestions Returned: [ihtiyariyi]
+  - Input: 'uyarlamaşı' | Expected (Gold): 'Uyarlamalı' | Suggestions Returned: [uyarlaması, uyarlamışa, uyarlamalı, uyarlamışı, uyarlamadı, uyarlamanı, uyarlamamı, uyarlamayı, uyarlamazı, uyarlamacı]
+  - Input: 'uyd8ramıyor' | Expected (Gold): 'uyduramıyor' | Suggestions Returned: [None]
+  - Input: 'uydurma7ı' | Expected (Gold): 'uydurmayı' | Suggestions Returned: [None]
+  - Input: 'uygupayabildikleri' | Expected (Gold): 'uygulayabildikleri' | Suggestions Returned: [None]
+  - Input: 'uygupayabileceğimize' | Expected (Gold): 'uygulayabileceğimize' | Suggestions Returned: [uygulanabilirliğimize]
+  - Input: 'uyumsuzluiu' | Expected (Gold): 'uyumsuzluğu' | Suggestions Returned: [uyumsuzlulu, uyumsuzlunu, uyumsuzlusu, uyumsuzlumu, uyumsuzluyu, uyumsuzlucu, uyumsuzluğu]
+  - Input: 'uzaklastirmayi' | Expected (Gold): 'uzaklaştırmayı' | Suggestions Returned: [uzaklaştırmak]
+  - Input: 'vadisndedir' | Expected (Gold): 'vadisindedir' | Suggestions Returned: [vadindedir, vadisindedir]
+  - Input: 'varislik' | Expected (Gold): 'vârislik' | Suggestions Returned: [None]
+  - Input: 'vayasyıonlarla' | Expected (Gold): 'varyasyonlarla' | Suggestions Returned: [revalüasyonlarla]
+  - Input: 'verimlilğklerinin' | Expected (Gold): 'verimliliklerinin' | Suggestions Returned: [verimlileşinin]
+  - Input: 'viyonumda' | Expected (Gold): 'vizyonumda' | Suggestions Returned: [vizonumda, iyonumda, vizyonumda, viyolumda, piyonumda, v iyonumda]
+  - Input: 'vochy' | Expected (Gold): 'Vichy' | Suggestions Returned: [voyvo]
+  - Input: 'vurulduğuju' | Expected (Gold): 'vurulduğunu' | Suggestions Returned: [vurulduğumu, vurulduğunu, vuruculuğu]
+  - Input: 'vörebilsek' | Expected (Gold): 'görebilsek' | Suggestions Returned: [örebilsek, verebilsek, görebilsek]
+  - Input: 'wlışkanlıklarınıza' | Expected (Gold): 'alışkanlıklarınıza' | Suggestions Returned: [ışınkararlılıklarınıza]
+  - Input: 'xhamp' | Expected (Gold): 'Champ' | Suggestions Returned: [hampayı]
+  - Input: 'y8tacak' | Expected (Gold): 'YUTACAK' | Suggestions Returned: [None]
+  - Input: 'yaatıvılıktan' | Expected (Gold): 'yaratıcılıktan' | Suggestions Returned: [yatılılıktan]
+  - Input: 'yakasmayarak' | Expected (Gold): 'yaklaşmayarak' | Suggestions Returned: [yakamayarak, yakarmayarak, ya kasmayarak, ya-kasmayarak, yak asmayarak, yak-asmayarak, yaramayarak]
+  - Input: 'yakaştırilmasına' | Expected (Gold): 'yaklaştırılmasına' | Suggestions Returned: [yakınlaştırmasına]
+  - Input: 'yakildikca' | Expected (Gold): 'yakıldıkça' | Suggestions Returned: [tiryakilik]
+  - Input: 'yanindaydim' | Expected (Gold): 'yanındaydım' | Suggestions Returned: [yanindeydim]
+  - Input: 'yapmasaydıo' | Expected (Gold): 'yapmasaydık' | Suggestions Returned: [yapmasaydı, yapmasaydık, yapmasaydın, yapmasaydım, yapmasaydı o, yapmacıksız]
+  - Input: 'yaratabileceğk' | Expected (Gold): 'yaratabileceği' | Suggestions Returned: [yaratabileceğ, yaratabilecek, yaratabileceğe, yaratabileceği]
+  - Input: 'yaricapi' | Expected (Gold): 'yarıçapı' | Suggestions Returned: [yampiri]
+  - Input: 'yasamayacaklari' | Expected (Gold): 'yaşamayacakları' | Suggestions Returned: [yasamayacakları, yasamayacaklar, yasamayacaklara]
+  - Input: 'yasayamazdik' | Expected (Gold): 'yaşayamazdık' | Suggestions Returned: [yasayamazdık]
+  - Input: 'yataginin' | Expected (Gold): 'yatağının' | Suggestions Returned: [yatabilinin]
+  - Input: 'yatgılarımızın' | Expected (Gold): 'yargılarımızın' | Suggestions Returned: [yatkılarımızın, yargılarımızın, yaygılarımızın, yatılarımızın]
+  - Input: 'yayşimlanirken' | Expected (Gold): 'yayımlanırken' | Suggestions Returned: [yayımlayabilirken]
+  - Input: 'yetkisii' | Expected (Gold): 'yetkisinin' | Suggestions Returned: [yetkisi, yetkisili, yetkisini, yetkisisi, yetkisimi, yetkisiyi, yetkisizi, yetkisici, yetkisin, yetkisim, yetkisiz, yetkisi i]
+  - Input: 'yeşilimso' | Expected (Gold): 'Yeşilimsi' | Suggestions Returned: [yeşilimse, yeşilimsi]
+  - Input: 'yiginlarinin' | Expected (Gold): 'yığınlarının' | Suggestions Returned: [giyiniverinin]
+  - Input: 'yumurtwnin' | Expected (Gold): 'YUMURTANIN' | Suggestions Returned: [yumurtan]
+  - Input: 'yutwbilirler' | Expected (Gold): 'yutabilirler' | Suggestions Returned: [yutabililirler, yutabilirler]
+  - Input: 'zanaatkar' | Expected (Gold): 'zanaatkâr' | Suggestions Returned: [None]
+  - Input: 'zi4kon' | Expected (Gold): 'Zirkon' | Suggestions Returned: [None]
+  - Input: 'ç3kirdeklerinin' | Expected (Gold): 'çekirdeklerinin' | Suggestions Returned: [None]
+  - Input: 'çak6ığında' | Expected (Gold): 'çaktığında' | Suggestions Returned: [None]
+  - Input: 'çözevileceğimizin' | Expected (Gold): 'çözebileceğimizin' | Suggestions Returned: [None]
+  - Input: 'çıkamqaken' | Expected (Gold): 'çıkamazken' | Suggestions Returned: [çıkacakken]
+  - Input: 'çıoarabiliyorlar' | Expected (Gold): 'çıkarabiliyorlar' | Suggestions Returned: [çıkarabililiyorlar, çıkarabiliyorlar, çığırabililiyorlar, çığırabiliyorlar]
+  - Input: 'ödori' | Expected (Gold): 'Öfori' | Suggestions Returned: [koridor]
+  - Input: 'öngörülpyor' | Expected (Gold): 'öngörülüyor' | Suggestions Returned: [öngörülülük]
+  - Input: 'örnrklersek' | Expected (Gold): 'örneklersek' | Suggestions Returned: [None]
+  - Input: 'özelleştirilıemelidir' | Expected (Gold): 'özelleştirilmemelidir' | Suggestions Returned: [özelleştirebilmelidir]
+  - Input: 'ügJOij' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'ıiCvKE' | Expected (Gold): '' | Suggestions Returned: [None]
+  - Input: 'ılmamıştır' | Expected (Gold): 'yılmamıştır' | Suggestions Returned: [ulmamıştır, olmamıştır, rılmamıştır, ılımamıştır, kılmamıştır, yılmamıştır, almamıştır, ılgamıştır, ıhmamıştır]
+  - Input: 'Şddüm' | Expected (Gold): '' | Suggestions Returned: [Öddüm, Dürüşdüm]
+  - Input: 'şistiten' | Expected (Gold): 'şiştikten' | Suggestions Returned: [şistten]
+
+

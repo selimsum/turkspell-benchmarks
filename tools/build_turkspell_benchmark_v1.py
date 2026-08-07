@@ -74,25 +74,66 @@ def is_deep_affix(word):
     match_count = sum(1 for s in suffixes if s in word)
     return len(word) >= 12 and match_count >= 2
 
+import json
+
 def build_benchmark():
     records = []
     
+    # Load circumflex classification if available
+    circumflex_json_path = BASE_DIR / "files" / "tdk_circumflex.json"
+    mandatory_set = set()
+    both_accepted_set = set()
+    if circumflex_json_path.exists():
+        with open(circumflex_json_path, encoding='utf-8') as f:
+            cdata = json.load(f)
+            mandatory_set = {v.lower() for v in cdata.get("mandatory_circumflex", {}).values()}
+            both_accepted_set = {v.lower() for v in cdata.get("both_accepted", {}).values()}
+            both_accepted_set.update({k.lower() for k in cdata.get("both_accepted", {}).keys()})
+
     # 1. Circumflex Category (Sourced from TDK)
     if TDK_FILE.exists():
         with open(TDK_FILE, encoding='utf-8') as f:
             tdk_words = [line.strip() for line in f if line.strip()]
         
+        tdk_words_set = {w.lower() for w in tdk_words}
         circumflex_words = [w for w in tdk_words if re.search(r'[âîûÂÎÛ]', w)]
-        for w in random.sample(circumflex_words, min(600, len(circumflex_words))):
+        
+        valid_circumflex_candidates = []
+        for w in circumflex_words:
             inp = w.translate(str.maketrans({'â': 'a', 'î': 'i', 'û': 'u', 'Â': 'A', 'Î': 'I', 'Û': 'U'}))
-            if inp != w:
-                records.append({
-                    'gold': w,
-                    'input': inp,
-                    'category': 'circumflex',
-                    'complexity': 'simple_suffix' if "'" in w else 'stem',
-                    'source': 'tdk_lexicon'
-                })
+            if inp == w:
+                continue
+            
+            # Tokenize word/phrase into individual tokens
+            gold_tokens = re.findall(r'[a-zA-ZçÇğĞıİöÖşŞüÜâîûÂÎÛ]+', w)
+            inp_tokens = re.findall(r'[a-zA-ZçÇğĞıİöÖşŞüÜâîûÂÎÛ]+', inp)
+            
+            has_mandatory = False
+            has_both_accepted_only = False
+            
+            for gt, it in zip(gold_tokens, inp_tokens):
+                if gt != it:
+                    gt_low = gt.lower()
+                    it_low = it.lower()
+                    
+                    # Check if plain token is in TDK or both_accepted
+                    if it_low in tdk_words_set or gt_low in both_accepted_set or it_low in both_accepted_set:
+                        has_both_accepted_only = True
+                    elif gt_low in mandatory_set or it_low not in tdk_words_set:
+                        has_mandatory = True
+            
+            # Only include if there is at least one mandatory circumflex token and no purely valid dual-accepted substitution
+            if has_mandatory and not has_both_accepted_only:
+                valid_circumflex_candidates.append((w, inp))
+
+        for w, inp in random.sample(valid_circumflex_candidates, min(600, len(valid_circumflex_candidates))):
+            records.append({
+                'gold': w,
+                'input': inp,
+                'category': 'circumflex',
+                'complexity': 'simple_suffix' if "'" in w else 'stem',
+                'source': 'tdk_lexicon'
+            })
     
     # 2. Deep Affix Category (Sourced from Magazine Corpus)
     if MAGAZINE_FILE.exists():

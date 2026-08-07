@@ -86,7 +86,7 @@ def hspell_l(words, dic, timeout=120):
     return {w.strip() for w in result.stdout.split('\n') if w.strip()}
 
 def hspell_chunk_a(words, dic, timeout=180):
-    """Run hunspell -a on a chunk of words and return suggestion mapping."""
+    """Run hunspell -a on a chunk of words and return suggestion mapping robustly."""
     if not words:
         return {}
     result = subprocess.run(
@@ -105,16 +105,27 @@ def hspell_chunk_a(words, dic, timeout=180):
             if w: sugs[w] = []
         elif ls.startswith('&'):
             c = ls.find(':')
+            parts = ls[:c].split() if c >= 0 else ls.split()
+            # Extract input word explicitly if present (format: & word count offset: sugs)
+            input_w = parts[1] if len(parts) >= 2 else next(word_iter, None)
             sug_list = [s.strip() for s in ls[c+1:].split(',') if s.strip()] if c >= 0 else []
-            w = next(word_iter, None)
-            if w: sugs[w] = sug_list
+            if input_w:
+                sugs[input_w] = sug_list
+            else:
+                w = next(word_iter, None)
+                if w: sugs[w] = sug_list
         elif ls.startswith('#'):
-            w = next(word_iter, None)
-            if w: sugs[w] = None
+            parts = ls.split()
+            input_w = parts[1] if len(parts) >= 2 else next(word_iter, None)
+            if input_w:
+                sugs[input_w] = None
+            else:
+                w = next(word_iter, None)
+                if w: sugs[w] = None
     return sugs
 
-def run_suggestions_parallel(words, dic, chunk_size=50, max_workers=12):
-    """Run suggestions in parallel with smaller chunk size and higher thread limit to prevent timeouts."""
+def run_suggestions_parallel(words, dic, chunk_size=200, max_workers=8):
+    """Run suggestions in parallel with optimized chunk size."""
     chunks = [words[i:i + chunk_size] for i in range(0, len(words), chunk_size)]
     results = {}
     
@@ -233,7 +244,7 @@ def benchmark_dict_on_set(dic_base, rows, dict_name=None, set_name=None):
     
     # Save drops if dictionary is Turkspell
     if dict_name == 'Turkspell':
-        drops_file_path = BASE / 'turkspell_drops.xt'
+        drops_file_path = BASE / 'turkspell_drops_report.txt'
         with open(drops_file_path, 'a', encoding='utf-8') as f:
             f.write("=" * 80 + "\n")
             f.write(f"TEST SET: {set_name}\n")
@@ -280,8 +291,8 @@ def main():
     print("Test sets:", list(TEST_SETS.keys()))
     print(f"Sampling {SAMPLE_SIZE} misspelled words for correction accuracy evaluation (seed={SEED}).")
     
-    # Initialize/clear the drops file
-    drops_file_path = BASE / 'turkspell_drops.xt'
+    # Initialize/clear the drops report file (.txt)
+    drops_file_path = BASE / 'turkspell_drops_report.txt'
     with open(drops_file_path, 'w', encoding='utf-8') as f:
         f.write("TURKSPELL BENCHMARK DROPS REPORT\n")
         f.write("===============================\n\n")
@@ -315,6 +326,8 @@ def main():
         print("-" * 120)
         for dict_name, metrics in results.items():
             print(f"{dict_name:<22} | {metrics['precision']:<10.2f} | {metrics['recall']:<10.2f} | {metrics['f1']:<10.2f} | {metrics['top1']:<10.2f} | {metrics['top3']:<10.2f} | {metrics['top5']:<10.2f} | {metrics['mrr']:<8.3f}")
+
+    print(f"\nDetailed Turkspell failure report saved to: {drops_file_path}")
 
 if __name__ == '__main__':
     main()
