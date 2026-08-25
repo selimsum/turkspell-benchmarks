@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+
+# Competitor dictionary downloads (large, re-downloadable)
+external_dictionaries/
+
+# Local results (regenerable)
+results/*.json

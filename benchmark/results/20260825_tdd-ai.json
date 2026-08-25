@@ -1,0 +1,30 @@
+{
+  "dictionary": "tdd-ai",
+  "precision": 85.88,
+  "false_positives": 353,
+  "fp_samples": [
+    "şosonlu",
+    "subiti",
+    "savsözleştirme",
+    "muhabbetkuşu",
+    "rodacı",
+    "payölçer",
+    "şakkolma",
+    "ezancılık",
+    "löve",
+    "eşbasınç"
+  ],
+  "recall": 83.84,
+  "f1": 84.85,
+  "correction_total": 2049,
+  "gold_correction_total": 1495,
+  "correction_at_1": 72.72,
+  "correction_at_3": 77.93,
+  "per_slice_correction_at_1": {
+    "corpus_real": "551/554",
+    "diacritic": "323/499",
+    "keyboard": "314/496",
+    "phonetic": "302/500"
+  },
+  "note": "c@1 includes corpus_real rows without gold ('any different suggestion' counts); c@3 is computed over gold-bearing rows only"
+}

@@ -1,0 +1,30 @@
+{
+  "dictionary": "selimsum",
+  "precision": 96.68,
+  "false_positives": 83,
+  "fp_samples": [
+    "şosonlu",
+    "payölçer",
+    "şakkolma",
+    "ezancılık",
+    "toplummerkezci",
+    "münebbihsiz",
+    "skolastisizm",
+    "zazaca",
+    "polyannacılık",
+    "kafiyelendirilme"
+  ],
+  "recall": 86.42,
+  "f1": 91.26,
+  "correction_total": 2112,
+  "gold_correction_total": 1495,
+  "correction_at_1": 81.68,
+  "correction_at_3": 90.43,
+  "per_slice_correction_at_1": {
+    "corpus_real": "614/617",
+    "diacritic": "370/499",
+    "keyboard": "353/496",
+    "phonetic": "388/500"
+  },
+  "note": "c@1 includes corpus_real rows without gold ('any different suggestion' counts); c@3 is computed over gold-bearing rows only"
+}

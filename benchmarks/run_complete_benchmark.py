@@ -20,8 +20,13 @@ TURKSPELL_DIR = BASE.parent / 'turkspell'
 DATA_DIR = BASE / 'data'
 
 TEST_SETS = {
-    'Turkspell Benchmark V1 (TDK-only)': DATA_DIR / 'benchmark_tdk_only_v1.csv',
-    'Turkspell Benchmark V1 (TDK + Dil Derneği)': DATA_DIR / 'benchmark_tdk_dd_v1.csv',
+    'Mukayese Benchmark Test V1 (Clean)': DATA_DIR / 'official_test_v1_clean.csv',
+    'Mukayese Benchmark Test V2 (Clean)': DATA_DIR / 'official_test_v2_clean.csv',
+    'Turkspell Benchmark V1 (Collision-Filtered)': DATA_DIR / 'turkspell_benchmark_v1.csv',
+    'Official Turkspell Benchmark V1 (TDK-only)': DATA_DIR / 'benchmark_tdk_only_v1.csv',
+    'Official Turkspell Benchmark V1 (TDK + Dil Derneği)': DATA_DIR / 'benchmark_tdk_dd_v1.csv',
+    'Official Turkspell Benchmark V2 (TDK-only)': DATA_DIR / 'benchmark_tdk_only_v2.csv',
+    'Official Turkspell Benchmark V2 (TDK + Dil Derneği)': DATA_DIR / 'benchmark_tdk_dd_v2.csv',
 }
 
 DICTIONARIES = {

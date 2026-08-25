@@ -1,0 +1,19 @@
+{
+  "dictionary": "turkspell",
+  "precision": 100.0,
+  "false_positives": 0,
+  "fp_samples": [],
+  "recall": 100.0,
+  "f1": 100.0,
+  "correction_total": 100,
+  "gold_correction_total": 69,
+  "correction_at_1": 87.0,
+  "correction_at_3": 97.1,
+  "per_slice_correction_at_1": {
+    "corpus_real": "29/31",
+    "diacritic": "23/24",
+    "keyboard": "17/23",
+    "phonetic": "18/22"
+  },
+  "note": "c@1 includes corpus_real rows without gold ('any different suggestion' counts); c@3 is computed over gold-bearing rows only"
+}
