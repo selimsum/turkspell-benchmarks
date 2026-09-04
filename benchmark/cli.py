@@ -1,0 +1,264 @@
+# -*- coding: utf-8 -*-
+"""Command-Line Interface for Turkspell Benchmark Suite."""
+import argparse
+import io
+import os
+import sys
+from typing import Dict, List, Optional
+
+from benchmark.config import (
+    get_available_dictionaries,
+    get_competitor_dictionaries,
+    get_turkspell_dictionaries,
+)
+from benchmark.reporter import (
+    format_markdown_table,
+    format_results_table,
+    save_json_results,
+    save_text_report,
+    write_drops_report,
+)
+from benchmark.suites import SUITES, get_suite, list_suites
+
+# Ensure UTF-8 stdout encoding on Windows
+if sys.platform == "win32":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+
+def prompt_dict_selection() -> str:
+    """Interactively ask the user which dictionaries to benchmark."""
+    print("\n" + "=" * 65)
+    print("  DICTIONARY SELECTION")
+    print("=" * 65)
+    print("  [1] Turkspell v0.6 Gold (Default - fast single-dictionary run)")
+    print("  [2] All Turkspell Profiles (Gold TDK, Dil Derneği, Universal)")
+    print("  [3] Competitor Dictionaries Only (harunzafer, selimsum/hunspell-tr-moz, tdd-ai, vdemir)")
+    print("  [4] Complete Comparison (All available dictionaries)")
+    print("-" * 65)
+    try:
+        choice = input("Enter choice [1-4] (default 1): ").strip()
+    except (EOFError, KeyboardInterrupt):
+        choice = "1"
+
+    mapping = {
+        "1": "turkspell",
+        "2": "turkspell_all",
+        "3": "competitors",
+        "4": "all",
+        "": "turkspell",
+    }
+    selected = mapping.get(choice, "turkspell")
+    print(f"Selected dictionary mode: {selected}\n")
+    return selected
+
+
+def prompt_suite_selection() -> str:
+    """Interactively ask the user which benchmark suite to run."""
+    print("=" * 65)
+    print("  BENCHMARK SUITE SELECTION")
+    print("=" * 65)
+    print("  [1] Gold V4 (Official Turkspell TDK-only & TDK+DD) [Recommended]")
+    print("  [2] Mukayese Clean (Academic V1 & V2)")
+    print("  [3] Circumflex (Şapka / TDK vs Dil Derneği Standard)")
+    print("  [4] Corpus Coverage & Speed (Magazine vocabulary)")
+    print("  [5] Synthetic V3 (Sliced real-world, keyboard, diacritic, phonetic)")
+    print("  [6] All Benchmark Suites")
+    print("-" * 65)
+    try:
+        choice = input("Enter choice [1-6] (default 1): ").strip()
+    except (EOFError, KeyboardInterrupt):
+        choice = "1"
+
+    mapping = {
+        "1": "gold",
+        "2": "mukayese",
+        "3": "circumflex",
+        "4": "corpus",
+        "5": "v3",
+        "6": "all",
+        "": "gold",
+    }
+    selected = mapping.get(choice, "gold")
+    print(f"Selected suite: {selected}\n")
+    return selected
+
+
+def resolve_dictionaries(dict_arg: Optional[str], interactive: bool = True) -> Dict[str, str]:
+    """Resolve dictionary choices to a dict of {display_name: dict_base}."""
+    if not dict_arg:
+        if interactive and sys.stdin.isatty():
+            dict_arg = prompt_dict_selection()
+        else:
+            dict_arg = "turkspell"
+
+    mode = dict_arg.lower().strip()
+    available_all = get_available_dictionaries("all")
+    turkspell_all = get_turkspell_dictionaries()
+    competitors = get_competitor_dictionaries()
+
+    if mode in ("turkspell", "gold", "default"):
+        # Just Turkspell Flagship
+        for name, path in turkspell_all.items():
+            if "Gold" in name or "TDK" in name:
+                return {name: path}
+        return dict(list(turkspell_all.items())[:1]) if turkspell_all else {}
+
+    elif mode in ("turkspell_all", "profiles"):
+        return turkspell_all
+
+    elif mode in ("competitors", "ext", "external"):
+        return competitors
+
+    elif mode in ("all", "*"):
+        return available_all
+
+    else:
+        # Match specific substring in available dictionary names
+        matched = {
+            k: v for k, v in available_all.items()
+            if mode in k.lower() or mode in v.lower()
+        }
+        if matched:
+            return matched
+        raise ValueError(
+            f"No matching dictionary found for '{dict_arg}'. "
+            f"Available dictionaries: {list(available_all.keys())}"
+        )
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Turkspell Benchmarks: Unified Turkish Spell Checking Benchmark Suite",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Examples:
+  python run.py                             # Interactive suite & dictionary prompts
+  python run.py --suite gold                # Run Gold V4 suite
+  python run.py --suite circumflex --limit 50  # Quick smoke test of circumflex suite
+  python run.py --suite all --dict all      # Run complete comparison leaderboard
+  python run.py --suite corpus              # Test vocabulary coverage on magazine corpus
+""",
+    )
+
+    parser.add_argument(
+        "--suite",
+        "-s",
+        type=str,
+        default=None,
+        choices=list(SUITES.keys()) + ["all"],
+        help="Benchmark suite to run (gold, mukayese, circumflex, corpus, v3, all)",
+    )
+    parser.add_argument(
+        "--dict",
+        "-d",
+        type=str,
+        default=None,
+        help="Dictionary to evaluate: 'turkspell', 'turkspell_all', 'competitors', 'all', or substring",
+    )
+    parser.add_argument(
+        "--limit",
+        "-n",
+        type=int,
+        default=None,
+        help="Limit number of test rows for fast smoke testing",
+    )
+    parser.add_argument(
+        "--sample-size",
+        type=int,
+        default=1000,
+        help="Number of misspelled words to sample for suggestion ranking (default: 1000)",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=42,
+        help="Random seed for suggestion sampling (default: 42)",
+    )
+    parser.add_argument(
+        "--no-report",
+        action="store_true",
+        help="Disable generating individual drop reports in reports/drops/",
+    )
+    parser.add_argument(
+        "--format",
+        choices=["table", "markdown", "json"],
+        default="table",
+        help="Terminal output format (default: table)",
+    )
+    parser.add_argument(
+        "--non-interactive",
+        action="store_true",
+        help="Do not prompt interactively if arguments are omitted",
+    )
+
+    return parser
+
+
+def run_cli():
+    parser = build_parser()
+    args = parser.parse_args()
+
+    interactive = not args.non_interactive
+
+    # 1. Resolve Suite
+    suite_key = args.suite
+    if not suite_key:
+        if interactive and sys.stdin.isatty():
+            suite_key = prompt_suite_selection()
+        else:
+            suite_key = "gold"
+
+    # 2. Resolve Dictionaries
+    selected_dicts = resolve_dictionaries(args.dict, interactive=interactive)
+    if not selected_dicts:
+        print("Error: No dictionaries found to evaluate.")
+        sys.exit(1)
+
+    print(f"Dictionaries to evaluate: {list(selected_dicts.keys())}")
+
+    suites_to_run = list(SUITES.keys()) if suite_key == "all" else [suite_key]
+    all_suite_results = {}
+
+    for s_key in suites_to_run:
+        suite = get_suite(s_key)
+        print(f"\n>>> Running Suite: {suite.display_name}...")
+        suite_results = suite.run(
+            dictionaries=selected_dicts,
+            limit=args.limit,
+            sample_size=args.sample_size,
+            seed=args.seed,
+        )
+
+        all_suite_results.update(suite_results)
+
+        for subset_name, dict_results in suite_results.items():
+            # Format and display
+            if args.format == "table":
+                print(format_results_table(dict_results, subset_name))
+            elif args.format == "markdown":
+                print(format_markdown_table(dict_results, subset_name))
+
+            # Save drop reports (Turkspell only)
+            if not args.no_report:
+                for d_name, d_res in dict_results.items():
+                    if "turkspell" not in d_name.lower():
+                        continue
+                    drops = d_res.get("drops")
+                    if drops:
+                        write_drops_report(
+                            dict_name=d_name,
+                            suite_name=subset_name,
+                            drops_data=drops,
+                            metrics=d_res.get("metrics"),
+                        )
+
+    # Save timestamped results and reports
+    from datetime import datetime
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    json_path = save_json_results(all_suite_results, suite_key, timestamp=timestamp)
+    txt_path = save_text_report(all_suite_results, suite_key, timestamp=timestamp)
+
+    print(f"\nMetrics JSON saved to: {json_path}")
+    print(f"Benchmark text report with failed words saved to: {txt_path}")
+    if not args.no_report:
+        print("Detailed drop reports (Turkspell only) saved to: reports/drops/")

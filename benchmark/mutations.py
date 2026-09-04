@@ -15,7 +15,7 @@ import re
 _ROWS = [
     "qwertyuıopğü",
     "asdfghjklşi",
-    "zxcvbnmçö",
+    "zxcvbnmöç",
 ]
 KEY_NEIGHBORS = {}
 for _row in _ROWS:
@@ -50,8 +50,8 @@ DIACRITIC_FOLDS = {
 
 # --- Phonetic patterns (regex on word, replacement template) ---
 _PHONETIC_PATTERNS = [
-    # metathesis: nl <-> ln (yalnız -> yanlız class)
-    (re.compile(r"^(.*)nl(.*)$"), r"\1ln\2", "metathesis-nl"),
+    # metathesis: ln -> nl (yalnız -> yanlız class)
+    (re.compile(r"^(.*)ln(.*)$"), r"\1nl\2", "metathesis-ln"),
     # silent ğ deletion between vowels (değil family is suffix-level; use ağız-like)
     (re.compile(r"^(.{1,})ğ([aeıioöuü])"), r"\1\2", "silent-gh-drop"),
     # future -acak/-ecek reduction: drop the linking vowel
@@ -60,7 +60,7 @@ _PHONETIC_PATTERNS = [
     (re.compile(r"acağ"), "cağ", "future-reduction"),
     (re.compile(r"eceğ"), "ceğ", "future-reduction"),
     # -iyor elision
-    (re.compile(r"ıyor$"), "iyo", "iyor-elision"),
+    (re.compile(r"ıyor$"), "ıyo", "iyor-elision"),
     (re.compile(r"iyor$"), "iyo", "iyor-elision"),
     (re.compile(r"uyor$"), "uyo", "iyor-elision"),
     (re.compile(r"üyor$"), "üyo", "iyor-elision"),

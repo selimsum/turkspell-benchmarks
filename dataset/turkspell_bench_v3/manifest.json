@@ -7,8 +7,8 @@
     "diacritic": 500,
     "phonetic": 500
   },
-  "misspelled_sha256": "497bb967505bf71482911a84fc57229aa5e49e0a2c70ba76dc15202f3a5ef02f",
-  "clean_sha256": "724c1281697a0b08687b95fada4df8f19d314b77734e5ef7ffd92de366406c8a",
-  "misspelled_count": 2444,
+  "misspelled_sha256": "a437ffefe1a701c54a182efa2f8da60384520097aa90c433e80e8ebd7dcba295",
+  "clean_sha256": "0c9b361417c67ff48290052c647dcf621e5e52026d0e347a21aab14c2bf98e8a",
+  "misspelled_count": 2334,
   "clean_count": 2500
 }

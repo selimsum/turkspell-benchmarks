@@ -5,5 +5,16 @@ __pycache__/
 # Competitor dictionary downloads (large, re-downloadable)
 external_dictionaries/
 
-# Local results (regenerable)
+# Local results and drops reports (regenerable)
 results/*.json
+results/*.txt
+results/latest_report.txt
+reports/drops/*.txt
+!reports/drops/.gitkeep
+
+# Temporary benchmarks text outputs
+# Temporary scratch dictionary binaries
+scratch/*.aff
+scratch/*.dic
+temp_*.txt
+

@@ -293,7 +293,7 @@ ezelîlik,ezelilik,circumflex,stem,tdk_lexicon
 hemhâllik,hemhallik,circumflex,stem,tdk_lexicon
 sükûnetli,sükunetli,circumflex,stem,tdk_lexicon
 kânunusani,kanunusani,circumflex,stem,tdk_lexicon
-güzergâh,güzergah,circumflex,stem,tdk_lexicon
+güzergâh,güzergâh,circumflex,stem,tdk_lexicon
 Mağribî,Mağribi,circumflex,stem,tdk_lexicon
 pekâlâ,pekala,circumflex,stem,tdk_lexicon
 tavizkâr,tavizkar,circumflex,stem,tdk_lexicon
@@ -2300,7 +2300,6 @@ illerim,illerüm,real_wiki_typo,simple_suffix,wiki_diff
 bayrağımız,bayrağımiz,real_wiki_typo,simple_suffix,wiki_diff
 ulaşmakta,ulasmakta,real_wiki_typo,simple_suffix,wiki_diff
 yönetmeliğiyle,yönrtmeligiyle,real_wiki_typo,simple_suffix,wiki_diff
-tilen,tilen,real_wiki_typo,simple_suffix,wiki_diff
 kaçırıyorsunuz,kaçıriyorsunuz,real_wiki_typo,simple_suffix,wiki_diff
 atamasında,atamasinda,real_wiki_typo,simple_suffix,wiki_diff
 girişmeyeceğini,grismeyeceğini,real_wiki_typo,simple_suffix,wiki_diff
@@ -2526,7 +2525,7 @@ lağvedilecek,lağvedilecek,real_wiki_typo,simple_suffix,wiki_diff
 yetke,yetke,real_wiki_typo,simple_suffix,wiki_diff
 uzlaşmazlığını,uzlaşmaazlığını,real_wiki_typo,simple_suffix,wiki_diff
 projeksiyonunun,pojeksiyonunun,real_wiki_typo,simple_suffix,wiki_diff
-güzergâhımıza,güzergahımıza,real_wiki_typo,simple_suffix,wiki_diff
+güzergâhımıza,güzergâhımıza,real_wiki_typo,simple_suffix,wiki_diff
 duymayabiliyor,duymaybiliyor,real_wiki_typo,simple_suffix,wiki_diff
 çıfıt,ıfıt,real_wiki_typo,simple_suffix,wiki_diff
 harcamalarından,harcamalarindan,real_wiki_typo,simple_suffix,wiki_diff
@@ -2542,7 +2541,7 @@ sarmak,sarçak,real_wiki_typo,simple_suffix,wiki_diff
 ürettirdiğini,ürettirdiğini,real_wiki_typo,simple_suffix,wiki_diff
 pazarlamadaki,pazrlamadwaöki,real_wiki_typo,simple_suffix,wiki_diff
 gerçekleştirmemize,gerçeklestirmemize,real_wiki_typo,simple_suffix,wiki_diff
-,Total,real_wiki_typo,simple_suffix,wiki_diff
+total,total,real_wiki_typo,simple_suffix,wiki_diff
 sevdirmenin,devdirmenin,real_wiki_typo,simple_suffix,wiki_diff
 kategorimiz,kategoerimiz,real_wiki_typo,simple_suffix,wiki_diff
 kurumamış,kurumamiş,real_wiki_typo,simple_suffix,wiki_diff
