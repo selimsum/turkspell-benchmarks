@@ -4,17 +4,30 @@ on:
   push:
     paths:
       - 'benchmark/**'
-      - 'tr.aff'
-      - 'tr.dic'
+      - 'data/**'
+      - 'tools/**'
+      - 'run.py'
+      - '.github/workflows/**'
   pull_request:
     paths:
       - 'benchmark/**'
+      - 'data/**'
+      - 'tools/**'
+      - 'run.py'
+      - '.github/workflows/**'
 
 jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout turkspell-benchmarks
+        uses: actions/checkout@v4
+
+      - name: Checkout turkspell dictionary repository
+        uses: actions/checkout@v4
+        with:
+          repository: selimsum/turkspell
+          path: turkspell
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -24,26 +37,16 @@ jobs:
       - name: Install hunspell
         run: sudo apt-get update && sudo apt-get install -y hunspell
 
-      - name: Install test deps
+      - name: Install test dependencies
         run: python -m pip install pytest
 
-      # NOTE: dataset generation needs raw_data/rejected_words.csv, which is
-      # gitignored (corpus-derived). CI regenerates a minimal stand-in from the
-      # authority lists so the pipeline itself stays exercised.
-      - name: Prepare minimal rejected_words stand-in
-        run: |
-          if [ ! -f raw_data/rejected_words.csv ]; then
-            printf 'word,frequency\nyanliz,547\ndegil,9\ntesekkur,10\n' > raw_data/rejected_words.csv
-          fi
+      - name: Run unit tests
+        run: python -m pytest -v
 
-      - name: Unit tests
-        run: python -m pytest benchmark/test_lexicons.py benchmark/test_mutations.py -v
+      - name: Benchmark smoke (Turkspell v1 - 50 rows)
+        env:
+          TURKSPELL_REPO: ${{ github.workspace }}/turkspell
+        run: python run.py --suite v1 --limit 50 --dict turkspell
 
-      - name: Generate dataset (small)
-        run: python benchmark/generate_dataset.py --check || python benchmark/generate_dataset.py
-
-      - name: Determinism check
-        run: python benchmark/generate_dataset.py --check
-
-      - name: 100-row evaluation smoke
-        run: python benchmark/run_benchmark.py --only turkspell --limit 100
+      - name: Benchmark smoke (Competitor baseline - 50 rows)
+        run: python run.py --suite v1 --limit 50 --dict tdd-ai
