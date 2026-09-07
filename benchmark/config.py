@@ -51,8 +51,7 @@ REJECTED_CSV = os.path.join(RAW, "rejected_words.csv")
 OSCAR_FREQUENCIES = os.path.join(RAW, "oscar_10m_corpus_frequencies.json")
 ZEMBEREK_LEXICON = os.path.join(TURKSPELL_REPO, "lexicons", "zemberek_lexicon.json")
 ENGLISH_WORDS = os.path.join(TURKSPELL_REPO, "training", "english_words_large.txt")
-TURKSPELL_DICT_DIR = str(TURKSPELL_REPO)
-OUTPUT_DIR = str(ACTIVE_DATA_DIR / "v3")
+OUTPUT_DIR = str(ACTIVE_DATA_DIR / "v1")
 
 # --- Active Canonical Datasets ---
 DATASETS = {
@@ -69,13 +68,21 @@ DATASETS = {
     "curated_deep_affix": ACTIVE_DATA_DIR / "turkspell_curated_deep_affix.csv",
     # Corpus coverage
     "magazine_corpus": CORPORA_DIR / "magazine_corpus.txt",
-    # Synthetic v3
-    "v3_clean": ACTIVE_DATA_DIR / "v3" / "bench_v3_clean.csv",
-    "v3_misspelled": ACTIVE_DATA_DIR / "v3" / "bench_v3_misspelled.csv",
+    # Turkspell Benchmark v1 (Unified Flagship)
+    "v1_clean": ACTIVE_DATA_DIR / "v1" / "bench_v1_clean.csv",
+    "v1_misspelled_tdk": ACTIVE_DATA_DIR / "v1" / "bench_v1_misspelled_tdk.csv",
+    "v1_misspelled_dd": ACTIVE_DATA_DIR / "v1" / "bench_v1_misspelled_dd.csv",
+    "v1_clean_dd_variants": ACTIVE_DATA_DIR / "v1" / "bench_v1_clean_dd_variants.csv",
+    "v1_manifest": ACTIVE_DATA_DIR / "v1" / "manifest.json",
 }
+
+OUTPUT_DIR_V1 = str(ACTIVE_DATA_DIR / "v1")
 
 # --- Backward-Compatibility Path Aliases ---
 LEGACY_DATASET_ALIASES = {
+    "turkspell_v1_clean.csv": DATASETS["v1_clean"],
+    "turkspell_v1_misspelled_tdk.csv": DATASETS["v1_misspelled_tdk"],
+    "turkspell_v1_misspelled_dd.csv": DATASETS["v1_misspelled_dd"],
     "benchmark_tdk_only_v4.csv": DATASETS["gold_v4_tdk_only"],
     "benchmark_tdk_dd_v4.csv": DATASETS["gold_v4_tdk_dd"],
     "official_test_v1_clean.csv": DATASETS["mukayese_v1_clean"],

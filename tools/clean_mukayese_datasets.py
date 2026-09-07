@@ -3,8 +3,8 @@ from pathlib import Path
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-BASE = Path('c:/gemini/turkspell-benchmarks')
-DATA_DIR = BASE / 'data'
+BASE = Path(__file__).parent.parent
+DATA_DIR = BASE / 'data' / 'active'
 
 # Words with missing circumflex (add hats)
 CIRCUMFLEX_MAP = {
@@ -104,5 +104,5 @@ def clean_file(filename):
         writer.writeheader()
         writer.writerows(cleaned_rows)
 
-clean_file('official_test_v1_clean.csv')
-clean_file('official_test_v2_clean.csv')
+clean_file('mukayese_v1_clean.csv')
+clean_file('mukayese_v2_clean.csv')

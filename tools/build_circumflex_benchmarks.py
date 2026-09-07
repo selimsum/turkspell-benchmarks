@@ -6,8 +6,8 @@ import unicodedata
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent.parent
-DATA_DIR = BASE_DIR / "data"
-FILES_DIR = BASE_DIR / "files"
+DATA_DIR = BASE_DIR / "data" / "active"
+FILES_DIR = BASE_DIR / "data" / "references"
 
 random.seed(20260902)
 
@@ -130,7 +130,7 @@ def build_circumflex_benchmarks():
         })
         
     # Write TDK Circumflex Benchmark
-    tdk_out_path = DATA_DIR / "benchmark_circumflex_tdk.csv"
+    tdk_out_path = DATA_DIR / "circumflex_tdk.csv"
     with open(tdk_out_path, "w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["id", "input", "gold", "type", "category", "authority"])
         writer.writeheader()
@@ -211,7 +211,7 @@ def build_circumflex_benchmarks():
         })
         
     # Write Dil Derneği Circumflex Benchmark
-    dd_out_path = DATA_DIR / "benchmark_circumflex_dd.csv"
+    dd_out_path = DATA_DIR / "circumflex_dd.csv"
     with open(dd_out_path, "w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["id", "input", "gold", "type", "category", "authority"])
         writer.writeheader()

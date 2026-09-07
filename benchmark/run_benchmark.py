@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Evaluate Hunspell dictionaries against the Turkspell Benchmark V3 dataset.
+"""Evaluate Hunspell dictionaries against the Turkspell Benchmark v1 dataset.
 
 Engine: hunspell CLI (C++, fast, matches Firefox's engine family) run in ONE
 streaming process per dictionary. Fallback: spylls (slow, ~1 word/sec).
@@ -54,8 +54,8 @@ def find_dictionary_dirs() -> dict:
 
 
 def load_dataset(limit=None):
-    miss_path = os.path.join(config.OUTPUT_DIR, "bench_v3_misspelled.csv")
-    clean_path = os.path.join(config.OUTPUT_DIR, "bench_v3_clean.csv")
+    miss_path = os.path.join(config.OUTPUT_DIR, "bench_v1_misspelled_tdk.csv")
+    clean_path = os.path.join(config.OUTPUT_DIR, "bench_v1_clean.csv")
     with open(miss_path, encoding="utf-8") as f:
         misspelled = list(csv.DictReader(f))
     with open(clean_path, encoding="utf-8") as f:
@@ -242,7 +242,7 @@ def main():
               f"c@1={r['correction_at_1']}")
 
     # summary markdown
-    md = ["# Turkspell Benchmark V3 Results\n",
+    md = ["# Turkspell Benchmark V4 Results\n",
           f"Generated: {datetime.now().isoformat(timespec='seconds')}\n",
           "| Dictionary | Precision % | Recall % | F1 % | Correction@1 % | Correction@3 % |",
           "|---|---|---|---|---|---|"]

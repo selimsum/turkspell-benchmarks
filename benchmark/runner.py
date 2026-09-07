@@ -21,13 +21,26 @@ from benchmark.metrics import (
 )
 
 
+def _resolve_dict_base(dict_base: str) -> str:
+    """Ensure dict_base points to the .aff/.dic prefix, not a bare directory."""
+    p = Path(dict_base)
+    if p.is_dir():
+        for cand in ("tr", "tr_TR", "tur"):
+            if (p / f"{cand}.dic").exists():
+                return str(p / cand).replace("\\", "/")
+        for f in sorted(p.iterdir()):
+            if f.suffix == ".dic":
+                return str(p / f.stem).replace("\\", "/")
+    return str(p).replace("\\", "/")
+
+
 def run_hunspell_l(words: List[str], dict_base: str, timeout: int = 120) -> Set[str]:
     """Run hunspell -l on words in a single streaming pass; return unrecognized words."""
     if not words:
         return set()
     
     # Standardize dictionary path for hunspell CLI
-    dic_path = str(Path(dict_base)).replace("\\", "/")
+    dic_path = _resolve_dict_base(dict_base)
     
     try:
         p = subprocess.run(
@@ -39,6 +52,8 @@ def run_hunspell_l(words: List[str], dict_base: str, timeout: int = 120) -> Set[
             errors="replace",
             timeout=timeout,
         )
+        if p.returncode != 0 and not p.stdout:
+            raise RuntimeError(f"hunspell -l failed on {dic_path}: {p.stderr.strip()[:200]}")
         return {w.strip() for w in p.stdout.splitlines() if w.strip()}
     except subprocess.TimeoutExpired:
         print(f"Warning: hunspell -l timed out after {timeout}s on {len(words)} words for {dict_base}")

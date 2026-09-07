@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """Turkish-aware lexicon loading utilities for the benchmark."""
+import os
+
 HATS = str.maketrans("âîûÂÎÛ", "aiuAIU")
 
 
@@ -17,6 +19,8 @@ def load_authority_set(paths) -> set:
     """Load wordlist(s); strip flags; Turkish-lowercase. Returns a flat set."""
     out = set()
     for p in paths:
+        if not os.path.exists(p):
+            continue
         with open(p, encoding="utf-8") as f:
             for line in f:
                 head = _strip_head(line)
@@ -39,6 +43,8 @@ def load_authority_index(paths) -> dict:
     hatted = set()
     dehatted_aliases = set()
     for p in paths:
+        if not os.path.exists(p):
+            continue
         with open(p, encoding="utf-8") as f:
             for line in f:
                 head = _strip_head(line)

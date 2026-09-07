@@ -58,11 +58,11 @@ def prompt_suite_selection() -> str:
     print("=" * 65)
     print("  BENCHMARK SUITE SELECTION")
     print("=" * 65)
-    print("  [1] Gold V4 (Official Turkspell TDK-only & TDK+DD) [Recommended]")
+    print("  [1] Turkspell Benchmark v1 (Unified Flagship: Empirical & Gold) [Recommended]")
     print("  [2] Mukayese Clean (Academic V1 & V2)")
     print("  [3] Circumflex (Şapka / TDK vs Dil Derneği Standard)")
     print("  [4] Corpus Coverage & Speed (Magazine vocabulary)")
-    print("  [5] Synthetic V3 (Sliced real-world, keyboard, diacritic, phonetic)")
+    print("  [5] Gold V4 (Official Synthetic Suite)")
     print("  [6] All Benchmark Suites")
     print("-" * 65)
     try:
@@ -71,15 +71,15 @@ def prompt_suite_selection() -> str:
         choice = "1"
 
     mapping = {
-        "1": "gold",
+        "1": "v1",
         "2": "mukayese",
         "3": "circumflex",
         "4": "corpus",
-        "5": "v3",
+        "5": "gold",
         "6": "all",
-        "": "gold",
+        "": "v1",
     }
-    selected = mapping.get(choice, "gold")
+    selected = mapping.get(choice, "v1")
     print(f"Selected suite: {selected}\n")
     return selected
 
@@ -146,7 +146,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=str,
         default=None,
         choices=list(SUITES.keys()) + ["all"],
-        help="Benchmark suite to run (gold, mukayese, circumflex, corpus, v3, all)",
+        help="Benchmark suite to run (gold, mukayese, circumflex, corpus, v4, all)",
     )
     parser.add_argument(
         "--dict",
@@ -206,7 +206,7 @@ def run_cli():
         if interactive and sys.stdin.isatty():
             suite_key = prompt_suite_selection()
         else:
-            suite_key = "gold"
+            suite_key = "v1"
 
     # 2. Resolve Dictionaries
     selected_dicts = resolve_dictionaries(args.dict, interactive=interactive)
@@ -216,7 +216,8 @@ def run_cli():
 
     print(f"Dictionaries to evaluate: {list(selected_dicts.keys())}")
 
-    suites_to_run = list(SUITES.keys()) if suite_key == "all" else [suite_key]
+    canonical_suites = ["v1", "mukayese", "circumflex", "corpus"]
+    suites_to_run = canonical_suites if suite_key == "all" else [suite_key]
     all_suite_results = {}
 
     for s_key in suites_to_run:

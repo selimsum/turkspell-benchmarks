@@ -8,8 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent.parent
-DATA_DIR = BASE_DIR / "data"
-DATASET_DIR = BASE_DIR / "dataset" / "turkspell_bench_v3"
+DATA_DIR = BASE_DIR / "data" / "active"
 
 def tlc(s):
     return s.replace("I", "ı").replace("İ", "i").lower()
@@ -104,7 +103,7 @@ COLLISION_INPUTS = {
 }
 
 def clean_official_test_v1():
-    src_path = DATA_DIR / "official_test_v1_clean.csv"
+    src_path = DATA_DIR / "mukayese_v1_clean.csv"
     print(f"\n--- Cleaning {src_path.name} ---")
     rows = []
     with open(src_path, encoding="utf-8") as f:
@@ -150,7 +149,7 @@ def clean_official_test_v1():
 
 
 def clean_official_test_v2():
-    src_path = DATA_DIR / "official_test_v2_clean.csv"
+    src_path = DATA_DIR / "mukayese_v2_clean.csv"
     print(f"\n--- Cleaning {src_path.name} ---")
     rows = []
     with open(src_path, encoding="utf-8") as f:
@@ -202,8 +201,8 @@ def clean_official_test_v2():
 
 
 def build_turkspell_benchmark_curated():
-    src_path = DATA_DIR / "benchmark_tdk_only_v4.csv"
-    out_path = DATA_DIR / "turkspell_benchmark_curated.csv"
+    src_path = DATA_DIR / "gold_v4_tdk_only.csv"
+    out_path = DATA_DIR / "turkspell_curated_deep_affix.csv"
     print(f"\n--- Building {out_path.name} ---")
     
     rows = []
@@ -270,72 +269,10 @@ def build_turkspell_benchmark_curated():
     print(f"Curated Turkspell Benchmark: {len(cleaned)} rows (removed: {removed_empty} empty, {removed_spaces} spaces, {removed_circumflex} circumflex pairs, fixed {casing_fixed} casings)")
 
 
-def curate_bench_v3():
-    miss_path = DATASET_DIR / "bench_v3_misspelled.csv"
-    manifest_path = DATASET_DIR / "manifest.json"
-    print(f"\n--- Curating {miss_path.name} ---")
-    
-    # Valid terms to remove from corpus_real slice
-    VALID_TERMS_TO_REMOVE = {
-        "serviks", "makaron", "teleskopik", "polikistik", "glisemik",
-        "homofobik", "oksidatif", "manik", "stilize", "infeksiyon",
-        "obstrüktif", "pilates", "kriminal", "varyans", "plasebo",
-        "filtrasyon", "ventilasyon", "minibar", "pediatrik", "baklagil",
-        "toksisite", "metamfetamin", "infertilite", "skorer", "penetrasyon",
-        "tarhiyat", "temsilen", "sms", "molotof", "tereyağ", "çoluk",
-        "mobilite", "harmonik", "vajinismus", "provokatif", "asemptomatik",
-        "nev", "boum", "zaara", "periferik"
-    }
-    
-    rows = []
-    with open(miss_path, encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for r in reader:
-            rows.append(r)
-            
-    cleaned = []
-    removed_terms = 0
-    for r in rows:
-        inp = norm(r["input"])
-        sl = r.get("slice", "")
-        
-        if sl == "corpus_real" and tlc(inp) in VALID_TERMS_TO_REMOVE:
-            removed_terms += 1
-            continue
-            
-        r["input"] = inp
-        r["gold"] = norm(r["gold"])
-        cleaned.append(r)
-        
-    # Re-index ids
-    for idx, r in enumerate(cleaned, 1):
-        r["id"] = idx
-        
-    with open(miss_path, "w", encoding="utf-8", newline="") as f:
-        fieldnames = ["id", "slice", "input", "gold", "frequency_tier", "notes"]
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(cleaned)
-        
-    print(f"Bench V3 Misspelled: {len(rows)} -> {len(cleaned)} rows ({removed_terms} valid terms removed from corpus_real)")
-    
-    # Update manifest
-    clean_path = DATASET_DIR / "bench_v3_clean.csv"
-    with open(manifest_path, encoding="utf-8") as f:
-        manifest = json.load(f)
-        
-    manifest["misspelled_sha256"] = sha256_file(miss_path)
-    manifest["clean_sha256"] = sha256_file(clean_path)
-    manifest["misspelled_count"] = len(cleaned)
-    
-    with open(manifest_path, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, indent=2, ensure_ascii=False)
-        
-    print("Manifest updated successfully.")
 
 if __name__ == "__main__":
     clean_official_test_v1()
     clean_official_test_v2()
     build_turkspell_benchmark_curated()
-    curate_bench_v3()
     print("\nAll benchmark datasets cleaned and curated successfully.")
+

@@ -83,8 +83,8 @@ def main():
             rows = list(csv.DictReader(f))
         return rows[:args.limit] if args.limit else rows
 
-    clean = load("bench_v3_clean.csv")
-    misspelled = load("bench_v3_misspelled.csv")
+    clean = load("bench_v1_clean.csv")
+    misspelled = load("bench_v1_misspelled_tdk.csv")
 
     print(f"Turkspell-only run: {len(clean)} clean / {len(misspelled)} misspelled")
     flagged = hunspell_flags(clean + misspelled)

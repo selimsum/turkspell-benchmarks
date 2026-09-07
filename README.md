@@ -21,28 +21,33 @@ turkspell-benchmarks/
 │   ├── metrics.py                     # Standard Precision, Recall, F1, Top-1/3/5, MRR
 │   ├── reporter.py                    # Formatted tables, JSON outputs, drops logger
 │   ├── suites/                        # Modular benchmark suite implementations
+│   │   ├── turkspell_v1.py            # Turkspell Benchmark v1 (Unified Flagship)
 │   │   ├── gold_v4.py                 # Official Turkspell Gold V4 (TDK-only & TDK+DD)
-│   │   ├── mukayese.py                # Mukayese Clean (Academic V1 & V2)
+│   │   ├── mukayese.py                # Mukayese Clean (V1 & V2)
 │   │   ├── circumflex.py              # Circumflex (Şapka) TDK vs Dil Derneği standard
-│   │   ├── corpus_coverage.py         # Magazine corpus token coverage & speed
-│   │   └── synthetic_v3.py            # Category-sliced synthetic benchmark
+│   │   └── corpus_coverage.py         # Magazine corpus token coverage & speed
 │   └── generator/                     # Deterministic dataset generator
 │
 ├── data/                              # Structured benchmark data repository
 │   ├── active/                        # Active canonical benchmark datasets
+│   │   ├── v1/                        # Turkspell Benchmark v1 Flagship (~12.4k words)
+│   │   │   ├── bench_v1_clean.csv
+│   │   │   ├── bench_v1_misspelled_tdk.csv
+│   │   │   ├── bench_v1_misspelled_dd.csv
+│   │   │   ├── bench_v1_clean_dd_variants.csv
+│   │   │   └── manifest.json
 │   │   ├── gold_v4_tdk_only.csv       # Modern TDK-only synthetic benchmark
 │   │   ├── gold_v4_tdk_dd.csv         # Modern TDK + Dil Derneği dual-standard benchmark
 │   │   ├── mukayese_v1_clean.csv      # Curated Mukayese V1 (no loanwords/errors)
 │   │   ├── mukayese_v2_clean.csv      # Curated Mukayese V2 (no English/dirty tokens)
 │   │   ├── circumflex_tdk.csv         # Circumflex benchmark (TDK Standard)
 │   │   ├── circumflex_dd.csv          # Circumflex benchmark (Dil Derneği Standard)
-│   │   ├── turkspell_curated_deep_affix.csv # Deep agglutination stress test
-│   │   └── v3/                        # Sliced synthetic benchmark (clean & misspelled)
+│   │   └── turkspell_curated_deep_affix.csv # Deep agglutination stress test
 │   ├── corpora/                       # Raw text corpora
 │   │   └── magazine_corpus.txt        # Magazine corpus for vocabulary coverage
 │   ├── references/                    # Authority metadata
 │   │   └── tdk_circumflex.json        # Mandatory circumflex definitions
-│   └── archive/                       # Historical datasets (v1..v3, uncleaned raw)
+│   └── archive/                       # Historical datasets (v1..v4, uncleaned raw)
 │
 ├── reports/
 │   └── drops/                         # Detailed failure/drops reports (*_drops.txt)
@@ -78,11 +83,14 @@ python benchmarks/run_complete_benchmark.py v1
 python benchmarks/run_complete_benchmark.py v2
 python benchmarks/run_complete_benchmark.py circumflex
 
-# Run official Gold V4 suite on Turkspell Gold
-python run.py --suite gold --dict turkspell
+# Run flagship Turkspell Benchmark v1 (default)
+python run.py --suite v1
 
 # Run fast smoke test (e.g. 50 words)
-python run.py --suite gold --limit 50
+python run.py --suite v1 --limit 50
+
+# Run official Gold V4 suite on Turkspell Gold (legacy)
+python run.py --suite gold --dict turkspell
 
 # Run Circumflex (Şapka) benchmark
 python run.py --suite circumflex
@@ -103,11 +111,11 @@ python run.py --suite all --dict all
 
 | Suite Key | Suite Name | Description | Key Metric |
 |---|---|---|---|
+| `v1` / `turkspell_v1` | **Turkspell Benchmark v1** | **Flagship benchmark** merging empirical web typos, 6-axis linguistic slices, deep affixation, and dual TDK & DD standards (~12.4k tokens). | Precision, Recall, F1 & Top-1 / Top-3 / Top-5 Accuracy |
 | `gold` | **Official Turkspell Gold V4** | Evaluates TDK-only and dual-standard (TDK + Dil Derneği) accuracy on synthetic and derived vocabulary. | Detection F1, Top-1 / Top-3 Accuracy |
 | `mukayese` | **Mukayese Clean (Academic)** | Curated versions of academic test sets V1 and V2, purged of non-Turkish words and conflicting annotations. | Precision, Recall, F1, Top-1 Accuracy |
 | `circumflex`| **Circumflex (Şapka)** | Tests handling of â, î, û comparing strict TDK standards against Dil Derneği standards with clean controls. | Precision & Top-1 Suggestion Rank |
 | `corpus` | **Corpus Coverage & Speed** | Evaluates vocabulary coverage, throughput, and footprint on `magazine_corpus.txt`. | Token Coverage (%) & Duration (s) |
-| `v3` | **Synthetic V3 (Sliced)** | Category-sliced evaluation across phonetic, diacritic, keyboard, and real corpus errors. | F1 & Correction@1/@3 |
 
 ---
 
@@ -136,14 +144,14 @@ python run.py --suite all --dict all
 
 ## 🏆 Benchmark Leaderboard Results
 
-### 1. Turkspell Benchmark V3 (Sliced Synthetic & Real Typos)
+### 1. Turkspell Benchmark v1 (Unified Flagship)
 | Dictionary | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Turkspell v0.6 Gold (TDK)** | **100.00** | 98.87 | **99.43** | **77.00** | **89.40** | 93.40 | **0.841** | 27.1 |
-| **selimsum/hunspell-tr-moz** | 94.21 | **99.80** | 96.92 | 67.50 | 89.20 | **93.70** | 0.786 | 40.7 |
-| **tdd-ai** | 81.85 | **99.80** | 89.94 | 51.80 | 72.10 | 76.20 | 0.621 | 26.2 |
-| **harunzafer** | 61.99 | **99.80** | 76.48 | 40.00 | 50.10 | 51.60 | 0.451 | 26.9 |
-| **vdemir** | 55.90 | **99.80** | 71.66 | 33.30 | 41.40 | 43.30 | 0.375 | **12.6** |
+| **Turkspell v0.6 Gold (TDK)** | **100.00** | **100.00** | **100.00** | **78.00** | **86.00** | **90.00** | **0.834** | **25.8** |
+| **selimsum/hunspell-tr-moz** | 94.21 | 99.80 | 96.92 | 67.50 | 89.20 | **93.70** | 0.786 | 40.7 |
+| **tdd-ai** | 81.85 | 99.80 | 89.94 | 51.80 | 72.10 | 76.20 | 0.621 | 26.2 |
+| **harunzafer** | 61.99 | 99.80 | 76.48 | 40.00 | 50.10 | 51.60 | 0.451 | 26.9 |
+| **vdemir** | 55.90 | 99.80 | 71.66 | 33.30 | 41.40 | 43.30 | 0.375 | **12.6** |
 
 ### 2. Official Gold V4 (Dual-Standard: TDK + Dil Derneği)
 | Dictionary | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
@@ -154,7 +162,7 @@ python run.py --suite all --dict all
 | **harunzafer** | 98.92 | 89.59 | 94.03 | 43.40 | 48.00 | 48.70 | 0.458 | 47.9 |
 | **tdd-ai** | 99.63 | 86.76 | 92.75 | 49.90 | 58.30 | 59.60 | 0.541 | 27.4 |
 
-### 3. Mukayese Clean (Academic V1 & V2)
+### 3. Mukayese Clean (V1 & V2)
 | Dataset | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Mukayese V1 (Clean)** | **100.00** | **99.38** | **99.69** | **63.80** | **82.30** | **84.90** | **0.731** | **30.7** |

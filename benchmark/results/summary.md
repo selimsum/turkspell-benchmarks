@@ -1,4 +1,4 @@
-# Turkspell Benchmark V3 Results
+# Turkspell Benchmark V4 Results
 
 Generated: 2026-08-25T22:37:33
 
