@@ -49,11 +49,11 @@ turkspell-benchmarks/
 │   │   └── tdk_circumflex.json        # Mandatory circumflex definitions
 │   └── archive/                       # Historical datasets (v1..v4, uncleaned raw)
 │
-├── reports/
-│   └── drops/                         # Detailed failure/drops reports (*_drops.txt)
-│
-├── results/                           # JSON run outputs and summary leaderboard
-│   └── summary.md
+├── results/                           # Benchmark execution outputs & analysis
+│   ├── <timestamp>_<suite>.json       # Programmatic JSON metrics
+│   ├── <timestamp>_<suite>_report.txt # Full benchmark run reports
+│   ├── latest_report.txt              # Quick inspection of latest run
+│   └── drops/                         # Granular linguistic failure logs (*_drops.txt)
 │
 └── external_dictionaries/             # External competitor dictionaries (gitignored)
     ├── harunzafer/
@@ -75,13 +75,13 @@ python run.py
 
 ### 2. Direct CLI Commands
 
-# Run complete benchmark suite across all dictionaries (Mukayese, Turkspell, Circumflex)
-python benchmarks/run_complete_benchmark.py
+# Run complete benchmark suite across all dictionaries
+python run.py --suite all --dict all
 
-# Run specific suite filter (e.g. v1, v2, circumflex, or turkspell)
-python benchmarks/run_complete_benchmark.py v1
-python benchmarks/run_complete_benchmark.py v2
-python benchmarks/run_complete_benchmark.py circumflex
+# Run specific suite filter (e.g. v1, gold, circumflex, mukayese, or corpus)
+python run.py --suite v1
+python run.py --suite circumflex
+python run.py --suite mukayese
 
 # Run flagship Turkspell Benchmark v1 (default)
 python run.py --suite v1
@@ -135,7 +135,7 @@ python run.py --suite all --dict all
 
 - **Terminal Comparison Tables**: Aligned ASCII tables printed immediately upon completion.
 - **JSON Results**: Persisted to `results/<timestamp>_<suite>.json` for programmatic consumption.
-- **Detailed Drops Reports**: Automatically written to `reports/drops/<dictionary>_<suite>_drops.txt`. Each file lists:
+- **Detailed Drops Reports**: Automatically written to `results/drops/<dictionary>_<suite>_drops.txt`. Each file lists:
   1. False Positives (clean words erroneously flagged as errors).
   2. False Negatives (misspelled words erroneously accepted).
   3. Suggestion Drops (failed Top-1 suggestions with actual returned list).
@@ -144,19 +144,32 @@ python run.py --suite all --dict all
 
 ## 🏆 Benchmark Leaderboard Results
 
-### 1. Turkspell Benchmark v1 (Unified Flagship)
+### 1. Turkspell Benchmark v1 (Flagship: Dual-Standard / Dil Derneği)
 | Dictionary | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Turkspell v0.6 Gold (TDK)** | **100.00** | **100.00** | **100.00** | **78.00** | **86.00** | **90.00** | **0.834** | **25.8** |
-| **selimsum/hunspell-tr-moz** | 94.21 | 99.80 | 96.92 | 67.50 | 89.20 | **93.70** | 0.786 | 40.7 |
-| **tdd-ai** | 81.85 | 99.80 | 89.94 | 51.80 | 72.10 | 76.20 | 0.621 | 26.2 |
-| **harunzafer** | 61.99 | 99.80 | 76.48 | 40.00 | 50.10 | 51.60 | 0.451 | 26.9 |
-| **vdemir** | 55.90 | 99.80 | 71.66 | 33.30 | 41.40 | 43.30 | 0.375 | **12.6** |
+| **Turkspell v0.6 (DD)** | **100.00** | **99.93** | **99.96** | 77.10 | **84.40** | 85.70 | **0.809** | **28.4** |
+| **Turkspell v0.6 (TDK)** | 99.93 | **99.93** | 99.93 | **77.20** | **84.40** | **85.80** | **0.809** | 29.1 |
+| **Turkspell v0.6 (Universal)** | **100.00** | **99.93** | **99.96** | 76.90 | 84.20 | 85.60 | 0.807 | 31.3 |
+| **selimsum/hunspell-tr-moz** | 87.57 | 96.83 | 91.96 | 49.60 | 63.70 | 66.60 | 0.568 | 63.9 |
+| **tdd-ai** | 86.59 | 95.71 | 90.92 | 48.30 | 62.50 | 65.30 | 0.555 | 43.4 |
+| **vdemir** | 74.30 | 97.48 | 84.33 | 39.50 | 46.70 | 48.00 | 0.432 | 24.5 |
+| **harunzafer** | 78.49 | 96.96 | 86.75 | 35.20 | 41.60 | 43.00 | 0.386 | 41.3 |
+
+### 2. Turkspell Benchmark v1 (Flagship: TDK Standard)
+| Dictionary | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Turkspell v0.6 (TDK)** | **100.00** | **99.36** | **99.68** | **76.20** | **83.50** | **85.10** | **0.801** | 32.4 |
+| **Turkspell v0.6 (Universal)** | **100.00** | **99.29** | **99.65** | **76.20** | **83.60** | **85.20** | **0.801** | **29.9** |
+| **Turkspell v0.6 (DD)** | **100.00** | 99.29 | 99.65 | 76.00 | 83.30 | 84.60 | 0.798 | 31.3 |
+| **selimsum/hunspell-tr-moz** | 87.57 | 96.21 | 91.69 | 49.20 | 63.60 | 66.70 | 0.567 | 57.6 |
+| **tdd-ai** | 86.59 | 95.10 | 90.65 | 47.80 | 62.20 | 65.00 | 0.552 | 31.9 |
+| **vdemir** | 74.46 | 97.02 | 84.25 | 38.80 | 46.30 | 47.70 | 0.427 | 18.5 |
+| **harunzafer** | 78.59 | 96.45 | 86.61 | 35.60 | 42.10 | 43.60 | 0.390 | 33.2 |
 
 ### 2. Official Gold V4 (Dual-Standard: TDK + Dil Derneği)
 | Dictionary | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Turkspell v0.6 Gold (TDK)** | **100.00** | **99.12** | **99.56** | **64.60** | **68.70** | **69.70** | **0.667** | **26.4** |
+| **Turkspell v0.6 (TDK)** | **100.00** | **99.12** | **99.56** | **64.60** | **68.70** | **69.70** | **0.667** | **26.4** |
 | **selimsum/hunspell-tr-moz** | 99.79 | 90.33 | 94.83 | 50.40 | 59.30 | 61.20 | 0.551 | 53.2 |
 | **vdemir** | 97.71 | 91.17 | 94.33 | 46.10 | 51.90 | 52.40 | 0.490 | 25.3 |
 | **harunzafer** | 98.92 | 89.59 | 94.03 | 43.40 | 48.00 | 48.70 | 0.458 | 47.9 |
@@ -180,8 +193,8 @@ python run.py --suite all --dict all
 
 | Dictionary Engine | .aff Rule Size | .dic Lexicon Size | Total Size | Stem Count | Architecture / Memory Profile |
 |---|:---:|:---:|:---:|:---:|---|
-| **Turkspell v0.6 Gold (Universal)** | 10.61 MB | 8.06 MB | **18.67 MB** | 150,168 | Dynamic Chained Flags (optimized, fast startup) |
-| **Turkspell v0.6 Gold (TDK)** | 10.61 MB | 8.06 MB | **18.67 MB** | 150,079 | Strict TDK circumflex modeling |
+| **Turkspell v0.6 (Universal)** | 10.61 MB | 8.06 MB | **18.67 MB** | 150,168 | Dynamic Chained Flags (optimized, fast startup) |
+| **Turkspell v0.6 (TDK)** | 10.61 MB | 8.06 MB | **18.67 MB** | 150,079 | Strict TDK circumflex modeling |
 | **Turkspell v0.6 (Dil Derneği)** | 10.61 MB | 7.99 MB | **18.60 MB** | 149,453 | Dil Derneği orthography standard |
 | **selimsum/hunspell-tr-moz** | 31.79 MB | 1.30 MB | **33.10 MB** | 86,460 | Heavy static affix table (31+ MB rule file) |
 | **tdd-ai** | 2.35 MB | 34.54 MB | **36.88 MB** | 75,909 | Bloated inflected surface forms (34+ MB lexicon) |

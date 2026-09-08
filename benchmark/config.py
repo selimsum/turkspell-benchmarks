@@ -24,13 +24,14 @@ REFERENCES_DIR = DATA_DIR / "references"
 ARCHIVE_DIR = DATA_DIR / "archive"
 
 # Output directories
-REPORTS_DIR = BASE_DIR / "reports" / "drops"
 RESULTS_DIR = BASE_DIR / "results"
+DROPS_DIR = RESULTS_DIR / "drops"
+REPORTS_DIR = DROPS_DIR  # Backwards-compatible alias for drops directory
 EXTERNAL_DICTS_DIR = BASE_DIR / "external_dictionaries"
 
 # Ensure essential output directories exist
-REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+DROPS_DIR.mkdir(parents=True, exist_ok=True)
 
 # --- Generator parameters (for benchmark/generate_dataset.py) ---
 SEED = 20260824
@@ -114,20 +115,24 @@ def get_turkspell_dictionaries() -> dict:
     """Return dictionary bases for Turkspell variations in sibling checkout."""
     dicts = {}
     
-    # Flagship TDK profile at turkspell repo root
-    flagship = TURKSPELL_REPO / "tr"
-    if (TURKSPELL_REPO / "tr.aff").exists() and (TURKSPELL_REPO / "tr.dic").exists():
-        dicts["Turkspell v0.6 Gold (TDK)"] = str(flagship)
+    # Universal Profile (Default edition)
+    univ_profile = TURKSPELL_REPO / "dist" / "turkspell-v0.6-universal" / "tr"
+    if Path(str(univ_profile) + ".aff").exists():
+        dicts["Turkspell v0.6 (Universal)"] = str(univ_profile)
+    elif (TURKSPELL_REPO / "tr.aff").exists() and (TURKSPELL_REPO / "tr.dic").exists():
+        dicts["Turkspell v0.6 (Universal)"] = str(TURKSPELL_REPO / "tr")
+
+    # TDK profile
+    tdk_profile = TURKSPELL_REPO / "dist" / "turkspell-v0.6-tdk" / "tr"
+    if Path(str(tdk_profile) + ".aff").exists():
+        dicts["Turkspell v0.6 (TDK)"] = str(tdk_profile)
+    elif (TURKSPELL_REPO / "tr.aff").exists():
+        dicts["Turkspell v0.6 (TDK)"] = str(TURKSPELL_REPO / "tr")
     
     # DD Profile in dist/
     dd_profile = TURKSPELL_REPO / "dist" / "turkspell-v0.6-dd" / "tr"
     if Path(str(dd_profile) + ".aff").exists():
         dicts["Turkspell v0.6 (DD)"] = str(dd_profile)
-        
-    # Universal Profile in dist/
-    univ_profile = TURKSPELL_REPO / "dist" / "turkspell-v0.6-universal" / "tr"
-    if Path(str(univ_profile) + ".aff").exists():
-        dicts["Turkspell v0.6 (Universal)"] = str(univ_profile)
         
     return dicts
 

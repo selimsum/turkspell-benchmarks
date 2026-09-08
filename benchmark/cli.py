@@ -31,7 +31,7 @@ def prompt_dict_selection() -> str:
     print("\n" + "=" * 65)
     print("  DICTIONARY SELECTION")
     print("=" * 65)
-    print("  [1] Turkspell v0.6 Gold (Default - fast single-dictionary run)")
+    print("  [1] Turkspell v0.6 (Universal) (Default - fast single-dictionary run)")
     print("  [2] All Turkspell Profiles (Gold TDK, Dil Derneği, Universal)")
     print("  [3] Competitor Dictionaries Only (harunzafer, selimsum/hunspell-tr-moz, tdd-ai, vdemir)")
     print("  [4] Complete Comparison (All available dictionaries)")
@@ -97,10 +97,10 @@ def resolve_dictionaries(dict_arg: Optional[str], interactive: bool = True) -> D
     turkspell_all = get_turkspell_dictionaries()
     competitors = get_competitor_dictionaries()
 
-    if mode in ("turkspell", "gold", "default"):
-        # Just Turkspell Flagship
+    if mode in ("turkspell", "universal", "gold", "default"):
+        # Just Turkspell Default (Universal)
         for name, path in turkspell_all.items():
-            if "Gold" in name or "TDK" in name:
+            if "Universal" in name:
                 return {name: path}
         return dict(list(turkspell_all.items())[:1]) if turkspell_all else {}
 
@@ -177,7 +177,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--no-report",
         action="store_true",
-        help="Disable generating individual drop reports in reports/drops/",
+        help="Disable generating individual drop reports in results/drops/",
     )
     parser.add_argument(
         "--format",
@@ -262,4 +262,4 @@ def run_cli():
     print(f"\nMetrics JSON saved to: {json_path}")
     print(f"Benchmark text report with failed words saved to: {txt_path}")
     if not args.no_report:
-        print("Detailed drop reports (Turkspell only) saved to: reports/drops/")
+        print("Detailed drop reports (Turkspell only) saved to: results/drops/")

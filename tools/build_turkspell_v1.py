@@ -133,6 +133,15 @@ def build_v1():
                 "notes": r.get("notes", ""),
             }
 
+    # Exclude homographs / valid unigram words
+    try:
+        sys.path.insert(0, r'c:\gemini	urkspell')
+        from tools.clean_benchmark_v1_homographs import EXPLICIT_HOMOGRAPHS
+    except Exception:
+        EXPLICIT_HOMOGRAPHS = set()
+
+    tdk_miss_entries = {k: v for k, v in tdk_miss_entries.items() if k not in EXPLICIT_HOMOGRAPHS}
+
     # Merge Gold TDK misspelled rows
     gold_tdk_added = 0
     for r in gold_tdk_rows:

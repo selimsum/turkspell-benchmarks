@@ -5,7 +5,7 @@ Provides:
   - Aligned Unicode/ASCII console comparison tables.
   - JSON serialization of benchmark runs in results/.
   - Markdown summary table generation for README and reports.
-  - Granular failure/drop reports written cleanly to reports/drops/.
+  - Granular failure/drop reports written cleanly to results/drops/.
 """
 import json
 import re
@@ -242,7 +242,7 @@ def write_drops_report(
     metrics: Optional[dict] = None,
     output_dir: Path = REPORTS_DIR,
 ) -> Path:
-    """Write an organized, human-readable drop/failure report to reports/drops/."""
+    """Write an organized, human-readable drop/failure report to results/drops/."""
     safe_dict = sanitize_filename(dict_name)
     safe_suite = sanitize_filename(suite_name)
     filepath = output_dir / f"{safe_dict}_{safe_suite}_drops.txt"

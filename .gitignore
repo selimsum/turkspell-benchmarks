@@ -9,8 +9,8 @@ external_dictionaries/
 results/*.json
 results/*.txt
 results/latest_report.txt
-reports/drops/*.txt
-!reports/drops/.gitkeep
+results/drops/*.txt
+!results/drops/.gitkeep
 
 # Temporary benchmarks text outputs
 # Temporary scratch dictionary binaries
