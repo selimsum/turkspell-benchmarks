@@ -26,9 +26,9 @@
     "phonetic_speech": 2000
   },
   "sha256": {
-    "bench_v2_clean.csv": "3804272ba41ef89438f54786b8c14fc1383f2fa50c7d6b03e5ab97534cb6f95d",
-    "bench_v2_misspelled_tdk.csv": "de71f8ea8e1f8125bf04ead978a7d02d47476133a4949289f726768843b5c420",
-    "bench_v2_misspelled_dd.csv": "3a7150f6f46d36284a1e23759a6e826d81944c3d50f04f8de191de21efc1c820",
-    "bench_v2_clean_dd_variants.csv": "88419f500d4d28bcabbefbb24b420234a1b05b7caefa84baf05b7878dceb925b"
+    "bench_v2_clean.csv": "11d929542a8a8c14bdee992bd6629e248c9e283ca90513c916cd6730a2a7080f",
+    "bench_v2_misspelled_tdk.csv": "d72441e3f2376598fea8c4b54c222688afbc39a69d538dc9e8b06b1d68fca068",
+    "bench_v2_misspelled_dd.csv": "ccd31895f8e6baa27473f75b6beadd79548893a714ce11754b500ba7141e66dc",
+    "bench_v2_clean_dd_variants.csv": "776638487593ea5066f58ddd0849f1ee9a01328efcbc3fd434e1b9da8add7948"
   }
-}
+}

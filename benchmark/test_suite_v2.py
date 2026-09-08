@@ -12,10 +12,11 @@ from benchmark.suites.turkspell_v2 import TurkspellBenchmarkV2Suite
 
 
 def _sha256(path: Path) -> str:
+    """Compute SHA-256 over file contents normalized to LF for cross-platform determinism."""
     h = hashlib.sha256()
     with open(path, "rb") as f:
-        while chunk := f.read(65536):
-            h.update(chunk)
+        content = f.read()
+    h.update(content.replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 

@@ -25,9 +25,9 @@
     "phonetic_speech": 773
   },
   "sha256": {
-    "bench_v1_clean.csv": "e46b48baebeadd5b0e738b1525465886cb4dc350fdad991030fc473c47d9c826",
-    "bench_v1_misspelled_tdk.csv": "e9a5a34e5f75251e48cc0237084d4b1ce4e93b97412065b538371e7666c1118c",
-    "bench_v1_misspelled_dd.csv": "4ba2835d82009250cc2d825acade07f1031edbd8668c20098be0cbb7b1fabc41",
-    "bench_v1_clean_dd_variants.csv": "8a81341a9a1ebd88f3f3034d33c71b4c3732f367515c86f5790af906f5d38db7"
+    "bench_v1_clean.csv": "393cf341fae04978a2d6d07cb5dc3af55de2c6c5c1dd32c7ad5d3e73cdfe79af",
+    "bench_v1_misspelled_tdk.csv": "ac2e05b66c4a297d2da53fe9b3fa0415cd89b6c4a6e6f9c9e5d6f47f834e6314",
+    "bench_v1_misspelled_dd.csv": "835757a620d4573f0e1e5599c63fc1fe61c7525f933df496b671266cd355e222",
+    "bench_v1_clean_dd_variants.csv": "7ee51d8b559c6642db0798d6a3f149bb372e35e3bb26125868e6ebdd267ed0a4"
   }
-}
+}

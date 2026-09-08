@@ -22,10 +22,11 @@ OUT_DIR = BASE_DIR / "data" / "active" / "v1"
 
 
 def sha256_file(filepath: Path) -> str:
+    """Compute SHA-256 over file contents normalized to LF for cross-platform determinism."""
     h = hashlib.sha256()
     with open(filepath, "rb") as f:
-        while chunk := f.read(8192):
-            h.update(chunk)
+        content = f.read()
+    h.update(content.replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 
@@ -215,22 +216,22 @@ def build_v1():
     fieldnames_miss = ["id", "slice", "input", "gold", "frequency_tier", "complexity", "source", "notes"]
 
     with open(clean_csv, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames_clean)
+        writer = csv.DictWriter(f, fieldnames=fieldnames_clean, lineterminator="\n")
         writer.writeheader()
         writer.writerows(clean_list)
 
     with open(tdk_miss_csv, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames_miss)
+        writer = csv.DictWriter(f, fieldnames=fieldnames_miss, lineterminator="\n")
         writer.writeheader()
         writer.writerows(tdk_miss_list)
 
     with open(dd_miss_csv, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames_miss)
+        writer = csv.DictWriter(f, fieldnames=fieldnames_miss, lineterminator="\n")
         writer.writeheader()
         writer.writerows(dd_miss_list)
 
     with open(dd_clean_csv, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames_clean)
+        writer = csv.DictWriter(f, fieldnames=fieldnames_clean, lineterminator="\n")
         writer.writeheader()
         writer.writerows(dd_accepted_clean)
 

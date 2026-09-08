@@ -70,10 +70,11 @@ SLICES_V4 = {
 
 
 def _sha256(path: str) -> str:
+    """Compute SHA-256 over file contents normalized to LF for cross-platform determinism."""
     h = hashlib.sha256()
     with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 16), b""):
-            h.update(chunk)
+        content = f.read()
+    h.update(content.replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 
