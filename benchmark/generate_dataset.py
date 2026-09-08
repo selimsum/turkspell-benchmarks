@@ -46,7 +46,7 @@ from benchmark.inflections import (
     load_frequency_dict,
     categorize_frequency,
 )
-from benchmark.mutations_v4 import (
+from benchmark.mutations import (
     mutate_keyboard_levenshtein,
     mutate_diacritic_ascii,
     mutate_phonetic_speech,

@@ -1,0 +1,34 @@
+{
+  "version": "2.0",
+  "name": "Turkspell Benchmark V2 (Flagship)",
+  "description": "Next-generation flagship Turkish benchmark: 25,000 tokens, zero-collision sanitization, 7 balanced linguistic slices, and dual-standard evaluation",
+  "seed": 20260908,
+  "clean_count": 10000,
+  "misspelled_tdk_count": 15000,
+  "misspelled_dd_count": 15000,
+  "dd_clean_variants_count": 45,
+  "tdk_slices": {
+    "deep_affix": 1000,
+    "diacritic_ascii": 2500,
+    "empirical_real": 3500,
+    "keyboard_levenshtein": 3000,
+    "morphophonological": 2000,
+    "orthography_circumflex": 1000,
+    "phonetic_speech": 2000
+  },
+  "dd_slices": {
+    "deep_affix": 1000,
+    "diacritic_ascii": 2500,
+    "empirical_real": 3500,
+    "keyboard_levenshtein": 3000,
+    "morphophonological": 2000,
+    "orthography_circumflex": 1000,
+    "phonetic_speech": 2000
+  },
+  "sha256": {
+    "bench_v2_clean.csv": "3804272ba41ef89438f54786b8c14fc1383f2fa50c7d6b03e5ab97534cb6f95d",
+    "bench_v2_misspelled_tdk.csv": "de71f8ea8e1f8125bf04ead978a7d02d47476133a4949289f726768843b5c420",
+    "bench_v2_misspelled_dd.csv": "3a7150f6f46d36284a1e23759a6e826d81944c3d50f04f8de191de21efc1c820",
+    "bench_v2_clean_dd_variants.csv": "88419f500d4d28bcabbefbb24b420234a1b05b7caefa84baf05b7878dceb925b"
+  }
+}

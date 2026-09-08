@@ -3,31 +3,31 @@
   "name": "Turkspell Benchmark v1 (Unified Flagship)",
   "description": "Unified flagship benchmark combining empirical real-world typos, 6-axis linguistic slices, deep affixation, and official standards",
   "clean_count": 5187,
-  "misspelled_tdk_count": 7078,
-  "misspelled_dd_count": 7033,
-  "dd_clean_variants_count": 144,
+  "misspelled_tdk_count": 7052,
+  "misspelled_dd_count": 7007,
+  "dd_clean_variants_count": 45,
   "tdk_slices": {
     "deep_affix": 537,
     "diacritic_ascii": 1368,
-    "empirical_real": 1527,
+    "empirical_real": 1509,
     "keyboard_levenshtein": 1753,
     "morphophonological": 736,
-    "orthography_circumflex": 384,
+    "orthography_circumflex": 376,
     "phonetic_speech": 773
   },
   "dd_slices": {
     "deep_affix": 537,
     "diacritic_ascii": 1368,
-    "empirical_real": 1527,
+    "empirical_real": 1509,
     "keyboard_levenshtein": 1753,
     "morphophonological": 736,
-    "orthography_circumflex": 339,
+    "orthography_circumflex": 331,
     "phonetic_speech": 773
   },
   "sha256": {
     "bench_v1_clean.csv": "e46b48baebeadd5b0e738b1525465886cb4dc350fdad991030fc473c47d9c826",
-    "bench_v1_misspelled_tdk.csv": "856701813126fbf92d6d0fd448ebd2a06da24c412e87653e4e439ec2f548333c",
-    "bench_v1_misspelled_dd.csv": "09f4b2983704ffadf441742dca10baf57d9dd88cc67a7334dcfcfd20d84b043e",
-    "bench_v1_clean_dd_variants.csv": "0fbd0d03b1629c98af012299740e05939f1ca9490f82fdfdc72b0adf439d45ab"
+    "bench_v1_misspelled_tdk.csv": "e9a5a34e5f75251e48cc0237084d4b1ce4e93b97412065b538371e7666c1118c",
+    "bench_v1_misspelled_dd.csv": "4ba2835d82009250cc2d825acade07f1031edbd8668c20098be0cbb7b1fabc41",
+    "bench_v1_clean_dd_variants.csv": "8a81341a9a1ebd88f3f3034d33c71b4c3732f367515c86f5790af906f5d38db7"
   }
 }

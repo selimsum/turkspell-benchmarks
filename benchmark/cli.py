@@ -58,28 +58,30 @@ def prompt_suite_selection() -> str:
     print("=" * 65)
     print("  BENCHMARK SUITE SELECTION")
     print("=" * 65)
-    print("  [1] Turkspell Benchmark v1 (Unified Flagship: Empirical & Gold) [Recommended]")
-    print("  [2] Mukayese Clean (Academic V1 & V2)")
-    print("  [3] Circumflex (Şapka / TDK vs Dil Derneği Standard)")
-    print("  [4] Corpus Coverage & Speed (Magazine vocabulary)")
-    print("  [5] Gold V4 (Official Synthetic Suite)")
-    print("  [6] All Benchmark Suites")
+    print("  [1] Turkspell Benchmark v2 (Flagship: 25k tokens, 7 slices) [Recommended]")
+    print("  [2] Turkspell Benchmark v1 (Legacy Flagship: 12k tokens)")
+    print("  [3] Mukayese Clean (Academic V1 & V2)")
+    print("  [4] Circumflex (Şapka / TDK vs Dil Derneği Standard)")
+    print("  [5] Corpus Coverage & Speed (Magazine vocabulary)")
+    print("  [6] Gold V4 (Official Synthetic Suite)")
+    print("  [7] All Benchmark Suites")
     print("-" * 65)
     try:
-        choice = input("Enter choice [1-6] (default 1): ").strip()
+        choice = input("Enter choice [1-7] (default 1): ").strip()
     except (EOFError, KeyboardInterrupt):
         choice = "1"
 
     mapping = {
-        "1": "v1",
-        "2": "mukayese",
-        "3": "circumflex",
-        "4": "corpus",
-        "5": "gold",
-        "6": "all",
-        "": "v1",
+        "1": "v2",
+        "2": "v1",
+        "3": "mukayese",
+        "4": "circumflex",
+        "5": "corpus",
+        "6": "gold",
+        "7": "all",
+        "": "v2",
     }
-    selected = mapping.get(choice, "v1")
+    selected = mapping.get(choice, "v2")
     print(f"Selected suite: {selected}\n")
     return selected
 
@@ -206,7 +208,7 @@ def run_cli():
         if interactive and sys.stdin.isatty():
             suite_key = prompt_suite_selection()
         else:
-            suite_key = "v1"
+            suite_key = "v2"
 
     # 2. Resolve Dictionaries
     selected_dicts = resolve_dictionaries(args.dict, interactive=interactive)
@@ -216,7 +218,7 @@ def run_cli():
 
     print(f"Dictionaries to evaluate: {list(selected_dicts.keys())}")
 
-    canonical_suites = ["v1", "mukayese", "circumflex", "corpus"]
+    canonical_suites = ["v2", "mukayese", "circumflex", "corpus"]
     suites_to_run = canonical_suites if suite_key == "all" else [suite_key]
     all_suite_results = {}
 

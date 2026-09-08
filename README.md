@@ -21,7 +21,8 @@ turkspell-benchmarks/
 │   ├── metrics.py                     # Standard Precision, Recall, F1, Top-1/3/5, MRR
 │   ├── reporter.py                    # Formatted tables, JSON outputs, drops logger
 │   ├── suites/                        # Modular benchmark suite implementations
-│   │   ├── turkspell_v1.py            # Turkspell Benchmark v1 (Unified Flagship)
+│   │   ├── turkspell_v2.py            # Turkspell Benchmark v2 (Flagship: 25k tokens)
+│   │   ├── turkspell_v1.py            # Turkspell Benchmark v1 (Legacy Flagship: 12k tokens)
 │   │   ├── gold_v4.py                 # Official Turkspell Gold V4 (TDK-only & TDK+DD)
 │   │   ├── mukayese.py                # Mukayese Clean (V1 & V2)
 │   │   ├── circumflex.py              # Circumflex (Şapka) TDK vs Dil Derneği standard
@@ -30,7 +31,13 @@ turkspell-benchmarks/
 │
 ├── data/                              # Structured benchmark data repository
 │   ├── active/                        # Active canonical benchmark datasets
-│   │   ├── v1/                        # Turkspell Benchmark v1 Flagship (~12.4k words)
+│   │   ├── v2/                        # Turkspell Benchmark v2 Flagship (25,000 tokens)
+│   │   │   ├── bench_v2_clean.csv
+│   │   │   ├── bench_v2_misspelled_tdk.csv
+│   │   │   ├── bench_v2_misspelled_dd.csv
+│   │   │   ├── bench_v2_clean_dd_variants.csv
+│   │   │   └── manifest.json
+│   │   ├── v1/                        # Turkspell Benchmark v1 Legacy (~12.4k tokens)
 │   │   │   ├── bench_v1_clean.csv
 │   │   │   ├── bench_v1_misspelled_tdk.csv
 │   │   │   ├── bench_v1_misspelled_dd.csv
@@ -75,19 +82,20 @@ python run.py
 
 ### 2. Direct CLI Commands
 
+```bash
+# Run flagship Turkspell Benchmark v2 (default)
+python run.py --suite v2
+
 # Run complete benchmark suite across all dictionaries
 python run.py --suite all --dict all
 
-# Run specific suite filter (e.g. v1, gold, circumflex, mukayese, or corpus)
-python run.py --suite v1
+# Run specific suite filter (e.g. v2, v1, gold, circumflex, mukayese, or corpus)
+python run.py --suite v2
 python run.py --suite circumflex
 python run.py --suite mukayese
 
-# Run flagship Turkspell Benchmark v1 (default)
-python run.py --suite v1
-
 # Run fast smoke test (e.g. 50 words)
-python run.py --suite v1 --limit 50
+python run.py --suite v2 --limit 50
 
 # Run official Gold V4 suite on Turkspell Gold (legacy)
 python run.py --suite gold --dict turkspell
@@ -111,7 +119,8 @@ python run.py --suite all --dict all
 
 | Suite Key | Suite Name | Description | Key Metric |
 |---|---|---|---|
-| `v1` / `turkspell_v1` | **Turkspell Benchmark v1** | **Flagship benchmark** merging empirical web typos, 6-axis linguistic slices, deep affixation, and dual TDK & DD standards (~12.4k tokens). | Precision, Recall, F1 & Top-1 / Top-3 / Top-5 Accuracy |
+| `v2` / `turkspell_v2` | **Turkspell Benchmark v2** | **Flagship benchmark (25,000 tokens)** combining 10,000 stratified verified clean controls, 15,000 misspelled test cases across 7 balanced slices, zero-collision sanitization gate, and dual TDK & DD standards. | Precision, Recall, F1 & Top-1 / Top-3 / Top-5 Accuracy |
+| `v1` / `turkspell_v1` | **Turkspell Benchmark v1** | Legacy flagship benchmark merging empirical web typos, 6-axis linguistic slices, deep affixation, and dual TDK & DD standards (~12.4k tokens). | Precision, Recall, F1 & Top-1 / Top-3 / Top-5 Accuracy |
 | `gold` | **Official Turkspell Gold V4** | Evaluates TDK-only and dual-standard (TDK + Dil Derneği) accuracy on synthetic and derived vocabulary. | Detection F1, Top-1 / Top-3 Accuracy |
 | `mukayese` | **Mukayese Clean (Academic)** | Curated versions of academic test sets V1 and V2, purged of non-Turkish words and conflicting annotations. | Precision, Recall, F1, Top-1 Accuracy |
 | `circumflex`| **Circumflex (Şapka)** | Tests handling of â, î, û comparing strict TDK standards against Dil Derneği standards with clean controls. | Precision & Top-1 Suggestion Rank |
@@ -144,7 +153,21 @@ python run.py --suite all --dict all
 
 ## 🏆 Benchmark Leaderboard Results
 
-### 1. Turkspell Benchmark v1 (Flagship: Dual-Standard / Dil Derneği)
+### 1. Turkspell Benchmark v2 (Flagship: TDK Standard - 25,000 Tokens)
+| Dictionary | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Turkspell v0.6 (TDK)** | **100.00** | **99.97** | **99.99** | **82.00** | **90.20** | **91.80** | **0.863** | 25.6 |
+| **Turkspell v0.6 (Universal)** | **100.00** | **99.97** | **99.99** | 81.60 | 89.90 | 91.60 | 0.859 | 27.7 |
+| **Turkspell v0.6 (DD)** | 99.91 | **99.97** | 99.94 | 81.40 | 89.70 | 91.30 | 0.857 | **25.1** |
+
+### 2. Turkspell Benchmark v2 (Flagship: Dual-Standard / Dil Derneği - 25,000 Tokens)
+| Dictionary | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Turkspell v0.6 (Universal)** | **99.99** | **99.97** | **99.98** | **81.50** | **89.30** | **91.00** | **0.857** | 26.7 |
+| **Turkspell v0.6 (TDK)** | 99.95 | **99.97** | 99.96 | 81.20 | 88.10 | 89.60 | 0.849 | 31.8 |
+| **Turkspell v0.6 (DD)** | 99.89 | **99.97** | 99.93 | 81.10 | 88.70 | 90.30 | 0.852 | 29.0 |
+
+### 3. Turkspell Benchmark v1 (Legacy Flagship: Dual-Standard / Dil Derneği)
 | Dictionary | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Turkspell v0.6 (DD)** | **100.00** | **99.93** | **99.96** | 77.10 | **84.40** | 85.70 | **0.809** | **28.4** |
@@ -155,7 +178,7 @@ python run.py --suite all --dict all
 | **vdemir** | 74.30 | 97.48 | 84.33 | 39.50 | 46.70 | 48.00 | 0.432 | 24.5 |
 | **harunzafer** | 78.49 | 96.96 | 86.75 | 35.20 | 41.60 | 43.00 | 0.386 | 41.3 |
 
-### 2. Turkspell Benchmark v1 (Flagship: TDK Standard)
+### 4. Turkspell Benchmark v1 (Legacy Flagship: TDK Standard)
 | Dictionary | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Turkspell v0.6 (TDK)** | **100.00** | **99.36** | **99.68** | **76.20** | **83.50** | **85.10** | **0.801** | 32.4 |

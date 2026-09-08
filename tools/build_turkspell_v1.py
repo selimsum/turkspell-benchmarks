@@ -121,7 +121,7 @@ def build_v1():
     for r in v4_miss_rows:
         inp = r["input"].strip()
         gold = r["gold"].strip()
-        if inp and gold and inp != gold:
+        if inp and gold and inp != gold and " " not in inp and " " not in gold:
             key = normalize_turkish(inp)
             tdk_miss_entries[key] = {
                 "slice": r.get("slice", "misspelled"),
@@ -147,7 +147,7 @@ def build_v1():
     for r in gold_tdk_rows:
         inp = r["input"].strip()
         gold = r["gold"].strip()
-        if inp and gold and inp != gold:
+        if inp and gold and inp != gold and " " not in inp and " " not in gold:
             key = normalize_turkish(inp)
             if key not in tdk_miss_entries:
                 sl = cat_to_slice.get(r.get("category", ""), "empirical_real")
