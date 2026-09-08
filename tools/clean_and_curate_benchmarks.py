@@ -57,7 +57,7 @@ INVALID_CLEAN_WORDS = {
     "ariyim", "anfim", "dersanedeki", "fedakârlın", "burdalardı", "amımı",
     "doğalgazımız", "elyazması", "hakedişlerimizi", "adatavşanı", "deprembilim",
     "insanbilim", "içgüveysi", "kafiçi", "ilmuhaberleri", "celbedilmesi",
-    "birdeymiş", "dilerini", "bızız", "islaminin", "dvdsindeki", "bint", "fiesta",
+    "birdeymiş", "dilerini", "bızız", "islaminin", "yahudisinin", "dvdsindeki", "bint", "fiesta",
     "dgm", "ıslahev", "kurtbağr", "çamsakız", "yolağz", "sefertas", "hindistanceviz",
     "yurdusev", "hıristiyan", "hıristiyanlarını", "gemicikleri", "bulyonları",
     "yanyanayken", "içiçeydi", "aslolarak", "teşkilatıesasiye", "tuzukuru", "ondokuzu",
