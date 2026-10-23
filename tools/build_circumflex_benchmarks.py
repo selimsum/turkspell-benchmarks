@@ -51,8 +51,9 @@ def build_circumflex_benchmarks():
                 tdk_json_map[norm(tlc(k))] = norm(tlc(v))
                 
     # 2. Identify word groups (strictly excluding homographs where unhatted form is a valid word)
+    EXCLUDED_CIRCUMFLEX = {"adedî", "ahdî", "amelî"}
     tdk_a_words = sorted([w for w in tdk_words if "â" in w and dehat(w) not in tdk_words])
-    tdk_i_words = sorted([w for w in tdk_words if "î" in w and dehat(w) not in tdk_words])
+    tdk_i_words = sorted([w for w in tdk_words if "î" in w and dehat(w) not in tdk_words and w not in EXCLUDED_CIRCUMFLEX])
     tdk_u_words = sorted([w for w in tdk_words if "û" in w and dehat(w) not in tdk_words])
     
     dd_a_words = sorted([w for w in dd_words if "â" in w and dehat(w) not in dd_words])

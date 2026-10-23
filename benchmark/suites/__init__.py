@@ -4,6 +4,7 @@ from typing import Dict, List
 
 from benchmark.suites.circumflex import CircumflexSuite
 from benchmark.suites.corpus_coverage import CorpusCoverageSuite
+from benchmark.suites.deep_affix import DeepAffixSuite
 from benchmark.suites.gold_v4 import GoldV4Suite
 from benchmark.suites.mukayese import MukayeseSuite
 from benchmark.suites.turkspell_v1 import TurkspellBenchmarkV1Suite
@@ -20,6 +21,8 @@ SUITES = {
     "mukayese": MukayeseSuite(),
     "circumflex": CircumflexSuite(),
     "corpus": CorpusCoverageSuite(),
+    "deep_affix": DeepAffixSuite(),
+    "affix": DeepAffixSuite(),
 }
 
 

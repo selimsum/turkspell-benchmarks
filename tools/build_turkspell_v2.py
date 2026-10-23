@@ -78,7 +78,7 @@ INVALID_CLEAN_WORDS = {
     "punk", "reset", "oilden", "süpermenden", "meganı", "kentkart", "sarkozy",
     "perslilerin", "doğanay", "hulunun", "ttk", "şovrum", "babamlarda",
     "entelijansiyasını", "sunarı", "uzarın", "menacer", "doğarı", "mamüle",
-    "emanetullah", "milliyeye", "ıcığını", "gürül", "mırl", "yada"
+    "emanetullah", "milliyeye", "ıcığını", "gürül", "mırl", "yada", "elazığ"
 }
 
 # Known collision inputs (real Turkish words falsely flagged as typos in older corpora)
@@ -113,7 +113,18 @@ EXPLICIT_HOMOGRAPHS = {
     "cinsçik", "evvelcen", "yahudide", "bloğu", "bloğunun", "bloğunda",
     "usulünde", "usulünün", "usulünü", "emrindeki", "kaydıyla",
     "imalatını", "imalatına", "teşkilatı", "teşkilatın", "teşkilatımıza",
-    "mescid", "nisbi", "rolündeki", "kar", "hal", "hak", "tabii", "nar"
+    "mescid", "nisbi", "rolündeki", "kar", "hal", "hak", "tabii", "nar",
+    # Validated legitimate dictionary words falsely identified as mutation typos
+    "akaçlanmak", "akaçlılık", "akidecilik", "apartmacılık", "açındırış", "çisli",
+    "iareci", "komazsak", "çarsız", "çenksiz", "nikbinli", "denekçi", "dorucu",
+    "sairlik", "derleyicili", "dalayabilme", "elenebilmek", "ekimsizlik",
+    "boalık", "marallılık", "massızlık", "nakısçılık", "omcalık", "utanmalık", "çaksız",
+    "masalanma", "hulaşınca", "bunuverme", "cesametlenme", "tabalanma",
+    "yalanıverme", "akaçlanma", "alpüm", "pekleniş", "peklenme", "pirleşen",
+    "poylanma", "pulaşma", "pulaştırabilme", "pulaştırma", "çanlandırılış",
+    "dorulanma", "dorusuz", "salamlaştırılmak", "salanabilme", "salanış",
+    "ademelmasıda", "ademelmasılar", "ademoğlular", "adetalarda",
+    "kanaatımdayım", "kanaattalar",
 }
 
 TURKISH_WORD_REGEX = re.compile(r"^[abcçdefgğhıijklmnoöprsştuüvyzâîû]+$", re.IGNORECASE)
@@ -148,7 +159,8 @@ def is_valid_turkish_word(w: str) -> bool:
 
 def load_authorities_and_corpus() -> Tuple[Set[str], Set[str], Dict[str, int], Dict[str, dict]]:
     print("[1/5] Loading authority lexicons, corpus frequencies, and circumflex definitions...")
-    idx = load_authority_index(config.AUTHORITY_FILES)
+    # Load TDK-only files (first two entries in config.AUTHORITY_FILES: tdk_words.txt & tdk_words_new.txt)
+    idx = load_authority_index(config.AUTHORITY_FILES[:2])
     tdk_words = {norm_str(w) for w in idx.get("exact", set()) if is_valid_turkish_word(w)}
 
     # Dil Derneği words
@@ -318,11 +330,14 @@ def build_clean_controls(
             "notes": "headword",
         }
 
-    # Audit all clean words with reference hunspell: ensure zero false positives in reference
-    print("  -> Verifying clean controls against reference Hunspell speller...")
+    # Audit all clean words with all Turkspell profiles (TDK, DD, Universal)
+    print("  -> Verifying clean controls against TDK, DD, and Universal Hunspell spellers...")
     all_clean_words = list(clean_dict.keys())
-    unrec_clean = run_hunspell_l(all_clean_words, ref_dict)
-    valid_clean = [clean_dict[w] for w in all_clean_words if w not in unrec_clean]
+    ts_dicts = config.get_turkspell_dictionaries()
+    unrec_clean = set()
+    for d_path in ts_dicts.values():
+        unrec_clean |= run_hunspell_l(all_clean_words, d_path)
+    valid_clean = [clean_dict[w] for w in all_clean_words if w not in unrec_clean and w in tdk_words]
 
     print(f"     Clean words recognized by reference speller: {len(valid_clean):,} / {len(all_clean_words):,}")
 

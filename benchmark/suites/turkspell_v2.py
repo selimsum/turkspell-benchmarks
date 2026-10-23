@@ -21,11 +21,12 @@ from typing import Dict, List, Optional
 
 from benchmark.config import DATASETS
 from benchmark.runner import evaluate_spellchecker
+from benchmark.suites.base import _round_robin_by_group
 
 
 def _load_csv(path) -> List[dict]:
     if not path or not path.exists():
-        return []
+        raise FileNotFoundError(f"Benchmark dataset not found: {path}")
     with open(path, encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
@@ -33,8 +34,8 @@ def _load_csv(path) -> List[dict]:
 def _interleave(clean_rows: List[dict], miss_rows: List[dict], limit: Optional[int] = None) -> List[dict]:
     if limit and limit > 0:
         half = limit // 2
-        clean_rows = clean_rows[:half]
-        miss_rows = miss_rows[:limit - half]
+        clean_rows = _round_robin_by_group(clean_rows, half)
+        miss_rows = _round_robin_by_group(miss_rows, limit - len(clean_rows))
 
     combined = []
     max_len = max(len(clean_rows), len(miss_rows))
@@ -55,21 +56,24 @@ class TurkspellBenchmarkV2Suite:
     )
 
     def get_subsets(self, limit: Optional[int] = None) -> Dict[str, List[dict]]:
-        clean_rows_base = _load_csv(DATASETS.get("v2_clean"))
+        clean_rows = _load_csv(DATASETS.get("v2_clean"))
         tdk_miss_rows = _load_csv(DATASETS.get("v2_misspelled_tdk"))
         dd_miss_rows = _load_csv(DATASETS.get("v2_misspelled_dd"))
-        dd_clean_variants = _load_csv(DATASETS.get("v2_clean_dd_variants"))
+        dd_clean_variants = []
+        dd_variants_path = DATASETS.get("v2_clean_dd_variants")
+        if dd_variants_path and dd_variants_path.exists():
+            dd_clean_variants = _load_csv(dd_variants_path)
 
-        # Subset 1: TDK Standard
-        tdk_combined = _interleave(list(clean_rows_base), list(tdk_miss_rows), limit=limit)
+        # Flagship (TDK Standard: 10k clean controls + 15k misspelled pairs)
+        v2_flagship = _interleave(list(clean_rows), list(tdk_miss_rows), limit=limit)
 
-        # Subset 2: Dual-Standard / Dil Derneği (adds circumflex words accepted as clean)
-        dd_clean_all = list(clean_rows_base) + list(dd_clean_variants)
-        dd_combined = _interleave(dd_clean_all, list(dd_miss_rows), limit=limit)
+        # Dual-Standard / Dil Derneği Standard
+        dd_clean_all = list(clean_rows) + list(dd_clean_variants)
+        v2_dd = _interleave(dd_clean_all, list(dd_miss_rows), limit=limit)
 
         return {
-            "Turkspell Benchmark v2 (TDK Standard)": tdk_combined,
-            "Turkspell Benchmark v2 (Dual-Standard / DD)": dd_combined,
+            "Turkspell Benchmark v2 (Flagship)": v2_flagship,
+            "Turkspell Benchmark v2 (Dual-Standard / DD)": v2_dd,
         }
 
     def run(

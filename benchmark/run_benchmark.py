@@ -38,7 +38,7 @@ def norm(s: str) -> str:
 
 def find_dictionary_dirs() -> dict:
     """Return {display_name: dict_dir} for Turkspell + external dictionaries."""
-    dirs = {"turkspell": config.TURKSPELL_DICT_DIR}
+    dirs = {"turkspell": str(config.TURKSPELL_DICT_DIR)}
     ext = config.EXTERNAL_DICTS_DIR
     if os.path.isdir(ext):
         for name in sorted(os.listdir(ext)):
@@ -54,24 +54,32 @@ def find_dictionary_dirs() -> dict:
 
 
 def load_dataset(limit=None):
-    miss_path = os.path.join(config.OUTPUT_DIR, "bench_v1_misspelled_tdk.csv")
-    clean_path = os.path.join(config.OUTPUT_DIR, "bench_v1_clean.csv")
+    from benchmark.suites.base import _round_robin_by_group
+    miss_path = config.DATASETS.get("v2_misspelled_tdk")
+    if not miss_path or not miss_path.exists():
+        miss_path = os.path.join(config.OUTPUT_DIR, "bench_v1_misspelled_tdk.csv")
+    clean_path = config.DATASETS.get("v2_clean")
+    if not clean_path or not clean_path.exists():
+        clean_path = os.path.join(config.OUTPUT_DIR, "bench_v1_clean.csv")
+
     with open(miss_path, encoding="utf-8") as f:
         misspelled = list(csv.DictReader(f))
     with open(clean_path, encoding="utf-8") as f:
         clean = list(csv.DictReader(f))
     if limit:
-        misspelled = misspelled[:limit]
-        clean = clean[:limit]
+        misspelled = _round_robin_by_group(misspelled, limit)
+        clean = _round_robin_by_group(clean, limit)
     return clean, misspelled
 
 
 def evaluate_hunspell_cli(dict_dir: str, words: list):
     """Run hunspell -a once over all words; return {word: [suggestions]}."""
+    from benchmark.runner import _resolve_dict_base
+    dic_path = _resolve_dict_base(str(dict_dir))
     env = dict(os.environ)
     env.setdefault("DICPATH", "")
     p = subprocess.run(
-        ["hunspell", "-d", dict_dir.rstrip("/\\").replace("\\", "/"), "-a"],
+        ["hunspell", "-d", dic_path, "-a"],
         input="\n".join(w["input"] for w in words) + "\n",
         text=True, capture_output=True, encoding="utf-8", errors="replace",
     )

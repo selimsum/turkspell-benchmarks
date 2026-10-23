@@ -93,6 +93,12 @@ class CorpusCoverageSuite:
                 if unique_words else 0.0
             )
 
+            f1_coverage = (
+                (2.0 * coverage_pct * unique_coverage_pct / (coverage_pct + unique_coverage_pct))
+                if (coverage_pct + unique_coverage_pct) > 0.0
+                else 0.0
+            )
+
             file_size_mb = get_dict_file_size_mb(dict_base)
 
             # Map metrics to standard keys for table reporting
@@ -100,7 +106,7 @@ class CorpusCoverageSuite:
                 "metrics": {
                     "precision": coverage_pct,            # Token Coverage %
                     "recall": unique_coverage_pct,         # Unique Word Coverage %
-                    "f1": coverage_pct,
+                    "f1": f1_coverage,
                     "top1": 0.0,
                     "top3": 0.0,
                     "top5": 0.0,

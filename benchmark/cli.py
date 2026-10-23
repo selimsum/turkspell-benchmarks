@@ -23,7 +23,7 @@ from benchmark.suites import SUITES, get_suite, list_suites
 # Ensure UTF-8 stdout encoding on Windows
 if sys.platform == "win32":
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stdout.reconfigure(encoding="utf-8")
 
 
 def prompt_dict_selection() -> str:
@@ -31,7 +31,7 @@ def prompt_dict_selection() -> str:
     print("\n" + "=" * 65)
     print("  DICTIONARY SELECTION")
     print("=" * 65)
-    print("  [1] Turkspell v0.6 (Universal) (Default - fast single-dictionary run)")
+    print("  [1] Turkspell (Universal) (Default - fast single-dictionary run)")
     print("  [2] All Turkspell Profiles (Gold TDK, Dil Derneği, Universal)")
     print("  [3] Competitor Dictionaries Only (harunzafer, selimsum/hunspell-tr-moz, tdd-ai, vdemir)")
     print("  [4] Complete Comparison (All available dictionaries)")
@@ -59,7 +59,7 @@ def prompt_suite_selection() -> str:
     print("  BENCHMARK SUITE SELECTION")
     print("=" * 65)
     print("  [1] Turkspell Benchmark v2 (Flagship: 25k tokens, 7 slices) [Recommended]")
-    print("  [2] Turkspell Benchmark v1 (Legacy Flagship: 12k tokens)")
+    print("  [2] Deep Affixation (Agglutinative Stress Test)")
     print("  [3] Mukayese Clean (Academic V1 & V2)")
     print("  [4] Circumflex (Şapka / TDK vs Dil Derneği Standard)")
     print("  [5] Corpus Coverage & Speed (Magazine vocabulary)")
@@ -73,7 +73,7 @@ def prompt_suite_selection() -> str:
 
     mapping = {
         "1": "v2",
-        "2": "v1",
+        "2": "deep_affix",
         "3": "mukayese",
         "4": "circumflex",
         "5": "corpus",
@@ -218,7 +218,7 @@ def run_cli():
 
     print(f"Dictionaries to evaluate: {list(selected_dicts.keys())}")
 
-    canonical_suites = ["v2", "mukayese", "circumflex", "corpus"]
+    canonical_suites = ["v2", "mukayese", "circumflex", "gold", "deep_affix", "corpus"]
     suites_to_run = canonical_suites if suite_key == "all" else [suite_key]
     all_suite_results = {}
 

@@ -84,19 +84,17 @@ def parse_hunspell_a_output(stdout: str, words: List[str]) -> Dict[str, List[str
             tokens = parts[0].split()
             orig = tokens[1] if len(tokens) > 1 else cur_word
             raw_sugs = [s.strip() for s in parts[1].split(",") if s.strip()] if len(parts) > 1 else []
-            if orig:
-                sugs[orig] = raw_sugs
-            elif cur_word:
-                sugs[cur_word] = raw_sugs
+            key = cur_word if cur_word in sugs else orig
+            if key and not sugs.get(key):
+                sugs[key] = raw_sugs
         elif line.startswith(("#", "?")):
             tokens = line.split()
             orig = tokens[1] if len(tokens) > 1 else cur_word
-            if orig:
-                sugs[orig] = []
-            elif cur_word:
-                sugs[cur_word] = []
+            key = cur_word if cur_word in sugs else orig
+            if key and key not in sugs:
+                sugs[key] = []
         elif line[0] in ("*", "+", "-"):
-            if cur_word:
+            if cur_word and cur_word not in sugs:
                 sugs[cur_word] = []
                 
     return sugs
@@ -107,7 +105,7 @@ def run_hunspell_a_chunk(words: List[str], dict_base: str, timeout: int = 180) -
     if not words:
         return {}
     
-    dic_path = str(Path(dict_base)).replace("\\", "/")
+    dic_path = _resolve_dict_base(dict_base)
     
     try:
         p = subprocess.run(
@@ -135,7 +133,7 @@ def run_hunspell_a_chunk(words: List[str], dict_base: str, timeout: int = 180) -
 def run_hunspell_a_parallel(
     words: List[str],
     dict_base: str,
-    chunk_size: int = 50,
+    chunk_size: int = 200,
     max_workers: Optional[int] = None,
 ) -> Dict[str, List[str]]:
     """Run hunspell -a with parallel chunking to maximize throughput across CPU cores."""
@@ -178,14 +176,19 @@ def evaluate_spellchecker(
     # 1. Separate into clean controls and misspelled test cases
     clean_words = []
     misspelled_pairs = []
+    slice_map: Dict[str, str] = {}
     
     for r in rows:
-        gold = r.get("gold", "").strip()
-        inp = r.get("input", "").strip()
-        if not gold and not inp:
+        gold = (r.get("gold") or "").strip()
+        inp = (r.get("input") or "").strip()
+        if not gold or not inp:
             continue
         if is_suffix_stripped(gold, inp):
             continue
+            
+        slc = (r.get("slice") or r.get("category") or "").strip()
+        if slc:
+            slice_map[inp] = slc
             
         if inp == gold:
             clean_words.append(inp)
@@ -214,6 +217,7 @@ def evaluate_spellchecker(
     t0_sug = time.time()
     sug_metrics = {"top1": 0.0, "top3": 0.0, "top5": 0.0, "mrr": 0.0, "evaluated_count": 0}
     correction_drops = []
+    eval_triplets = []
     
     if evaluate_suggestions and misspelled_pairs:
         rng = random.Random(seed)
@@ -225,7 +229,6 @@ def evaluate_spellchecker(
         words_to_suggest = [p[0] for p in sample_pairs]
         suggestions_map = run_hunspell_a_parallel(words_to_suggest, dict_base)
         
-        eval_triplets = []
         for inp, gold in sample_pairs:
             sugs = suggestions_map.get(inp, [])
             eval_triplets.append((inp, gold, sugs))
@@ -240,15 +243,46 @@ def evaluate_spellchecker(
         
     t_sug = time.time() - t0_sug
     
+    # 4. Compute per-slice metrics if slices are present on misspelled pairs
+    slice_metrics = {}
+    if slice_map and misspelled_pairs:
+        by_slice_pairs: Dict[str, List[Tuple[str, str]]] = {}
+        for inp, gold in misspelled_pairs:
+            slc = slice_map.get(inp, "other")
+            by_slice_pairs.setdefault(slc, []).append((inp, gold))
+        by_slice_triplets: Dict[str, List[Tuple[str, str, List[str]]]] = {}
+        for inp, gold, sugs in eval_triplets:
+            slc = slice_map.get(inp, "other")
+            by_slice_triplets.setdefault(slc, []).append((inp, gold, sugs))
+        for slc, s_pairs in sorted(by_slice_pairs.items()):
+            s_fn = sum(1 for inp, _ in s_pairs if inp not in unrecognized)
+            s_det = compute_detection_metrics(0, 0, len(s_pairs), s_fn)
+            s_trips = by_slice_triplets.get(slc, [])
+            s_sug = compute_suggestion_metrics(s_trips) if s_trips else {"top1": 0.0, "top3": 0.0, "top5": 0.0, "mrr": 0.0, "evaluated_count": 0}
+            slice_metrics[slc] = {
+                "count": len(s_pairs),
+                "recall": s_det["recall"],
+                "fn": s_fn,
+                "top1": s_sug["top1"],
+                "top3": s_sug["top3"],
+                "top5": s_sug["top5"],
+                "mrr": s_sug["mrr"],
+                "evaluated_count": s_sug["evaluated_count"],
+            }
+    
+    metrics_out = {
+        **det_metrics,
+        **sug_metrics,
+        "t_detection": t_det,
+        "t_suggestion": t_sug,
+        "total_clean": len(clean_words),
+        "total_misspelled": len(misspelled_pairs),
+    }
+    if slice_metrics:
+        metrics_out["slice_metrics"] = slice_metrics
+    
     return {
-        "metrics": {
-            **det_metrics,
-            **sug_metrics,
-            "t_detection": t_det,
-            "t_suggestion": t_sug,
-            "total_clean": len(clean_words),
-            "total_misspelled": len(misspelled_pairs),
-        },
+        "metrics": metrics_out,
         "drops": {
             "false_positives": false_positives,
             "false_negatives": false_negatives,

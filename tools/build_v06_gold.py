@@ -73,7 +73,6 @@ EXTRA_REP_RULES = [
     "REP baskatip başkâtip",
     "REP basmekan başmekân",
     "REP agah agâh",
-    "REP adedi adedî",
     "REP aliyyulala aliyyülâlâ",
     "REP aliyyülala aliyyülâlâ"
 ]

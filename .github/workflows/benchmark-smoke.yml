@@ -43,10 +43,10 @@ jobs:
       - name: Run unit tests
         run: python -m pytest -v
 
-      - name: Benchmark smoke (Turkspell v1 - 50 rows)
+      - name: Benchmark smoke (Turkspell v2 Flagship - 50 rows)
         env:
           TURKSPELL_REPO: ${{ github.workspace }}/turkspell
-        run: python run.py --suite v1 --limit 50 --dict turkspell
+        run: python run.py --suite v2 --limit 50 --dict turkspell
 
       - name: Benchmark smoke (Competitor baseline - 50 rows)
-        run: python run.py --suite v1 --limit 50 --dict tdd-ai
+        run: python run.py --suite v2 --limit 50 --dict tdd-ai

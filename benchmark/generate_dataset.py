@@ -122,7 +122,7 @@ def generate(full: bool = False, target_size: Optional[int] = None, output_dir: 
         size = DEFAULT_SIZE  # 5000 (10k total words)
     rng = random.Random(SEED_V4)
 
-    out_dir = output_dir or config.OUTPUT_DIR_V4
+    out_dir = output_dir or config.OUTPUT_DIR_V2
     os.makedirs(out_dir, exist_ok=True)
 
     print(f"Building reference universe (CollisionFilter 2.0)...")
@@ -437,7 +437,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", type=str, default=None, help="Custom output directory")
     args = ap.parse_args()
 
-    out_dir = args.out or config.OUTPUT_DIR_V4
+    out_dir = args.out or config.OUTPUT_DIR_V2
 
     if args.check:
         before = {

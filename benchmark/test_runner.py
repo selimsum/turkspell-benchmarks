@@ -5,6 +5,7 @@ from unittest.mock import patch
 import subprocess
 
 from benchmark.runner import (
+    _resolve_dict_base,
     parse_hunspell_a_output,
     run_hunspell_a_chunk,
     run_hunspell_a_parallel,
@@ -60,6 +61,11 @@ class TestRunnerParser(unittest.TestCase):
         res = run_hunspell_a_chunk(["slow_word1", "slow_word2"], "dummy", timeout=180)
         # Should gracefully return empty suggestions instead of crashing
         self.assertEqual(res, {"slow_word1": [], "slow_word2": []})
+
+    def test_resolve_dict_base(self):
+        # Non-directory string remains standardized with forward slashes
+        resolved = _resolve_dict_base("path/to/my_dict")
+        self.assertEqual(resolved, "path/to/my_dict")
 
 
 if __name__ == "__main__":

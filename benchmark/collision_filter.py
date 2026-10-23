@@ -134,7 +134,7 @@ class CollisionFilter:
                         errors="replace",
                         timeout=30,
                     )
-                    flagged = {line.strip().lower() for line in p.stdout.splitlines() if line.strip()}
+                    flagged = {tlc(line.strip()) for line in p.stdout.splitlines() if line.strip()}
                     for w in words_clean:
                         if w not in flagged:
                             accepted.add(w)

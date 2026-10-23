@@ -15,20 +15,28 @@ from typing import Dict, List, Optional
 
 from benchmark.config import DATASETS
 from benchmark.runner import evaluate_spellchecker
+from benchmark.suites.base import _round_robin_by_group
 
 
 def _load_csv(path) -> List[dict]:
     if not path or not path.exists():
-        return []
+        raise FileNotFoundError(f"Benchmark dataset not found: {path}")
     with open(path, encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def _resolve_v1_or_v2(v1_key: str, v2_key: str):
+    p1 = DATASETS.get(v1_key)
+    if p1 and p1.exists():
+        return p1
+    return DATASETS.get(v2_key)
 
 
 def _interleave(clean_rows: List[dict], miss_rows: List[dict], limit: Optional[int] = None) -> List[dict]:
     if limit and limit > 0:
         half = limit // 2
-        clean_rows = clean_rows[:half]
-        miss_rows = miss_rows[:limit - half]
+        clean_rows = _round_robin_by_group(clean_rows, half)
+        miss_rows = _round_robin_by_group(miss_rows, limit - len(clean_rows))
 
     combined = []
     max_len = max(len(clean_rows), len(miss_rows))
@@ -49,10 +57,11 @@ class TurkspellBenchmarkV1Suite:
     )
 
     def get_subsets(self, limit: Optional[int] = None) -> Dict[str, List[dict]]:
-        clean_rows_base = _load_csv(DATASETS.get("v1_clean"))
-        tdk_miss_rows = _load_csv(DATASETS.get("v1_misspelled_tdk"))
-        dd_miss_rows = _load_csv(DATASETS.get("v1_misspelled_dd"))
-        dd_clean_variants = _load_csv(DATASETS.get("v1_clean_dd_variants"))
+        clean_rows_base = _load_csv(_resolve_v1_or_v2("v1_clean", "v2_clean"))
+        tdk_miss_rows = _load_csv(_resolve_v1_or_v2("v1_misspelled_tdk", "v2_misspelled_tdk"))
+        dd_miss_rows = _load_csv(_resolve_v1_or_v2("v1_misspelled_dd", "v2_misspelled_dd"))
+        dd_variants_path = _resolve_v1_or_v2("v1_clean_dd_variants", "v2_clean_dd_variants")
+        dd_clean_variants = _load_csv(dd_variants_path) if dd_variants_path and dd_variants_path.exists() else []
 
         # Subset 1: TDK Standard
         tdk_combined = _interleave(list(clean_rows_base), list(tdk_miss_rows), limit=limit)

@@ -4,31 +4,31 @@
   "description": "Next-generation flagship Turkish benchmark: 25,000 tokens, zero-collision sanitization, 7 balanced linguistic slices, and dual-standard evaluation",
   "seed": 20260908,
   "clean_count": 10000,
-  "misspelled_tdk_count": 15000,
-  "misspelled_dd_count": 15000,
-  "dd_clean_variants_count": 45,
+  "misspelled_tdk_count": 13639,
+  "misspelled_dd_count": 14952,
+  "dd_clean_variants_count": 723,
   "tdk_slices": {
-    "deep_affix": 1000,
-    "diacritic_ascii": 2500,
-    "empirical_real": 3500,
-    "keyboard_levenshtein": 3000,
-    "morphophonological": 2000,
-    "orthography_circumflex": 1000,
-    "phonetic_speech": 2000
+    "deep_affix": 987,
+    "diacritic_ascii": 2197,
+    "empirical_real": 3468,
+    "keyboard_levenshtein": 2632,
+    "morphophonological": 1710,
+    "orthography_circumflex": 993,
+    "phonetic_speech": 1652
   },
   "dd_slices": {
-    "deep_affix": 1000,
-    "diacritic_ascii": 2500,
-    "empirical_real": 3500,
-    "keyboard_levenshtein": 3000,
-    "morphophonological": 2000,
-    "orthography_circumflex": 1000,
-    "phonetic_speech": 2000
+    "deep_affix": 999,
+    "diacritic_ascii": 2492,
+    "empirical_real": 3496,
+    "keyboard_levenshtein": 2988,
+    "morphophonological": 1986,
+    "orthography_circumflex": 996,
+    "phonetic_speech": 1995
   },
   "sha256": {
-    "bench_v2_clean.csv": "11d929542a8a8c14bdee992bd6629e248c9e283ca90513c916cd6730a2a7080f",
-    "bench_v2_misspelled_tdk.csv": "d72441e3f2376598fea8c4b54c222688afbc39a69d538dc9e8b06b1d68fca068",
-    "bench_v2_misspelled_dd.csv": "ccd31895f8e6baa27473f75b6beadd79548893a714ce11754b500ba7141e66dc",
-    "bench_v2_clean_dd_variants.csv": "776638487593ea5066f58ddd0849f1ee9a01328efcbc3fd434e1b9da8add7948"
+    "bench_v2_clean.csv": "c1373327e720aaa97f118969d83c7ed4d1745f04c43920a77ed05df729e5297c",
+    "bench_v2_clean_dd_variants.csv": "8dcf90c16efb7c54e3d46bd919b8c8f6f7a8c2969df34009166f366be4faadc5",
+    "bench_v2_misspelled_tdk.csv": "d95d48ce4a4d40a97104e9ce3092f3f41e1ed7f5412990a56a1addd546948d7a",
+    "bench_v2_misspelled_dd.csv": "27862e8846bbbbada0e14ac7a972873776b98fb35b0a4bf508f160d8f546555f"
   }
-}
+}

@@ -37,8 +37,8 @@ def norm(s: str) -> str:
 
 
 def dict_name() -> str:
-    dd = config.TURKSPELL_DICT_DIR.replace("\\", "/").rstrip("/")
-    return f"{dd}/tr"
+    from benchmark.runner import _resolve_dict_base
+    return _resolve_dict_base(str(config.TURKSPELL_DICT_DIR))
 
 
 def hunspell_flags(words):
@@ -78,13 +78,17 @@ def main():
     ap.add_argument("--limit", type=int)
     args = ap.parse_args()
 
-    def load(name):
-        with open(os.path.join(config.OUTPUT_DIR, name), encoding="utf-8") as f:
+    def load(filename, dataset_key):
+        from benchmark.suites.base import _round_robin_by_group
+        path = config.DATASETS.get(dataset_key)
+        if not path or not path.exists():
+            path = os.path.join(config.OUTPUT_DIR, filename)
+        with open(path, encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
-        return rows[:args.limit] if args.limit else rows
+        return _round_robin_by_group(rows, args.limit) if args.limit else rows
 
-    clean = load("bench_v1_clean.csv")
-    misspelled = load("bench_v1_misspelled_tdk.csv")
+    clean = load("bench_v2_clean.csv", "v2_clean")
+    misspelled = load("bench_v2_misspelled_tdk.csv", "v2_misspelled_tdk")
 
     print(f"Turkspell-only run: {len(clean)} clean / {len(misspelled)} misspelled")
     flagged = hunspell_flags(clean + misspelled)

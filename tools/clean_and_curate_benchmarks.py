@@ -80,7 +80,7 @@ INVALID_CLEAN_WORDS = {
     # Final remaining false clean non-words, typos & grammar violations
     "entelijansiyasını", "sunarı", "uzarın",
     "menacer", "doğarı", "mamüle", "emanetullah", "milliyeye", "ıcığını",
-    "gürül", "mırl"
+    "gürül", "mırl", "elazığ"
 }
 
 # Collision pairs (input is actually a real word, falsely labeled as typo)
@@ -99,7 +99,12 @@ COLLISION_INPUTS = {
     "gabak", "mesi", "sahiniz", "tıklarındaki", "gelimlinin", "semeliyim",
     "gustu", "emişsinizdir", "tanabilecekken", "ilalarda", "turunun",
     "yasamazken", "oreler", "orecekle", "elmeye", "aysalardır", "iyenine",
-    "küfretmenim", "vurmamım", "üyükler", "üyük"
+    "küfretmenim", "vurmamım", "üyükler", "üyük",
+    # Validated legitimate dictionary words falsely identified as mutation typos
+    "akaçlanmak", "akaçlılık", "akidecilik", "apartmacılık", "açındırış", "çisli",
+    "iareci", "komazsak", "çarsız", "çenksiz", "nikbinli", "denekçi", "dorucu",
+    "sairlik", "derleyicili", "dalayabilme", "elenebilmek", "ekimsizlik",
+    "boalık", "marallılık", "massızlık", "nakısçılık", "omcalık", "utanmalık", "çaksız"
 }
 
 def clean_official_test_v1():

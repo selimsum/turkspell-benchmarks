@@ -30,9 +30,9 @@ def test_v2_manifest_and_files_exist():
 
     assert manifest["version"] == "2.0"
     assert manifest["clean_count"] == 10000
-    assert manifest["misspelled_tdk_count"] == 15000
-    assert manifest["misspelled_dd_count"] == 15000
-    assert manifest["dd_clean_variants_count"] == 45
+    assert manifest["misspelled_tdk_count"] == 13639
+    assert manifest["misspelled_dd_count"] == 14952
+    assert manifest["dd_clean_variants_count"] == 723
 
     # Check sha256 checksums
     for filename, expected_hash in manifest["sha256"].items():
@@ -61,12 +61,12 @@ def test_v2_clean_controls_integrity():
 
 
 def test_v2_misspelled_tdk_slices():
-    """Verify 15,000 misspelled test cases and 7-slice distribution under TDK standard."""
+    """Verify sanitized misspelled test cases and 7-slice distribution under TDK standard."""
     miss_path = config.DATASETS["v2_misspelled_tdk"]
     with open(miss_path, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
-    assert len(rows) == 15000
+    assert len(rows) == 13639
     required_cols = {"id", "slice", "input", "gold", "frequency_tier", "complexity", "source", "notes"}
     assert set(rows[0].keys()) == required_cols
 
@@ -84,13 +84,13 @@ def test_v2_misspelled_tdk_slices():
         slices[s] = slices.get(s, 0) + 1
 
     expected_slices = {
-        "empirical_real": 3500,
-        "keyboard_levenshtein": 3000,
-        "diacritic_ascii": 2500,
-        "phonetic_speech": 2000,
-        "morphophonological": 2000,
-        "deep_affix": 1000,
-        "orthography_circumflex": 1000,
+        "empirical_real": 3468,
+        "keyboard_levenshtein": 2632,
+        "diacritic_ascii": 2197,
+        "phonetic_speech": 1652,
+        "morphophonological": 1710,
+        "deep_affix": 987,
+        "orthography_circumflex": 993,
     }
     assert slices == expected_slices, f"Slice distribution mismatch: {slices}"
 
@@ -103,13 +103,16 @@ def test_v2_suite_retrieval_and_subsets():
     assert "25,000" in suite.description
 
     subsets = suite.get_subsets(limit=20)
-    assert "Turkspell Benchmark v2 (TDK Standard)" in subsets
+    assert "Turkspell Benchmark v2 (Flagship)" in subsets
     assert "Turkspell Benchmark v2 (Dual-Standard / DD)" in subsets
 
-    tdk_sub = subsets["Turkspell Benchmark v2 (TDK Standard)"]
-    assert len(tdk_sub) == 20
+    flagship_sub = subsets["Turkspell Benchmark v2 (Flagship)"]
+    assert len(flagship_sub) == 20
     # Interleaved: half clean, half misspelled
-    clean_cnt = sum(1 for r in tdk_sub if r["input"] == r["gold"])
-    miss_cnt = sum(1 for r in tdk_sub if r["input"] != r["gold"])
+    clean_cnt = sum(1 for r in flagship_sub if r["input"] == r["gold"])
+    miss_cnt = sum(1 for r in flagship_sub if r["input"] != r["gold"])
     assert clean_cnt == 10
     assert miss_cnt == 10
+
+    dd_sub = subsets["Turkspell Benchmark v2 (Dual-Standard / DD)"]
+    assert len(dd_sub) == 20

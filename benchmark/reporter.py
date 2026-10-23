@@ -26,36 +26,66 @@ def sanitize_filename(name: str) -> str:
 def format_results_table(results_by_dict: Dict[str, dict], suite_name: str) -> str:
     """Format evaluation results into an aligned terminal comparison table."""
     lines = []
-    lines.append("\n" + "=" * 125)
-    lines.append(f"BENCHMARK RESULTS: {suite_name.upper()}")
-    lines.append("=" * 125)
-    
-    header = (
-        f"{'Dictionary':<28} | {'Prec (%)':<9} | {'Rec (%)':<9} | {'F1 (%)':<9} | "
-        f"{'Top-1 (%)':<10} | {'Top-3 (%)':<10} | {'Top-5 (%)':<10} | {'MRR':<7} | {'Time (s)':<8}"
-    )
-    lines.append(header)
-    lines.append("-" * 125)
-    
-    for dict_name, data in results_by_dict.items():
-        m = data.get("metrics", data)
-        prec = f"{m.get('precision', 0):.2f}"
-        rec = f"{m.get('recall', 0):.2f}"
-        f1 = f"{m.get('f1', 0):.2f}"
-        top1 = f"{m.get('top1', 0):.2f}"
-        top3 = f"{m.get('top3', 0):.2f}"
-        top5 = f"{m.get('top5', 0):.2f}"
-        mrr = f"{m.get('mrr', 0):.3f}"
-        total_time = m.get("t_detection", 0) + m.get("t_suggestion", 0)
-        time_str = f"{total_time:.1f}"
-        
-        row = (
-            f"{dict_name:<28} | {prec:<9} | {rec:<9} | {f1:<9} | "
-            f"{top1:<10} | {top3:<10} | {top5:<10} | {mrr:<7} | {time_str:<8}"
+    is_corpus = "corpus" in suite_name.lower()
+
+    if is_corpus:
+        lines.append("\n" + "=" * 110)
+        lines.append(f"BENCHMARK RESULTS: {suite_name.upper()}")
+        lines.append("=" * 110)
+
+        header = (
+            f"{'Dictionary':<28} | {'Token Cov (%)':<13} | {'Unique Voc (%)':<14} | "
+            f"{'F1 (%)':<9} | {'Size (MB)':<9} | {'Time (s)':<8}"
         )
-        lines.append(row)
-        
-    lines.append("=" * 125 + "\n")
+        lines.append(header)
+        lines.append("-" * 110)
+
+        for dict_name, data in results_by_dict.items():
+            m = data.get("metrics", data)
+            tok_cov = f"{m.get('precision', 0):.2f}"
+            uniq_cov = f"{m.get('recall', 0):.2f}"
+            f1 = f"{m.get('f1', 0):.2f}"
+            size_mb = f"{m.get('file_size_mb', 0):.2f}"
+            time_str = f"{m.get('t_detection', 0):.1f}"
+
+            row = (
+                f"{dict_name:<28} | {tok_cov:<13} | {uniq_cov:<14} | "
+                f"{f1:<9} | {size_mb:<9} | {time_str:<8}"
+            )
+            lines.append(row)
+
+        lines.append("=" * 110 + "\n")
+    else:
+        lines.append("\n" + "=" * 125)
+        lines.append(f"BENCHMARK RESULTS: {suite_name.upper()}")
+        lines.append("=" * 125)
+
+        header = (
+            f"{'Dictionary':<28} | {'Prec (%)':<9} | {'Rec (%)':<9} | {'F1 (%)':<9} | "
+            f"{'Top-1 (%)':<10} | {'Top-3 (%)':<10} | {'Top-5 (%)':<10} | {'MRR':<7} | {'Time (s)':<8}"
+        )
+        lines.append(header)
+        lines.append("-" * 125)
+
+        for dict_name, data in results_by_dict.items():
+            m = data.get("metrics", data)
+            prec = f"{m.get('precision', 0):.2f}"
+            rec = f"{m.get('recall', 0):.2f}"
+            f1 = f"{m.get('f1', 0):.2f}"
+            top1 = f"{m.get('top1', 0):.2f}"
+            top3 = f"{m.get('top3', 0):.2f}"
+            top5 = f"{m.get('top5', 0):.2f}"
+            mrr = f"{m.get('mrr', 0):.3f}"
+            total_time = m.get("t_detection", 0) + m.get("t_suggestion", 0)
+            time_str = f"{total_time:.1f}"
+
+            row = (
+                f"{dict_name:<28} | {prec:<9} | {rec:<9} | {f1:<9} | "
+                f"{top1:<10} | {top3:<10} | {top5:<10} | {mrr:<7} | {time_str:<8}"
+            )
+            lines.append(row)
+
+        lines.append("=" * 125 + "\n")
     return "\n".join(lines)
 
 
@@ -63,16 +93,28 @@ def format_markdown_table(results_by_dict: Dict[str, dict], suite_name: str) -> 
     """Format evaluation results into GitHub-flavored Markdown."""
     lines = []
     lines.append(f"### {suite_name}\n")
-    lines.append("| Dictionary | Precision (%) | Recall (%) | F1 (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR |")
-    lines.append("|---|---|---|---|---|---|---|---|")
-    
-    for dict_name, data in results_by_dict.items():
-        m = data.get("metrics", data)
-        lines.append(
-            f"| **{dict_name}** | {m.get('precision', 0):.2f} | {m.get('recall', 0):.2f} | "
-            f"{m.get('f1', 0):.2f} | {m.get('top1', 0):.2f} | {m.get('top3', 0):.2f} | "
-            f"{m.get('top5', 0):.2f} | {m.get('mrr', 0):.3f} |"
-        )
+
+    if "corpus" in suite_name.lower():
+        lines.append("| Dictionary | Token Coverage (%) | Unique Vocab (%) | F1 Score (%) | File Size (MB) | Time (s) |")
+        lines.append("|---|---|---|---|---|---|")
+
+        for dict_name, data in results_by_dict.items():
+            m = data.get("metrics", data)
+            lines.append(
+                f"| **{dict_name}** | {m.get('precision', 0):.2f} | {m.get('recall', 0):.2f} | "
+                f"{m.get('f1', 0):.2f} | {m.get('file_size_mb', 0):.2f} | {m.get('t_detection', 0):.1f} |"
+            )
+    else:
+        lines.append("| Dictionary | Precision (%) | Recall (%) | F1 (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR |")
+        lines.append("|---|---|---|---|---|---|---|---|")
+
+        for dict_name, data in results_by_dict.items():
+            m = data.get("metrics", data)
+            lines.append(
+                f"| **{dict_name}** | {m.get('precision', 0):.2f} | {m.get('recall', 0):.2f} | "
+                f"{m.get('f1', 0):.2f} | {m.get('top1', 0):.2f} | {m.get('top3', 0):.2f} | "
+                f"{m.get('top5', 0):.2f} | {m.get('mrr', 0):.3f} |"
+            )
     lines.append("")
     return "\n".join(lines)
 
@@ -132,6 +174,15 @@ def format_failed_words_section(
             f"Metrics: Prec={prec} | Rec={rec} | F1={f1} | "
             f"Top-1={top1} | Top-3={top3} | Top-5={top5} | MRR={mrr}"
         )
+        slice_metrics = m.get("slice_metrics")
+        if slice_metrics:
+            lines.append("Per-Slice Breakdown:")
+            for slc_name, sm in sorted(slice_metrics.items()):
+                lines.append(
+                    f"  * {slc_name:<24} (n={sm.get('count', 0):<5}): "
+                    f"Rec={sm.get('recall', 0):6.2f}% (FN={sm.get('fn', 0):<2}) | "
+                    f"Top-1={sm.get('top1', 0):6.2f}% | Top-5={sm.get('top5', 0):6.2f}% | MRR={sm.get('mrr', 0):.3f}"
+                )
     
     lines.append("Failure Counts Summary:")
     lines.append(f"  - False Positives (Clean words flagged as typos):       {len(fps)}")

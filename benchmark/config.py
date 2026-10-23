@@ -6,10 +6,21 @@ registries, output directories, and execution defaults.
 """
 import os
 import sys
+import shutil
 from pathlib import Path
 
 # Base directory for turkspell-benchmarks repository
 BASE_DIR = Path(__file__).parent.parent.resolve()
+
+# Ensure hunspell is in PATH on Windows if installed via winget
+if sys.platform == "win32" and not shutil.which("hunspell"):
+    winget_pkg_dir = os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\WinGet\Packages")
+    if os.path.exists(winget_pkg_dir):
+        for root, dirs, files in os.walk(winget_pkg_dir):
+            if "hunspell.exe" in files:
+                os.environ["PATH"] = root + os.pathsep + os.environ.get("PATH", "")
+                break
+
 
 # Turkspell main repo directory (defaults to sibling checkout)
 TURKSPELL_REPO = Path(
@@ -53,7 +64,15 @@ OSCAR_FREQUENCIES = os.path.join(RAW, "oscar_10m_corpus_frequencies.json")
 ZEMBEREK_LEXICON = os.path.join(TURKSPELL_REPO, "lexicons", "zemberek_lexicon.json")
 ENGLISH_WORDS = os.path.join(TURKSPELL_REPO, "training", "english_words_large.txt")
 OUTPUT_DIR = str(ACTIVE_DATA_DIR / "v2")
-TURKSPELL_DICT_DIR = TURKSPELL_REPO / "dist" / "turkspell-v0.6-universal" if (TURKSPELL_REPO / "dist" / "turkspell-v0.6-universal").exists() else TURKSPELL_REPO
+TURKSPELL_DICT_DIR = (
+    TURKSPELL_REPO / "dist" / "turkspell-universal"
+    if (TURKSPELL_REPO / "dist" / "turkspell-universal").exists()
+    else (
+        TURKSPELL_REPO / "dist" / "turkspell-v0.6-universal"
+        if (TURKSPELL_REPO / "dist" / "turkspell-v0.6-universal").exists()
+        else TURKSPELL_REPO
+    )
+)
 
 # --- Active Canonical Datasets ---
 DATASETS = {
@@ -127,23 +146,29 @@ def get_turkspell_dictionaries() -> dict:
     dicts = {}
     
     # Universal Profile (Default edition)
-    univ_profile = TURKSPELL_REPO / "dist" / "turkspell-v0.6-universal" / "tr"
-    if Path(str(univ_profile) + ".aff").exists():
-        dicts["Turkspell v0.6 (Universal)"] = str(univ_profile)
-    elif (TURKSPELL_REPO / "tr.aff").exists() and (TURKSPELL_REPO / "tr.dic").exists():
-        dicts["Turkspell v0.6 (Universal)"] = str(TURKSPELL_REPO / "tr")
+    for folder in ["turkspell-universal", "turkspell-v0.6-universal"]:
+        univ_profile = TURKSPELL_REPO / "dist" / folder / "tr"
+        if Path(str(univ_profile) + ".aff").exists():
+            dicts["Turkspell (Universal)"] = str(univ_profile)
+            break
+    if "Turkspell (Universal)" not in dicts and (TURKSPELL_REPO / "tr.aff").exists() and (TURKSPELL_REPO / "tr.dic").exists():
+        dicts["Turkspell (Universal)"] = str(TURKSPELL_REPO / "tr")
 
     # TDK profile
-    tdk_profile = TURKSPELL_REPO / "dist" / "turkspell-v0.6-tdk" / "tr"
-    if Path(str(tdk_profile) + ".aff").exists():
-        dicts["Turkspell v0.6 (TDK)"] = str(tdk_profile)
-    elif (TURKSPELL_REPO / "tr.aff").exists():
-        dicts["Turkspell v0.6 (TDK)"] = str(TURKSPELL_REPO / "tr")
+    for folder in ["turkspell-tdk", "turkspell-v0.6-tdk"]:
+        tdk_profile = TURKSPELL_REPO / "dist" / folder / "tr"
+        if Path(str(tdk_profile) + ".aff").exists():
+            dicts["Turkspell (TDK)"] = str(tdk_profile)
+            break
+    if "Turkspell (TDK)" not in dicts and (TURKSPELL_REPO / "tr.aff").exists():
+        dicts["Turkspell (TDK)"] = str(TURKSPELL_REPO / "tr")
     
     # DD Profile in dist/
-    dd_profile = TURKSPELL_REPO / "dist" / "turkspell-v0.6-dd" / "tr"
-    if Path(str(dd_profile) + ".aff").exists():
-        dicts["Turkspell v0.6 (DD)"] = str(dd_profile)
+    for folder in ["turkspell-dd", "turkspell-v0.6-dd"]:
+        dd_profile = TURKSPELL_REPO / "dist" / folder / "tr"
+        if Path(str(dd_profile) + ".aff").exists():
+            dicts["Turkspell (DD)"] = str(dd_profile)
+            break
         
     return dicts
 

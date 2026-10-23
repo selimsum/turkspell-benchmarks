@@ -129,9 +129,9 @@ _MORPH_PATTERNS = [
     (re.compile(r"([fstkçşhp])ta$", re.IGNORECASE), r"\1da", "hardening-violation"),
     (re.compile(r"([fstkçşhp])te$", re.IGNORECASE), r"\1de", "hardening-violation"),
     # Consonant softening failures (kitabı -> kitapı, çocuğun -> çocukun, ağacı -> ağaçı)
-    (re.compile(r"b([aeıioöuü][a-zçğıöşü]*)$", re.IGNORECASE), r"p\1", "softening-failure-b->p"),
-    (re.compile(r"c([aeıioöuü][a-zçğıöşü]*)$", re.IGNORECASE), r"ç\1", "softening-failure-c->ç"),
-    (re.compile(r"ğ([aeıioöuü][a-zçğıöşü]*)$", re.IGNORECASE), r"k\1", "softening-failure-ğ->k"),
+    (re.compile(r"([a-zçğıöşü]{2,})b([aeıioöuü][a-zçğıöşü]{0,4})$", re.IGNORECASE), r"\1p\2", "softening-failure-b->p"),
+    (re.compile(r"([a-zçğıöşü]{2,})c([aeıioöuü][a-zçğıöşü]{0,4})$", re.IGNORECASE), r"\1ç\2", "softening-failure-c->ç"),
+    (re.compile(r"([a-zçğıöşü]{2,})ğ([aeıioöuü][a-zçğıöşü]{0,4})$", re.IGNORECASE), r"\1k\2", "softening-failure-ğ->k"),
     # Vowel elision omissions (aklı -> akılı, şehre -> şehire, boynu -> boyunu, karnı -> karını)
     (re.compile(r"klı$", re.IGNORECASE), "kılı", "elision-omission-akıl"),
     (re.compile(r"hre$", re.IGNORECASE), "hire", "elision-omission-şehir"),
