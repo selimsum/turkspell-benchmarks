@@ -23,8 +23,15 @@ if sys.platform == "win32" and not shutil.which("hunspell"):
 
 
 # Turkspell main repo directory (defaults to sibling checkout)
+_sibling_turkspell = BASE_DIR.parent / "turkspell"
+_nested_turkspell = BASE_DIR / "turkspell"
+_default_turkspell = (
+    _sibling_turkspell
+    if _sibling_turkspell.exists() or not _nested_turkspell.exists()
+    else _nested_turkspell
+)
 TURKSPELL_REPO = Path(
-    os.environ.get("TURKSPELL_REPO", str(BASE_DIR.parent / "turkspell"))
+    os.environ.get("TURKSPELL_REPO", str(_default_turkspell))
 ).resolve()
 
 # --- Data Directories ---

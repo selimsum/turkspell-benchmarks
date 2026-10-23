@@ -19,6 +19,8 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    env:
+      TURKSPELL_REPO: ${{ github.workspace }}/turkspell
     steps:
       - name: Checkout turkspell-benchmarks
         uses: actions/checkout@v4
@@ -41,11 +43,9 @@ jobs:
         run: python -m pip install pytest
 
       - name: Run unit tests
-        run: python -m pytest -v
+        run: python -m pytest benchmark/ -v
 
       - name: Benchmark smoke (Turkspell v2 Flagship - 50 rows)
-        env:
-          TURKSPELL_REPO: ${{ github.workspace }}/turkspell
         run: python run.py --suite v2 --limit 50 --dict turkspell
 
       - name: Benchmark smoke (Competitor baseline - 50 rows)
