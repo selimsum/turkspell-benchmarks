@@ -14,6 +14,10 @@ All mutators are deterministic given a random.Random instance and return:
 """
 import re
 
+def _tr_lower(s: str) -> str:
+    """Safe Turkish lowercasing that preserves 1:1 character index length."""
+    return s.replace("İ", "i").replace("I", "ı").lower()
+
 # --- 1. KEYBOARD LAYOUTS (Turkish QWERTY & F-Klavye) ---
 _QWERTY_ROWS = [
     "qwertyuıopğü",
@@ -205,7 +209,7 @@ def mutate_keyboard_levenshtein(word: str, rng):
         k=1
     )[0]
 
-    low = w.lower()
+    low = _tr_lower(w)
 
     if op == "sub":
         candidates = []
@@ -263,7 +267,7 @@ def mutate_diacritic_ascii(word: str, rng):
     Supports single-fold (partial) and all-fold (full ASCII).
     """
     w = word.strip()
-    low = w.lower()
+    low = _tr_lower(w)
     positions = [i for i, ch in enumerate(low) if ch in DIACRITIC_FOLDS]
     if not positions:
         return None
@@ -290,7 +294,7 @@ def mutate_diacritic_ascii(word: str, rng):
 def mutate_phonetic_speech(word: str, rng):
     """Apply phonetic metathesis, silent-ğ deletion, and colloquial speech shifts."""
     w = word.strip()
-    low = w.lower()
+    low = _tr_lower(w)
     applicable = [
         (pat, repl, name) for pat, repl, name in _PHONETIC_PATTERNS
         if pat.search(low)
@@ -309,7 +313,7 @@ def mutate_phonetic_speech(word: str, rng):
 def mutate_morphophonological(word: str, rng):
     """Apply vowel harmony, consonant hardening/softening, or vowel elision errors."""
     w = word.strip()
-    low = w.lower()
+    low = _tr_lower(w)
     applicable = [
         (pat, repl, name) for pat, repl, name in _MORPH_PATTERNS
         if pat.search(low)
@@ -328,7 +332,7 @@ def mutate_morphophonological(word: str, rng):
 def mutate_circumflex(word: str, rng):
     """Remove or misplace circumflex (â, î, û -> a, i, u)."""
     w = word.strip()
-    low = w.lower()
+    low = _tr_lower(w)
     circumflex_chars = {"â": "a", "î": "i", "û": "u"}
     positions = [i for i, ch in enumerate(low) if ch in circumflex_chars]
     if not positions:

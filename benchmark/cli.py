@@ -58,30 +58,35 @@ def prompt_suite_selection() -> str:
     print("=" * 65)
     print("  BENCHMARK SUITE SELECTION")
     print("=" * 65)
-    print("  [1] Turkspell Benchmark v2 (Flagship: 25k tokens, 7 slices) [Recommended]")
-    print("  [2] Deep Affixation (Agglutinative Stress Test)")
-    print("  [3] Mukayese Clean (Academic V1 & V2)")
-    print("  [4] Circumflex (Şapka / TDK vs Dil Derneği Standard)")
-    print("  [5] Corpus Coverage & Speed (Magazine vocabulary)")
-    print("  [6] Gold V4 (Official Synthetic Suite)")
-    print("  [7] All Benchmark Suites")
+    print("  [1] Turkspell Benchmark v3 (TURK-FIDELITY: 35k tokens, 8 slices) [Recommended]")
+    print("  [2] Turkspell Benchmark v2 (Legacy Flagship: 25k tokens, 7 slices)")
+    print("  [3] Deep Affixation (Agglutinative Stress Test)")
+    print("  [4] Mukayese Clean (Academic V1 & V2)")
+    print("  [5] Circumflex (Şapka / TDK vs Dil Derneği Standard)")
+    print("  [6] Corpus Coverage & Speed (Magazine vocabulary)")
+    print("  [7] Gold V4 (Official Synthetic Suite)")
+    print("  [8] All Benchmark Suites")
+
+
+
     print("-" * 65)
     try:
-        choice = input("Enter choice [1-7] (default 1): ").strip()
+        choice = input("Enter choice [1-8] (default 1): ").strip()
     except (EOFError, KeyboardInterrupt):
         choice = "1"
 
     mapping = {
-        "1": "v2",
-        "2": "deep_affix",
-        "3": "mukayese",
-        "4": "circumflex",
-        "5": "corpus",
-        "6": "gold",
-        "7": "all",
-        "": "v2",
+        "1": "v3",
+        "2": "v2",
+        "3": "deep_affix",
+        "4": "mukayese",
+        "5": "circumflex",
+        "6": "corpus",
+        "7": "gold",
+        "8": "all",
+        "": "v3",
     }
-    selected = mapping.get(choice, "v2")
+    selected = mapping.get(choice, "v3")
     print(f"Selected suite: {selected}\n")
     return selected
 

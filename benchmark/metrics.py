@@ -121,11 +121,65 @@ def compute_suggestion_metrics(
 
     total = len(suggestion_results)
     mrr = sum(reciprocal_ranks) / total if total > 0 else 0.0
+    ks = compute_keystroke_savings(suggestion_results)
 
     return {
         "top1": (top1 / total) * 100.0,
         "top3": (top3 / total) * 100.0,
         "top5": (top5 / total) * 100.0,
         "mrr": mrr,
+        "ks": ks,
         "evaluated_count": total,
+    }
+
+
+def compute_keystroke_savings(
+    suggestion_results: List[Tuple[str, str, List[str]]],
+    max_rank: int = 5
+) -> float:
+    """Calculate Keystroke Savings (KS%) for suggestion rankings.
+    
+    If gold is in top-N suggestions, user needs only 1 selection keystroke.
+    If not in suggestions, user types the full length of the gold target.
+    KS% = (1 - (keystrokes_needed / keystrokes_manual)) * 100.
+    """
+    if not suggestion_results:
+        return 0.0
+    total_full = 0
+    total_needed = 0
+    for inp, gold, sugs in suggestion_results:
+        gold_norm = norm_space(gold)
+        norm_sugs = [norm_space(s) for s in sugs]
+        gold_len = max(1, len(gold.strip()))
+        total_full += gold_len
+
+        rank = 0
+        for i, s in enumerate(norm_sugs[:max_rank]):
+            if s == gold_norm:
+                rank = i + 1
+                break
+
+        if rank > 0:
+            total_needed += 1
+        else:
+            total_needed += gold_len
+
+    if total_full == 0:
+        return 0.0
+    return max(0.0, (1.0 - (total_needed / total_full)) * 100.0)
+
+
+def compute_overgeneration_security(total_pseudos: int, rejected_count: int) -> Dict[str, float]:
+    """Calculate security rate against affix overgeneration.
+    
+    Higher is better: 100% means all impossible pseudo-words were correctly rejected.
+    """
+    if total_pseudos <= 0:
+        return {"security_rate": 100.0, "false_acceptance_rate": 0.0, "total": 0, "rejected": 0}
+    sec_rate = (rejected_count / total_pseudos) * 100.0
+    return {
+        "security_rate": sec_rate,
+        "false_acceptance_rate": 100.0 - sec_rate,
+        "total": total_pseudos,
+        "rejected": rejected_count
     }

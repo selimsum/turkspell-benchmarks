@@ -9,8 +9,13 @@ from benchmark.suites.gold_v4 import GoldV4Suite
 from benchmark.suites.mukayese import MukayeseSuite
 from benchmark.suites.turkspell_v1 import TurkspellBenchmarkV1Suite
 from benchmark.suites.turkspell_v2 import TurkspellBenchmarkV2Suite
+from benchmark.suites.turkspell_v3 import TurkspellBenchmarkV3Suite
 
 SUITES = {
+    "v3": TurkspellBenchmarkV3Suite(),
+    "turkspell_v3": TurkspellBenchmarkV3Suite(),
+    "fidelity": TurkspellBenchmarkV3Suite(),
+    "flagship_v3": TurkspellBenchmarkV3Suite(),
     "v2": TurkspellBenchmarkV2Suite(),
     "turkspell_v2": TurkspellBenchmarkV2Suite(),
     "flagship": TurkspellBenchmarkV2Suite(),

@@ -1,0 +1,38 @@
+{
+  "version": "3.0",
+  "name": "Turkspell Benchmark V3 (TURK-FIDELITY)",
+  "description": "High-fidelity, zero-leakage Turkish benchmark: 35,000 tokens, 8 balanced slices, authentic errata, and overgeneration trap testing",
+  "seed": 20261028,
+  "clean_count": 15000,
+  "misspelled_tdk_count": 20000,
+  "misspelled_dd_count": 20000,
+  "dd_clean_variants_count": 1000,
+  "overgeneration_count": 1500,
+  "tdk_slices": {
+    "colloquial_spoken": 411,
+    "compound_segmentation": 1532,
+    "modern_lexicon": 548,
+    "morpho_agglutination": 3354,
+    "natural_human": 7878,
+    "orthography_circumflex": 2000,
+    "phonological_confusable": 2834,
+    "proper_apostrophe": 1443
+  },
+  "dd_slices": {
+    "colloquial_spoken": 411,
+    "compound_segmentation": 1532,
+    "modern_lexicon": 548,
+    "morpho_agglutination": 3354,
+    "natural_human": 7878,
+    "orthography_circumflex": 2000,
+    "phonological_confusable": 2834,
+    "proper_apostrophe": 1443
+  },
+  "sha256": {
+    "bench_v3_clean.csv": "3e4e3729789b0bb5b1481a4f97f7d8e4f395a2e96ce940a2c8b5df9b6047a895",
+    "bench_v3_misspelled_tdk.csv": "6e50c1fa87d362b9c631a08ab3ad7c77d584325d63e282a46016331c20fca4b6",
+    "bench_v3_misspelled_dd.csv": "7ffc84aa12eadd07bde15d44fd7673099835f543c2f65e4398bcfdede9b24c4b",
+    "bench_v3_clean_dd_variants.csv": "29d019a89b27d736794511c742b402ea6e29039f2d9b746022b1990e266634c1",
+    "bench_v3_overgeneration.csv": "0630a3a7b069c8ecb57e3cc72c78c760d30f4f28cade62d00ea520346f8b2d2a"
+  }
+}

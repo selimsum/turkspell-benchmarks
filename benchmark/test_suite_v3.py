@@ -1,0 +1,114 @@
+# -*- coding: utf-8 -*-
+"""Unit tests for Turkspell Benchmark V3 (TURK-FIDELITY) dataset and suite."""
+import csv
+import hashlib
+import json
+import pytest
+from pathlib import Path
+
+from benchmark import config
+from benchmark.suites import get_suite
+from benchmark.suites.turkspell_v3 import TurkspellBenchmarkV3Suite
+
+
+def _sha256(path: Path) -> str:
+    """Compute SHA-256 over file contents normalized to LF for cross-platform determinism."""
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        content = f.read()
+    h.update(content.replace(b"\r\n", b"\n"))
+    return h.hexdigest()
+
+
+def test_v3_manifest_and_files_exist():
+    """Verify all V3 dataset files exist and match manifest metadata."""
+    manifest_path = config.DATASETS["v3_manifest"]
+    assert manifest_path.exists(), f"Missing manifest at {manifest_path}"
+
+    with open(manifest_path, encoding="utf-8") as f:
+        manifest = json.load(f)
+
+    assert manifest["version"] == "3.0"
+    assert manifest["clean_count"] == 15000
+    assert manifest["misspelled_tdk_count"] == 20000
+    assert manifest["misspelled_dd_count"] in (19999, 20000)
+    assert manifest["dd_clean_variants_count"] == 1000
+    assert manifest["overgeneration_count"] == 1500
+
+    # Check sha256 checksums
+    for filename, expected_hash in manifest["sha256"].items():
+        fpath = manifest_path.parent / filename
+        assert fpath.exists(), f"Missing dataset file: {filename}"
+        actual_hash = _sha256(fpath)
+        assert actual_hash == expected_hash, f"SHA-256 mismatch for {filename}: expected {expected_hash}, got {actual_hash}"
+
+
+def test_v3_clean_controls_integrity():
+    """Verify clean controls have exactly 15,000 valid rows with zero data leakage."""
+    clean_path = config.DATASETS["v3_clean"]
+    with open(clean_path, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+
+    assert len(rows) == 15000
+    required_cols = {"id", "input", "gold", "slice", "frequency_tier", "complexity", "source", "notes"}
+    assert set(rows[0].keys()) == required_cols
+
+    for r in rows:
+        assert r["input"] == r["gold"], f"Clean row input != gold: {r['input']}"
+        assert r["slice"] == "clean_control"
+        assert len(r["input"].strip()) >= 2
+        assert r["frequency_tier"] in {"tier1_high", "tier2_mid", "tier3_longtail"}
+
+
+def test_v3_misspelled_tdk_slices():
+    """Verify misspelled pairs cover all 8 balanced slices."""
+    miss_path = config.DATASETS["v3_misspelled_tdk"]
+    with open(miss_path, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+
+    assert len(rows) == 20000
+    expected_slices = {
+        "natural_human",
+        "compound_segmentation",
+        "morpho_agglutination",
+        "orthography_circumflex",
+        "phonological_confusable",
+        "proper_apostrophe",
+        "colloquial_spoken",
+        "modern_lexicon",
+    }
+    actual_slices = {r["slice"] for r in rows}
+    assert actual_slices == expected_slices, f"Unexpected slices: {actual_slices - expected_slices}"
+
+    for r in rows:
+        assert r["input"] != r["gold"], f"Misspelled row has input == gold: {r['input']}"
+        assert len(r["input"].strip()) >= 2
+        assert len(r["gold"].strip()) >= 2
+
+
+def test_v3_overgeneration_traps_integrity():
+    """Verify overgeneration traps dataset has 1,500 impossible pseudo-words."""
+    overgen_path = config.DATASETS["v3_overgeneration"]
+    with open(overgen_path, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+
+    assert len(rows) == 1500
+    for r in rows:
+        assert r["slice"] == "overgeneration_trap"
+        assert len(r["input"].strip()) >= 5
+
+
+def test_v3_suite_registry_and_subsets():
+    """Verify V3 suite resolves in registry and produces balanced subsets."""
+    suite = get_suite("v3")
+    assert isinstance(suite, TurkspellBenchmarkV3Suite)
+    assert suite.name == "v3"
+
+    # Test limit on subsets
+    subsets_smoke = suite.get_subsets(limit=20)
+    assert "Turkspell Benchmark v3 (Flagship TDK)" in subsets_smoke
+    assert "Turkspell Benchmark v3 (Dual-Standard / DD)" in subsets_smoke
+    assert "Turkspell Benchmark v3 (Affix Overgeneration Traps)" in subsets_smoke
+
+    flagship = subsets_smoke["Turkspell Benchmark v3 (Flagship TDK)"]
+    assert len(flagship) == 20

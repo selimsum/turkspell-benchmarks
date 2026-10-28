@@ -83,6 +83,13 @@ TURKSPELL_DICT_DIR = (
 
 # --- Active Canonical Datasets ---
 DATASETS = {
+    # Turkspell Benchmark v3 (TURK-FIDELITY Flagship)
+    "v3_clean": ACTIVE_DATA_DIR / "v3" / "bench_v3_clean.csv",
+    "v3_misspelled_tdk": ACTIVE_DATA_DIR / "v3" / "bench_v3_misspelled_tdk.csv",
+    "v3_misspelled_dd": ACTIVE_DATA_DIR / "v3" / "bench_v3_misspelled_dd.csv",
+    "v3_clean_dd_variants": ACTIVE_DATA_DIR / "v3" / "bench_v3_clean_dd_variants.csv",
+    "v3_overgeneration": ACTIVE_DATA_DIR / "v3" / "bench_v3_overgeneration.csv",
+    "v3_manifest": ACTIVE_DATA_DIR / "v3" / "manifest.json",
     # Turkspell Benchmark v2 (Flagship)
     "v2_clean": ACTIVE_DATA_DIR / "v2" / "bench_v2_clean.csv",
     "v2_misspelled_tdk": ACTIVE_DATA_DIR / "v2" / "bench_v2_misspelled_tdk.csv",
@@ -112,6 +119,7 @@ DATASETS = {
 
 OUTPUT_DIR_V1 = str(ACTIVE_DATA_DIR / "v1")
 OUTPUT_DIR_V2 = str(ACTIVE_DATA_DIR / "v2")
+OUTPUT_DIR_V3 = str(ACTIVE_DATA_DIR / "v3")
 
 # --- Backward-Compatibility Path Aliases ---
 LEGACY_DATASET_ALIASES = {

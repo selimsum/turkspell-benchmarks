@@ -24,7 +24,8 @@ turkspell-benchmarks/
 │   ├── collision_filter.py            # Homograph & multi-dictionary collision filter
 │   └── suites/                        # Modular benchmark suite implementations
 │       ├── base.py                    # Round-robin slice-balanced CSV loader
-│       ├── turkspell_v2.py            # Turkspell Benchmark v2 (Flagship)
+│       ├── turkspell_v3.py            # Turkspell Benchmark v3 (TURK-FIDELITY Flagship)
+│       ├── turkspell_v2.py            # Turkspell Benchmark v2 (Legacy Flagship)
 │       ├── deep_affix.py              # Deep Affixation & Agglutination stress test
 │       ├── gold_v4.py                 # Official Turkspell Gold V4 (TDK-only & TDK+DD)
 │       ├── mukayese.py                # Mukayese Clean (Academic V1 & V2)
@@ -33,6 +34,13 @@ turkspell-benchmarks/
 │
 ├── data/                              # Structured benchmark data repository
 │   ├── active/                        # Active sanitized canonical benchmark datasets
+│   │   ├── v3/                        # Turkspell Benchmark v3 (TURK-FIDELITY)
+│   │   │   ├── bench_v3_clean.csv             # 15,000 zero-leakage clean controls
+│   │   │   ├── bench_v3_clean_dd_variants.csv # 1,000 Dil Derneği clean variants
+│   │   │   ├── bench_v3_misspelled_tdk.csv    # 20,000 TDK misspelled test pairs (8 slices)
+│   │   │   ├── bench_v3_misspelled_dd.csv     # 19,999 DD misspelled test pairs
+│   │   │   ├── bench_v3_overgeneration.csv    # 1,500 affix overgeneration traps
+│   │   │   └── manifest.json                  # Deterministic SHA-256 & slice counts
 │   │   ├── v2/                        # Turkspell Benchmark v2 Flagship
 │   │   │   ├── bench_v2_clean.csv             # 10,000 universal clean controls
 │   │   │   ├── bench_v2_clean_dd_variants.csv # 723 Dil Derneği clean variants
@@ -81,7 +89,10 @@ python run.py
 ### 2. Direct CLI Commands
 
 ```bash
-# Run flagship Turkspell Benchmark v2 (default)
+# Run next-gen flagship Turkspell Benchmark v3 (TURK-FIDELITY: 35k tokens, default)
+python run.py --suite v3
+
+# Run legacy flagship Turkspell Benchmark v2
 python run.py --suite v2
 
 # Run complete benchmark suite across all dictionaries
@@ -108,7 +119,8 @@ python run.py --suite v2 --dict turkspell_all
 
 | Suite Key | Suite Name | Description | Key Metric |
 |---|---|---|---|
-| `v2` / `turkspell_v2` | **Turkspell Benchmark v2** | **Flagship benchmark** combining 10,000 universal clean controls (+723 DD variants), up to 14,952 misspelled test cases across 7 balanced slices, zero-collision sanitization gate, and dual TDK & DD standards. | Precision, Recall, F1 & Top-1 / Top-3 / Top-5 Accuracy |
+| `v3` / `turkspell_v3` | **Turkspell Benchmark v3 (TURK-FIDELITY)** | **Next-Gen Flagship Benchmark** combining 15,000 zero-leakage clean controls (+1,000 DD variants), 20,000 authentic misspelled test cases across 8 balanced slices, 1,500 overgeneration trap tests, and dual TDK & DD standards. | Precision, Recall, F1, Top-1 / Top-3 / Top-5, MRR & Keystroke Savings (KS%) |
+| `v2` / `turkspell_v2` | **Turkspell Benchmark v2** | **Legacy flagship benchmark** combining 10,000 universal clean controls (+723 DD variants), up to 14,952 misspelled test cases across 7 balanced slices, zero-collision sanitization gate, and dual TDK & DD standards. | Precision, Recall, F1 & Top-1 / Top-3 / Top-5 Accuracy |
 | `deep_affix` | **Deep Affixation Stress Test** | Evaluates long, heavily agglutinated Turkish wordforms (2,039 tokens: 402 clean controls + 1,637 deep-affix typos). | Detection F1 & Top-1 / Top-5 Accuracy |
 | `gold` | **Official Turkspell Gold V4** | Evaluates TDK-only (2,091 tokens) and dual-standard TDK + Dil Derneği (2,159 tokens) accuracy on synthetic and derived vocabulary. | Detection F1, Top-1 / Top-3 Accuracy |
 | `mukayese` | **Mukayese Clean (Academic)** | Sanitized versions of academic test sets V1 (9,419 tokens) and V2 (7,655 tokens), purged of non-Turkish words and conflicting annotations. | Precision, Recall, F1, Top-1 Accuracy |
@@ -126,12 +138,42 @@ python run.py --suite v2 --dict turkspell_all
 - **Error Detection F1 (%)**: Harmonic mean of Precision and Recall.
 - **Top-1 / Top-3 / Top-5 Accuracy (%)**: Percentage of misspelled words where the expected correction appears in the top $N$ suggestions.
 - **MRR (Mean Reciprocal Rank)**: Average reciprocal rank of the expected suggestion ($\frac{1}{\text{rank}}$).
+- **Keystroke Savings (KS %)**: Percentage of manual typing effort saved by accepting the correct suggestion.
 
 ---
 
 ## 🏆 Benchmark Leaderboard Results
 
-### 1. Turkspell Benchmark v2 — Flagship (TDK Standard: 10,000 Clean + 13,639 Misspelled)
+### 1. Turkspell Benchmark v3 — TURK-FIDELITY Flagship (TDK Standard: 15,000 Clean + 20,000 Misspelled)
+| Dictionary | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Turkspell (DD)** | 98.86 | 92.21 | **95.42** | **67.90** | **77.20** | **78.90** | **0.726** | 40.4 |
+| **Turkspell (TDK)** | 93.50 | **94.19** | 93.85 | 67.80 | 77.00 | 78.60 | 0.725 | 41.4 |
+| **Turkspell (Universal)** | **99.02** | 91.84 | 95.29 | 67.40 | 76.90 | 78.50 | 0.722 | 40.7 |
+| **selimsum/hunspell-tr-moz** | 92.83 | 89.11 | 90.94 | 45.90 | 58.60 | 61.20 | 0.525 | 76.4 |
+| **tdd-ai** | 88.40 | 87.96 | 88.18 | 43.90 | 56.40 | 58.80 | 0.504 | 38.1 |
+| **vdemir** | 75.02 | 90.71 | 82.12 | 38.60 | 46.30 | 47.60 | 0.426 | **28.4** |
+| **harunzafer** | 78.92 | 90.16 | 84.17 | 38.50 | 45.90 | 47.10 | 0.422 | 54.9 |
+
+### 2. Turkspell Benchmark v3 — Dual-Standard / Dil Derneği (16,000 Clean + 20,000 Misspelled)
+| Dictionary | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Turkspell (TDK)** | 90.37 | **94.26** | 92.27 | **68.00** | **77.20** | **78.80** | **0.727** | 40.2 |
+| **Turkspell (DD)** | 98.77 | 92.20 | **95.38** | 67.70 | 76.80 | 78.60 | 0.724 | 41.2 |
+| **Turkspell (Universal)** | **99.00** | 91.90 | 95.32 | 67.10 | 76.40 | 78.10 | 0.718 | 39.4 |
+| **selimsum/hunspell-tr-moz** | 92.77 | 89.13 | 90.91 | 44.60 | 57.70 | 60.80 | 0.516 | 71.6 |
+| **tdd-ai** | 85.54 | 87.95 | 86.73 | 43.10 | 56.10 | 59.10 | 0.500 | 40.0 |
+| **vdemir** | 72.43 | 90.70 | 80.55 | 38.30 | 46.70 | 48.60 | 0.428 | **27.1** |
+| **harunzafer** | 76.19 | 90.16 | 82.59 | 39.20 | 47.60 | 49.10 | 0.435 | 57.4 |
+
+### 3. Turkspell Benchmark v3 — Affix Overgeneration Security (1,500 Pseudo-words)
+| Dictionary | Security Rate (%) | False Acceptance (%) | Rejected / Total | Notes |
+|---|:---:|:---:|:---:|---|
+| **selimsum/hunspell-tr-moz** | **100.00%** | **0.00%** | 1,500 / 1,500 | Fully static rules reject pseudo-affixes |
+| **tdd-ai** | **100.00%** | **0.00%** | 1,500 / 1,500 | Static surface forms |
+| **harunzafer** | **100.00%** | **0.00%** | 1,500 / 1,500 | Limited generative rules |
+| **vdemir** | **100.00%** | **0.00%** | 1,500 / 1,500 | Restricted affixation |
+| **Turkspell (Universal / TDK / DD)** | 98.47% | 1.53% | 1,477 / 1,500 | Highly productive chained flags; 23 recursive edge cases identified |
 | Dictionary | Precision (%) | Recall (%) | F1 Score (%) | Top-1 (%) | Top-3 (%) | Top-5 (%) | MRR | Time (s) |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Turkspell (TDK)** | **100.00** | **100.00** | **100.00** | **84.80** | 91.40 | **93.10** | **0.883** | 36.6 |
