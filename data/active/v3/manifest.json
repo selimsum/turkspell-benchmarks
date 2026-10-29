@@ -5,34 +5,34 @@
   "seed": 20261028,
   "clean_count": 15000,
   "misspelled_tdk_count": 20000,
-  "misspelled_dd_count": 19999,
+  "misspelled_dd_count": 20000,
   "dd_clean_variants_count": 1000,
   "overgeneration_count": 1500,
   "tdk_slices": {
     "colloquial_spoken": 409,
     "compound_segmentation": 3000,
-    "modern_lexicon": 544,
-    "morpho_agglutination": 3220,
-    "natural_human": 6692,
+    "modern_lexicon": 545,
+    "morpho_agglutination": 3204,
+    "natural_human": 6703,
     "orthography_circumflex": 2000,
-    "phonological_confusable": 2692,
-    "proper_apostrophe": 1443
+    "phonological_confusable": 2698,
+    "proper_apostrophe": 1441
   },
   "dd_slices": {
     "colloquial_spoken": 409,
     "compound_segmentation": 3000,
-    "modern_lexicon": 544,
-    "morpho_agglutination": 3220,
-    "natural_human": 6692,
-    "orthography_circumflex": 1999,
-    "phonological_confusable": 2692,
-    "proper_apostrophe": 1443
+    "modern_lexicon": 545,
+    "morpho_agglutination": 3204,
+    "natural_human": 6703,
+    "orthography_circumflex": 2000,
+    "phonological_confusable": 2698,
+    "proper_apostrophe": 1441
   },
   "sha256": {
-    "bench_v3_clean.csv": "3e4e3729789b0bb5b1481a4f97f7d8e4f395a2e96ce940a2c8b5df9b6047a895",
-    "bench_v3_misspelled_tdk.csv": "26e766402db0778ac26e3c2bfd4864c574a214cd44d5a970ca4a16cddabef752",
-    "bench_v3_misspelled_dd.csv": "4d3c294f5b23227d302efd1ede6514428848bb3c12749b471fa7b96a756fd280",
-    "bench_v3_clean_dd_variants.csv": "29d019a89b27d736794511c742b402ea6e29039f2d9b746022b1990e266634c1",
-    "bench_v3_overgeneration.csv": "357b6185de9b304be4286c11e123fee38c70f857c912ac63c9ada5924164bb12"
+    "bench_v3_clean.csv": "49bf53b043db46b47f8717b3a591ff34dbf2b302d6379dd31f13dfda24f32cd8",
+    "bench_v3_misspelled_tdk.csv": "f184e6a1278fcfbbb2c29ebb415fc0badcdccba216cac01964539bf95f036301",
+    "bench_v3_misspelled_dd.csv": "f3568c98fba7a00404696950c96aeaf6df6fe1cc0e25eaa0a811941a74a83f48",
+    "bench_v3_clean_dd_variants.csv": "45d801b063ba9bc113926e63ba903caf79faeff1c465891443bab2450bd792f2",
+    "bench_v3_overgeneration.csv": "c58ffe921c92dbe04b14a56553fe78912fc2614e8e909aec65ccc6f112757cbc"
   }
 }

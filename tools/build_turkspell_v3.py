@@ -127,10 +127,24 @@ def build_frequency_map() -> Dict[str, int]:
         return dict(counter)
     return {}
 
-def load_authorities_and_corpus() -> Tuple[Set[str], Set[str], Dict[str, int], Dict[str, dict]]:
+def load_authorities_and_corpus() -> Tuple[Set[str], Set[str], Dict[str, int], Dict[str, dict], Set[str]]:
     print("[1/5] Loading authority lexicons, corpus frequencies, and circumflex definitions...")
     idx = load_authority_index(config.AUTHORITY_FILES[:2])
     tdk_words = {norm_str(w) for w in idx.get("exact", set()) if is_valid_turkish_word(w)}
+
+    raw_lower = set()
+    raw_upper = set()
+    for af in config.AUTHORITY_FILES[:2]:
+        p = Path(af)
+        if p.exists():
+            with open(p, encoding="utf-8") as f:
+                for line in f:
+                    head = line.strip().split("/")[0].strip()
+                    if head:
+                        if head[0].isupper():
+                            raw_upper.add(norm_str(head))
+                        elif head.islower():
+                            raw_lower.add(norm_str(head))
 
     dd_words = set()
     dd_path = Path(config.TURKSPELL_REPO) / "raw_data" / "dil_dernegi_words.txt"
@@ -140,6 +154,13 @@ def load_authorities_and_corpus() -> Tuple[Set[str], Set[str], Dict[str, int], D
                 w = line.strip().split("/")[0].strip()
                 if is_valid_turkish_word(w):
                     dd_words.add(norm_str(w))
+                    if w[0].isupper():
+                        raw_upper.add(norm_str(w))
+                    elif w.islower():
+                        raw_lower.add(norm_str(w))
+
+    # Upper-only authority entries (pure proper nouns that must never appear in lowercase clean controls)
+    upper_only_authority = {w.lower() for w in raw_upper} - {w.lower() for w in raw_lower}
 
     freq_map = build_frequency_map()
 
@@ -151,8 +172,54 @@ def load_authorities_and_corpus() -> Tuple[Set[str], Set[str], Dict[str, int], D
 
     print(f"  TDK Authority Headwords: {len(tdk_words):,}")
     print(f"  Dil Derneği Words: {len(dd_words):,}")
+    print(f"  Upper-Only Proper Authority Nouns (Protected): {len(upper_only_authority):,}")
     print(f"  Corpus Frequency Entries: {len(freq_map):,}")
-    return tdk_words, dd_words, freq_map, cdata
+    return tdk_words, dd_words, freq_map, cdata, upper_only_authority
+
+NON_INFLECTABLE_STEMS = {
+    "bence", "sanki", "maalesef", "zira", "ötürü", "beraberinde", "zamanında",
+    "nihayetinde", "peşinde", "güvende", "gerektiğinde", "nerede", "burada",
+    "şurada", "orada", "içeriye", "dışarıya", "yukarıya", "aşağıya", "aslında",
+    "genelde", "özellikle", "kesinlikle", "muhtemelen", "adeta", "zaten", "halbuki",
+    "oysaki", "mademki", "meğerki", "belki", "çünkü", "nitekim", "yahudi", "müslüman",
+    "hristiyan", "hıristiyan", "bizzat", "kompakt", "arşiv", "resmî", "dinî", "millî",
+    "ayrıca", "böylece", "şöylece", "öylece", "birlikte", "öncelikle", "dolayısıyla",
+    "itibarıyla", "itibariyle", "hasebiyle", "rağmen", "karşın", "değin", "dek",
+    "gayet", "derhal", "hemen", "bazen", "arasıra", "ara sıra", "binaen", "külliyen",
+    "resmen", "kısmen", "tahminen", "takriben", "kesinkes", "aynen", "ruhen", "bedenen",
+    "zihnen", "ilaveten", "nihayet", "bilhassa", "yine", "gene", "bari", "keşke",
+    "ve", "veya", "yahut", "velev", "şayet", "eğer", "illaki", "illa", "eyvah", "haydi",
+    "hayır", "evet", "yahu", "aman", "hadi", "lütfen", "taşıt", "çöp", "but", "hak", "kamp", "mark",
+    "his", "görüşü", "tarihöncesi", "işbirliği", "morötesi", "dölenme", "havşa"
+}
+
+PURE_PROPER_NOUNS = {
+    "adana", "adıyaman", "afyonkarahisar", "aksaray", "amasya", "ankara", "antalya",
+    "ardahan", "artvin", "balıkesir", "bartın", "bayburt", "bilecik", "bingöl",
+    "bitlis", "bolu", "burdur", "bursa", "çanakkale", "çankırı", "çorum", "diyarbakır",
+    "edirne", "elazığ", "erzincan", "erzurum", "eskişehir", "gaziantep", "giresun", "gümüşhane",
+    "hakkari", "hatay", "iğdır", "isparta", "istanbul", "izmir", "kahramanmaraş", "karabük",
+    "kars", "kastamonu", "kayseri", "kırıkkale", "kırklareli", "kırşehir", "kilis",
+    "kocaeli", "konya", "kütahya", "malatya", "manisa", "mardin",
+    "nevşehir", "niğde", "osmaniye", "rize", "sakarya", "siirt", "sinop", "sivas",
+    "şanlıurfa", "şırnak", "tekirdağ", "trabzon", "tunceli", "van", "yalova",
+    "yozgat", "zonguldak",
+    "türkiye", "almanya", "fransa", "ingiltere", "italya", "rusya", "amerika",
+    "çin", "japonya", "yunanistan", "hollanda", "belçika", "isveç", "norveç", "danimarka",
+    "finlandiya", "avusturya", "isviçre", "polonya", "macaristan", "portekiz", "romanya",
+    "bulgaristan", "ukrayna", "azerbaycan", "özbekistan", "kazakistan", "türkmenistan",
+    "kırgızistan", "iran", "irak", "suriye", "lübnan", "ürdün", "israil", "filistin",
+    "kanada", "brezilya", "meksika", "avustralya", "hindistan", "pakistan",
+    "avrupa", "asya", "afrika", "antarktika",
+    "atatürk", "mehmet", "mustafa", "ahmet", "hüseyin", "hasan", "ibrahim", "osman",
+    "ömer", "yusuf", "fatma", "ayşe", "emine", "hatice", "zeynep", "meryem", "zehra",
+    "hira", "ecrin", "miray", "lina", "esra", "merve", "kübra", "büşra", "tuğba",
+    "sinem", "didem", "nilgün", "suzan", "nuran", "feride", "halide", "leyla", "şeyma",
+    "beyza", "feyza", "rabia", "cansu", "irem", "tuğçe", "melis", "alper", "emre",
+    "serkan", "gökhan", "erhan", "berke", "batuhan", "furkan", "enes", "bilal",
+    "harun", "davut", "yakup", "süleyman", "idris", "musa", "isa", "yahya", "zekeriya",
+    "lokman", "ilyas"
+}
 
 def build_clean_controls_v3(
     tdk_words: Set[str],
@@ -160,6 +227,7 @@ def build_clean_controls_v3(
     freq_map: Dict[str, int],
     target_count: int = 15000,
     rng: Optional[random.Random] = None,
+    upper_only_authority: Optional[Set[str]] = None,
 ) -> List[Dict]:
     """Compile 15,000 verified clean control words across 3 stratified frequency tiers.
     
@@ -170,7 +238,15 @@ def build_clean_controls_v3(
     if rng is None:
         rng = random.Random(SEED_V3)
 
-    authority_all = tdk_words | dd_words
+    bad_stems = set()
+    bad_stems_path = Path(config.TURKSPELL_REPO) / "lexicons" / "bad_stems.json"
+    if bad_stems_path.exists():
+        with open(bad_stems_path, encoding="utf-8") as f:
+            bad_stems = set(json.load(f))
+
+    authority_all = tdk_words
+    excluded_proper = (upper_only_authority or set()) | PURE_PROPER_NOUNS | bad_stems
+    excluded_stems = excluded_proper | NON_INFLECTABLE_STEMS
     clean_dict: Dict[str, Dict] = {}
 
     # 1. Tier 1: High-Frequency Core Vocabulary (Target: 5,000)
@@ -181,7 +257,7 @@ def build_clean_controls_v3(
     )
     for word, freq in sorted_freq:
         nw = norm_str(word)
-        if nw in authority_all and is_valid_turkish_word(nw):
+        if nw in authority_all and is_valid_turkish_word(nw) and nw not in excluded_proper:
             if nw not in clean_dict:
                 clean_dict[nw] = {
                     "input": nw,
@@ -200,7 +276,8 @@ def build_clean_controls_v3(
     # 2. Tier 2: Systematic Morphological Inflections (Target: 6,000)
     tier2_stems = [
         w for w, freq in sorted_freq[len(clean_dict):]
-        if w in authority_all and is_valid_turkish_word(w)
+        if w in authority_all and is_valid_turkish_word(w) and w not in excluded_stems
+        and not any(w.endswith(suf) for suf in ("inde", "ında", "ende", "anda"))
     ]
     tier2_count = 0
     target_tier2 = 6000
@@ -228,7 +305,7 @@ def build_clean_controls_v3(
 
     verb_roots = [
         w[:-3] for w in authority_all
-        if (w.endswith("mak") or w.endswith("mek")) and len(w) >= 4
+        if (w.endswith("mak") or w.endswith("mek")) and len(w) >= 4 and w[:-3] not in excluded_stems
     ]
     rng.shuffle(verb_roots)
     for v_root in verb_roots:
@@ -254,7 +331,10 @@ def build_clean_controls_v3(
     print(f"  Added Tier-2 Morphological Inflections: {tier2_count:,} words")
 
     # 3. Tier 3: Literary, Scientific, and Long-Tail Stems (Target: remaining to 15,000)
-    remaining_authority = sorted(w for w in authority_all if w not in clean_dict and is_valid_turkish_word(w))
+    remaining_authority = sorted(
+        w for w in authority_all
+        if w not in clean_dict and is_valid_turkish_word(w) and w not in excluded_stems
+    )
     rng.shuffle(remaining_authority)
     for w in remaining_authority:
         if len(clean_dict) >= target_count:
@@ -852,13 +932,18 @@ def main():
     print("TURKSPELL BENCHMARK V3 (TURK-FIDELITY) COMPILER")
     print("=" * 80)
 
-    tdk_words, dd_words, freq_map, cdata = load_authorities_and_corpus()
+    tdk_words, dd_words, freq_map, cdata, upper_only_authority = load_authorities_and_corpus()
 
     # 1. Clean Controls (15,000 tokens)
-    clean_controls = build_clean_controls_v3(tdk_words, dd_words, freq_map, target_count=15000)
+    clean_controls = build_clean_controls_v3(
+        tdk_words, dd_words, freq_map, target_count=15000, upper_only_authority=upper_only_authority
+    )
 
     # 1b. Dil Derneği Clean Variants (1,000 words accepted by DD that differ from strict TDK)
-    dd_only = sorted(w for w in (dd_words - tdk_words) if is_valid_turkish_word(w))
+    dd_only = sorted(
+        w for w in (dd_words - tdk_words)
+        if is_valid_turkish_word(w) and w not in upper_only_authority and w not in PURE_PROPER_NOUNS
+    )
     rng_dd = random.Random(SEED_V3)
     rng_dd.shuffle(dd_only)
     dd_clean_variants = []
