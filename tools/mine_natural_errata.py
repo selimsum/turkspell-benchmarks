@@ -102,51 +102,51 @@ OPEN_COMPOUND_BASES = [
     ("hak etmek", "haketmek", ["ti", "tiler", "miş", "ecek", "iyor"]),
 ]
 
-# Base list of closed compounds (bitişik yazılması gerekenler) and their common typos
+# Base list of closed compounds (bitişik yazılması gerekenler) and their single-word common typos
 CLOSED_COMPOUND_BASES = [
-    ("ilkokul", ["ilk okul"]),
-    ("ortaokul", ["orta okul"]),
-    ("ilköğretim", ["ilk öğretim"]),
-    ("yüksekokul", ["yüksek okul"]),
-    ("birçok", ["bircok", "birçog", "bircog", "bir çok"]),
-    ("birkaçı", ["birkaci", "birkaçi", "bir kacı"]),
-    ("birkaç", ["birkac", "bir kaç"]),
-    ("herhangi", ["herhangı", "her hangi"]),
-    ("hiçbir", ["hicbir", "hiç bir"]),
-    ("hiçbiri", ["hicbiri", "hiç biri"]),
-    ("birtakım", ["birtakim", "bir takım"]),
-    ("suçüstü", ["sucustu", "suçustu", "suç üstü"]),
-    ("akşamüstü", ["aksamustu", "akşamustu", "akşam üstü"]),
-    ("ayaküstü", ["ayakustu", "ayak üstü"]),
-    ("olağanüstü", ["olaganustu", "olağanustu", "olağan üstü"]),
-    ("yüzüstü", ["yuzustu", "yüzustu", "yüz üstü"]),
-    ("bilinçaltı", ["bilincalti", "bilinçalti", "bilinç altı"]),
-    ("gözlemevi", ["gozlemevi", "gözlem evi"]),
-    ("yayınevi", ["yayinevi", "yayın evi"]),
-    ("huzurevi", ["huzur evi"]),
-    ("öğretmenevi", ["ogretmenevi", "öğretmen evi"]),
-    ("polisevi", ["polis evi"]),
-    ("aşevi", ["asevi", "aş evi"]),
-    ("basımevi", ["basimevi", "basım evi"]),
-    ("açıkgöz", ["acikgoz", "açık göz"]),
-    ("mirasyedi", ["miras yedi"]),
-    ("vatansever", ["vatan sever"]),
-    ("hayırsever", ["hayirsever", "hayır sever"]),
-    ("kitapsever", ["kitap sever"]),
-    ("karasevda", ["kara sevda"]),
-    ("başhekim", ["bashekim", "baş hekim"]),
-    ("başrol", ["basrol", "baş rol"]),
-    ("başöğretmen", ["basogretmen", "baş öğretmen"]),
-    ("başyazar", ["basyazar", "baş yazar"]),
-    ("açıköğretim", ["acikogretim", "açık öğretim"]),
-    ("öngörü", ["ongoru", "ön görü"]),
-    ("önsezi", ["onsezi", "ön sezi"]),
-    ("özveri", ["ozveri", "öz veri"]),
-    ("ipucu", ["ip ucu"]),
-    ("çepeçevre", ["cepecevre", "çepe çevre"]),
-    ("darmadağın", ["darmadagin", "darma dağın"]),
-    ("sırılsıklam", ["sirilsiklam", "sırıl sıklam"]),
-    ("güpegündüz", ["gupegunduz", "güpe gündüz"]),
+    ("ilkokul", ["ilkokıl", "ilkoku"]),
+    ("ortaokul", ["ortaokıl", "ortaoku"]),
+    ("ilköğretim", ["ilkogretim", "ilkögretim"]),
+    ("yüksekokul", ["yuksekokul", "yüksekokıl"]),
+    ("birçok", ["bircok", "birçog", "bircog"]),
+    ("birkaçı", ["birkaci", "birkaçi", "birkaçıg"]),
+    ("birkaç", ["birkac", "birkaçg"]),
+    ("herhangi", ["herhangı", "herhanki"]),
+    ("hiçbir", ["hicbir", "hiçbır"]),
+    ("hiçbiri", ["hicbiri", "hiçbıri"]),
+    ("birtakım", ["birtakim", "birtakm"]),
+    ("suçüstü", ["sucustu", "suçustu", "suçüsdü"]),
+    ("akşamüstü", ["aksamustu", "akşamustu", "akşamüsdü"]),
+    ("ayaküstü", ["ayakustu", "ayaküsdü"]),
+    ("olağanüstü", ["olaganustu", "olağanustu", "olağanüsdü"]),
+    ("yüzüstü", ["yuzustu", "yüzustu", "yüzüsdü"]),
+    ("bilinçaltı", ["bilincalti", "bilinçalti", "bilinçaldı"]),
+    ("gözlemevi", ["gozlemevi", "gözlemeyi"]),
+    ("yayınevi", ["yayinevi", "yayıneyi"]),
+    ("huzurevi", ["huzureyi", "huzurvi"]),
+    ("öğretmenevi", ["ogretmenevi", "öğretmeneyi"]),
+    ("polisevi", ["poliseyi", "polisev"]),
+    ("aşevi", ["asevi", "aşeyi"]),
+    ("basımevi", ["basimevi", "basımeyi"]),
+    ("açıkgöz", ["acikgoz", "açıkgös"]),
+    ("mirasyedi", ["mirasyeti", "mirasyediş"]),
+    ("vatansever", ["vatansefer", "vatansevev"]),
+    ("hayırsever", ["hayirsever", "hayırsefer"]),
+    ("kitapsever", ["kitapsefer", "kitapsevev"]),
+    ("karasevda", ["karasefda"]),
+    ("başhekim", ["bashekim", "başhekm"]),
+    ("başrol", ["basrol", "başrolü"]),
+    ("başöğretmen", ["basogretmen", "başögretmen"]),
+    ("başyazar", ["basyazar", "başyazr"]),
+    ("açıköğretim", ["acikogretim", "açıkögretim"]),
+    ("öngörü", ["ongoru", "öngöru"]),
+    ("önsezi", ["onsezi", "önseziş"]),
+    ("özveri", ["ozveri", "özveir"]),
+    ("ipucu", ["ipücü", "ipucu"]),
+    ("çepeçevre", ["cepecevre", "çepecevre"]),
+    ("darmadağın", ["darmadagin", "darmadağn"]),
+    ("sırılsıklam", ["sirilsiklam", "sırılsıklm"]),
+    ("güpegündüz", ["gupegunduz", "güpegünduz"]),
 ]
 
 # Proper Noun & Apostrophe Rules
@@ -255,62 +255,21 @@ SPOKEN_VERBS = [
 ]
 
 def generate_compound_pairs() -> List[Tuple[str, str, str]]:
-    """Generate rich compound segmentation error pairs (merged mistakes of open compounds and typos of closed compounds)."""
+    """Generate single-word closed compound spelling errors and harmonic inflections."""
     from benchmark.inflections import inflect_noun
     pairs = []
-    # 1. Open compounds merged as mistakes
-    for gold_base, typo_base, suffixes in OPEN_COMPOUND_BASES:
-        pairs.append((gold_base, typo_base, "compound_open_merged"))
-        is_verb = gold_base.endswith("mek") or gold_base.endswith("mak")
-        parts = gold_base.split()
-        head = " ".join(parts[:-1])
-        last = parts[-1]
-
-        for s in suffixes:
-            if is_verb:
-                if last == "etmek":
-                    et_map = {
-                        "ti": "etti", "tim": "ettim", "tik": "ettik", "tiler": "ettiler",
-                        "miş": "etmiş", "ecek": "edecek", "meli": "etmeli", "ilmek": "edilmek",
-                        "ildi": "edildi", "iyor": "ediyor", "medi": "etmedi", "medim": "etmedim",
-                        "erim": "ederim", "eriz": "ederiz", "meyecek": "etmeyecek"
-                    }
-                    g_aux = et_map.get(s, f"et{s}")
-                    t_aux = g_aux
-                elif last == "olmak":
-                    ol_map = {
-                        "du": "oldu", "dum": "oldum", "duk": "olduk", "dular": "oldular",
-                        "muştur": "olmuştur", "muş": "olmuş", "an": "olan", "acak": "olacak",
-                        "uyor": "oluyor", "sun": "olsun"
-                    }
-                    g_aux = ol_map.get(s, f"ol{s}")
-                    t_aux = g_aux
-                else:
-                    g_aux = f"{last}{s}"
-                    t_aux = g_aux
-                g = f"{head} {g_aux}"
-                t = f"{head.replace(' ', '')}{t_aux}"
-                pairs.append((g, t, f"compound_open_verb+{s}"))
-            else:
-                # Noun or adverbial open compounds: attach suffix to last token without extra space
-                g = f"{head} {last}{s}".strip()
-                t = f"{typo_base}{s}"
-                pairs.append((g, t, f"compound_open_noun+{s}"))
-
-    # 2. Closed compounds typos and inflections
+    # Closed compounds: authentic single-word typos and inflected variations
     for gold_base, typos in CLOSED_COMPOUND_BASES:
         for typo in typos:
-            pairs.append((gold_base, typo, "compound_closed_typo"))
+            if " " not in gold_base and " " not in typo:
+                pairs.append((gold_base, typo, "compound_closed_typo"))
         # Also generate valid inflections of the closed compound with harmonic suffixes
         for inf_gold, label in inflect_noun(gold_base):
             suff = inf_gold[len(gold_base):]
             for typo in typos:
-                if " " in typo:
-                    t_parts = typo.split()
-                    t_inf = " ".join(t_parts[:-1] + [t_parts[-1] + suff])
-                else:
-                    t_inf = f"{typo}{suff}"
-                pairs.append((inf_gold, t_inf, f"compound_closed_inflected+{label}"))
+                t_inf = f"{typo}{suff}"
+                if " " not in inf_gold and " " not in t_inf:
+                    pairs.append((inf_gold, t_inf, f"compound_closed_inflected+{label}"))
 
     return pairs
 
@@ -425,9 +384,9 @@ def generate_spoken_pairs() -> List[Tuple[str, str, str]]:
         ("yukarıya", "yukarı", "spoken_dative_elision"),
         ("aşağıya", "aşağı", "spoken_dative_elision"),
         ("nasıl", "nası", "spoken_consonant_drop"),
-        ("ne yapıyorsun", "napıyon", "spoken_reduction"),
-        ("bir şey", "bişey", "spoken_slang"),
-        ("bir gün", "bigün", "spoken_slang"),
+        ("yapıyorsun", "yapıyon", "spoken_reduction"),
+        ("gidiyorsun", "gidiyon", "spoken_reduction"),
+        ("geliyorsun", "geliyon", "spoken_reduction"),
     ]
     for vr in SPOKEN_VERBS:
         back = is_back_vowel(vr)
@@ -549,6 +508,13 @@ def compile_all_mined_pairs() -> Dict[str, List[Dict[str, str]]]:
         if p and p not in seen:
             seen.add(p)
             by_slice["overgeneration_trap"].append({"gold": "", "input": p, "notes": "pseudo_affix_trap", "slice": "overgeneration_trap"})
+
+    # Strict invariant: no entry across any slice may contain spaces in input or gold
+    for s_name in list(by_slice.keys()):
+        by_slice[s_name] = [
+            item for item in by_slice[s_name]
+            if " " not in item.get("input", "") and " " not in item.get("gold", "")
+        ]
 
     return by_slice
 

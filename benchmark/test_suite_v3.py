@@ -112,3 +112,24 @@ def test_v3_suite_registry_and_subsets():
 
     flagship = subsets_smoke["Turkspell Benchmark v3 (Flagship TDK)"]
     assert len(flagship) == 20
+
+
+def test_v3_single_word_token_contract():
+    """Verify that every row across all Benchmark V3 datasets contains strictly single-word tokens (zero whitespace).
+    
+    Hunspell operates at the single-word token level delimited by whitespace. Open compounds
+    with spaces (e.g. 'akıllı telefon', 'fark etmek') cannot be evaluated as single tokens.
+    """
+    for key in ["v3_clean", "v3_misspelled_tdk", "v3_misspelled_dd", "v3_clean_dd_variants", "v3_overgeneration"]:
+        fpath = config.DATASETS[key]
+        assert fpath.exists(), f"Dataset file missing: {fpath}"
+        with open(fpath, encoding="utf-8") as f:
+            for idx, r in enumerate(csv.DictReader(f), 1):
+                inp = r.get("input", "")
+                gold = r.get("gold", "")
+                assert not any(c.isspace() for c in inp), (
+                    f"Whitespace found in 'input' at {fpath.name}:{idx}: '{inp}'"
+                )
+                assert not any(c.isspace() for c in gold), (
+                    f"Whitespace found in 'gold' at {fpath.name}:{idx}: '{gold}'"
+                )

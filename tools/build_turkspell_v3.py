@@ -325,6 +325,8 @@ def build_misspelled_pairs_v3(
             return False
         if len(inp.strip()) < 2 or len(gold.strip()) < 2:
             return False
+        if " " in inp or " " in gold:
+            return False
         if inp_n in global_candidate_inputs:
             return False
 
@@ -386,86 +388,109 @@ def build_misspelled_pairs_v3(
     print(f"     natural_human candidates: {len(candidates_by_slice['natural_human']):,}")
 
     # 2. Slice: compound_segmentation (Target: 3,000)
-    print("  -> Compiling compound_segmentation slice...")
+    print("  -> Compiling compound_segmentation slice (Closed Single-Word Compounds)...")
 
-    # 2a. Canonical Turkspell / TDK compound REP rules from aff if available
-    aff_path = Path(config.TURKSPELL_REPO) / "dist" / "turkspell-universal" / "tr.aff"
-    if aff_path.exists():
-        with open(aff_path, encoding="utf-8") as f:
-            for line in f:
-                if line.startswith("REP ") and "_" in line:
-                    parts = line.strip().split()
-                    if len(parts) == 3 and not parts[1].startswith("^") and not parts[1].endswith("$"):
-                        typ = parts[1]
-                        gld = parts[2].replace("_", " ")
-                        add_candidate("compound_segmentation", typ, gld, "canonical_compound_rep", "compound", "authentic_compound_rep")
+    # Comprehensive catalog of authentic closed compounds (bitişik yazılan birleşik kelimeler)
+    closed_compound_lemmas = [
+        # Quantifiers and Pronouns
+        "birçok", "birkaç", "birkaçı", "birtakım", "herhangi", "hiçbir", "hiçbiri",
+        # Spatial / Temporal
+        "akşamüstü", "suçüstü", "ayaküstü", "olağanüstü", "yüzüstü", "gerçeküstü",
+        "öğleüstü", "ikindiüstü", "doğaüstü", "bilinçaltı", "şuuraltı", "sualtı",
+        "yeraltı", "gözaltı", "kızılötesi", "morötesi",
+        # Institutions and Places (-evi, -kent)
+        "huzurevi", "yayınevi", "gözlemevi", "polisevi", "öğretmenevi", "aşevi",
+        "basımevi", "doğumevi", "orduevi", "konukevi", "bakımevi", "dinlenmeevi",
+        "kitapevi", "sağlıkevi", "öğrencievi", "başkent", "anakent",
+        # Roles and Titles (baş-, -sever, -yedi)
+        "başhekim", "başrol", "başöğretmen", "başyazar", "başbakan", "başsavcı",
+        "başmühendis", "başçavuş", "başkomiser", "başmüdür", "başkahraman",
+        "başhemşire", "başköşe", "başyapıt", "başpehlivan", "başparmak",
+        "başyargıç", "başkomutan", "başaktör", "başyazı", "başucu",
+        "vatansever", "hayırsever", "kitapsever", "müziksever", "sanatsever",
+        "yurtsever", "doğasever", "barışsever", "sinemasever", "hayvansever",
+        "iyiliksever", "yardımsever", "mirasyedi", "açıkgöz",
+        # Education (-okul, -öğretim)
+        "ilkokul", "ortaokul", "yüksekokul", "ilköğretim", "açıköğretim",
+        # Cognitive and Action (ön-, öz-, -görü, -sezi, -veri)
+        "öngörü", "önsezi", "önayak", "öngörmek", "özveri", "özdeyiş", "ipucu",
+        # Intensified / Reduplicated
+        "çepeçevre", "darmadağın", "darmaduman", "sırılsıklam", "güpegündüz",
+        "çırılçıplak", "mosmor", "masmavi", "yemyeşil", "sapsarı", "bembeyaz",
+        "kapkara", "simsiyah", "bomboş", "dümdüz", "taptaze", "sımsıcak",
+        "upuzun", "yepyeni", "tertemiz",
+        # Nature, Plants, Animals, Concrete nouns
+        "karasinek", "sivrisinek", "hanımeli", "aslanağzı", "kuşburnu", "fildişi",
+        "camgüzeli", "gecesefası", "narçiçeği", "suçiçeği", "karabiber", "ateşböceği",
+        "yanardağ", "denizaltı", "rüzgârgülü", "cankurtaran", "gökdelen", "dalgakıran",
+        "gökkuşağı", "gecekondu", "yalıçapkını", "ağaçkakan", "denizyıldızı",
+        "denizanası", "suaygırı", "karatavuk", "akbaba", "akciğer", "karaciğer",
+        # Verbal compounds & Adjectival compounds
+        "biçerdöver", "uyurgezer", "konargöçer", "yanardöner", "okuryazar",
+        "yüzergezer", "çekyat", "dedikodu", "kaptıkaçtı", "şıpsevdi", "tutkal",
+        "oldubitti", "vurdumduymaz",
+        # Buildings and Documents (-hane, -name, -zede, -perest, -perver)
+        "yazıhane", "hastane", "postane", "eczane", "darphane", "kütüphane",
+        "yemekhane", "çamaşırhane", "yatakhane", "tımarhane", "meyhane", "imalathane",
+        "beyanname", "kanunname", "seyahatname", "siyasetname",
+        "afetzede", "depremzede", "kazazede", "selzede", "yangınzede",
+        "putperest", "hayalperest", "misafirperver", "vatanperver",
+        # Colors, Traditional Dishes & Settlements
+        "camgöbeği", "gülkurusu", "kavuniçi", "tavşankanı", "vişneçürüğü", "yavruağzı",
+        "kadınbudu", "dilberdudağı", "hanımgöbeği", "vezirparmağı", "bülbülyuvası",
+        "imambayıldı", "karnıyarık",
+        "eskişehir", "gaziantep", "yenişehir", "akşehir", "kırşehir", "beyşehir",
+        "pamukkale", "çanakkale", "gümüşhane", "kızılcahamam"
+    ]
 
-    # 2b. Auxiliary verbs (open compounds) conjugated properly
-    aux_verbs = [
-        ("fark", "etmek"), ("terk", "etmek"), ("ayırt", "etmek"), ("arz", "etmek"),
-        ("hak", "etmek"), ("yardım", "etmek"), ("teşekkür", "etmek"), ("devam", "etmek"),
-        ("kabul", "etmek"), ("var", "olmak"), ("yok", "olmak"), ("elde", "etmek"),
-        ("ifade", "etmek"), ("merak", "etmek"), ("rica", "etmek")
-    ]
-    et_conjugations = [
-        ("", "etmek"), ("ti", "etti"), ("tim", "ettim"), ("tik", "ettik"), ("tiler", "ettiler"),
-        ("miş", "etmiş"), ("ecek", "edecek"), ("meli", "etmeli"), ("iyor", "ediyor"),
-        ("ildi", "edildi"), ("ilmek", "edilmek"), ("medi", "etmedi"), ("erim", "ederim"), ("eriz", "ederiz")
-    ]
-    ol_conjugations = [
-        ("", "olmak"), ("du", "oldu"), ("dum", "oldum"), ("duk", "olduk"), ("dular", "oldular"),
-        ("muş", "olmuş"), ("acak", "olacak"), ("uyor", "oluyor"), ("sun", "olsun"), ("an", "olan")
-    ]
-    for head, aux in aux_verbs:
-        table = et_conjugations if aux == "etmek" else ol_conjugations
-        for desc, conj in table:
-            gld = f"{head} {conj}"
-            typ = f"{head.replace(' ', '')}{conj}"
-            add_candidate("compound_segmentation", typ, gld, "compound_aux_verb", "compound", f"aux_verb_{desc or 'infinitive'}")
+    # Specific common single-word typos for closed compounds
+    specific_closed_typos = {
+        "birçok": ["bircok", "birçog", "bircog"],
+        "birkaçı": ["birkaci", "birkaçi", "birkaçıg"],
+        "birkaç": ["birkac", "birkaçg"],
+        "herhangi": ["herhangı", "herhanki"],
+        "hiçbir": ["hicbir", "hiçbır"],
+        "hiçbiri": ["hicbiri", "hiçbıri"],
+        "birtakım": ["birtakim", "birtakm"],
+        "suçüstü": ["sucustu", "suçustu", "suçüsdü"],
+        "akşamüstü": ["aksamustu", "akşamustu", "akşamüsdü"],
+        "ayaküstü": ["ayakustu", "ayaküsdü"],
+        "olağanüstü": ["olaganustu", "olağanustu", "olağanüsdü"],
+        "yüzüstü": ["yuzustu", "yüzustu", "yüzüsdü"],
+        "bilinçaltı": ["bilincalti", "bilinçalti", "bilinçaldı"],
+        "gözlemevi": ["gozlemevi", "gözlemeyi"],
+        "yayınevi": ["yayinevi", "yayıneyi"],
+        "huzurevi": ["huzureyi", "huzurvi"],
+        "öğretmenevi": ["ogretmenevi", "öğretmeneyi"],
+        "polisevi": ["poliseyi", "polisev"],
+        "aşevi": ["asevi", "aşeyi"],
+        "basımevi": ["basimevi", "basımeyi"],
+        "açıkgöz": ["acikgoz", "açıkgös"],
+        "mirasyedi": ["mirasyeti", "mirasyediş"],
+        "vatansever": ["vatansefer", "vatansevev"],
+        "hayırsever": ["hayirsever", "hayırsefer"],
+        "kitapsever": ["kitapsefer", "kitapsevev"],
+        "başhekim": ["bashekim", "başhekm"],
+        "başrol": ["basrol", "başrolü"],
+        "başöğretmen": ["basogretmen", "başögretmen"],
+        "başyazar": ["basyazar", "başyazr"],
+        "açıköğretim": ["acikogretim", "açıkögretim"],
+        "öngörü": ["ongoru", "öngöru"],
+        "önsezi": ["onsezi", "önseziş"],
+        "özveri": ["ozveri", "özveir"],
+        "ipucu": ["ipücü"],
+        "çepeçevre": ["cepecevre"],
+        "darmadağın": ["darmadagin", "darmadağn"],
+        "sırılsıklam": ["sirilsiklam", "sırılsıklm"],
+        "güpegündüz": ["gupegunduz", "güpegünduz"],
+    }
 
-    # 2c. Open Noun & Adverbial phrases with valid inflections
-    open_noun_phrases = [
-        ("her", "şey"), ("bir", "şey"), ("hiçbir", "şey"), ("her", "gün"), ("her", "an"),
-        ("her", "zaman"), ("her", "yer"), ("her", "biri"), ("bir", "an"), ("şu", "an"),
-        ("hafta", "sonu"), ("hafta", "içi"), ("yurt", "içi"), ("yurt", "dışı"),
-        ("sıra", "dışı"), ("olağan", "dışı"), ("yasa", "dışı"), ("çağ", "dışı"), ("akıl", "dışı"),
-        ("ön", "söz"), ("ön", "yargı"), ("ana", "dil"), ("ana", "fikir"), ("ara", "söz"),
-        ("çevrim", "içi"), ("çevrim", "dışı"), ("iş", "birliği"), ("öz", "güven"),
-        ("geri", "bildirim"), ("sağ", "duyu"), ("açık", "hava"), ("öz", "eleştiri"), ("orta", "çağ"),
-        ("yan", "yana"), ("art", "arda"), ("peş", "peşe"), ("el", "ele"), ("baş", "başa"),
-        ("iç", "içe"), ("üst", "üste"), ("alt", "alta"), ("diz", "dize"), ("omuz", "omuza")
-    ]
-    for head, tail in open_noun_phrases:
-        g_base = f"{head} {tail}"
-        t_base = f"{head}{tail}"
-        add_candidate("compound_segmentation", t_base, g_base, "compound_open_merged", "compound", "open_noun_merged")
-        # Generate harmonic inflections for noun compounds
-        for inf_tail, label in inflect_noun(tail):
-            suff = inf_tail[len(tail):]
-            g_inf = f"{head} {inf_tail}"
-            t_inf = f"{t_base}{suff}"
-            add_candidate("compound_segmentation", t_inf, g_inf, "compound_open_merged", "compound", f"open_noun_merged+{label}")
+    for cc in closed_compound_lemmas:
+        # Specific defined typos
+        for typo in specific_closed_typos.get(cc, []):
+            add_candidate("compound_segmentation", typo, cc, "compound_closed_typo", "compound", "authentic_closed_typo")
 
-    # 2d. Closed compounds: both incorrectly separated forms and valid inflected mutations
-    closed_compounds_catalog = [
-        ("birçok", ["bir çok"]), ("birkaç", ["bir kaç"]), ("birkaçı", ["bir kaçı"]),
-        ("herhangi", ["her hangi"]), ("hiçbir", ["hiç bir"]), ("hiçbiri", ["hiç biri"]),
-        ("birtakım", ["bir takım"]), ("suçüstü", ["suç üstü"]), ("akşamüstü", ["akşam üstü"]),
-        ("ayaküstü", ["ayak üstü"]), ("olağanüstü", ["olağan üstü"]), ("yüzüstü", ["yüz üstü"]),
-        ("bilinçaltı", ["bilinç altı"]), ("gözlemevi", ["gözlem evi"]), ("yayınevi", ["yayın evi"]),
-        ("huzurevi", ["huzur evi"]), ("öğretmenevi", ["öğretmen evi"]), ("polisevi", ["polis evi"]),
-        ("aşevi", ["aş evi"]), ("basımevi", ["basım evi"]), ("ilkokul", ["ilk okul"]),
-        ("ortaokul", ["orta okul"]), ("ilköğretim", ["ilk öğretim"]), ("yüksekokul", ["yüksek okul"]),
-        ("açıkgöz", ["açık göz"]), ("başhekim", ["baş hekim"]), ("başrol", ["baş rol"]),
-        ("başöğretmen", ["baş öğretmen"]), ("başyazar", ["baş yazar"]), ("açıköğretim", ["açık öğretim"]),
-        ("öngörü", ["ön görü"]), ("önsezi", ["ön sezi"]), ("özveri", ["öz veri"]),
-        ("ipucu", ["ip ucu"]), ("çepeçevre", ["çepe çevre"]), ("darmadağın", ["darma dağın"]),
-        ("vatansever", ["vatan sever"]), ("hayırsever", ["hayır sever"]), ("kitapsever", ["kitap sever"]),
-        ("karasevda", ["kara sevda"]), ("mirasyedi", ["miras yedi"])
-    ]
-    for cc, typos in closed_compounds_catalog:
-        for typo in typos:
-            add_candidate("compound_segmentation", typo, cc, "compound_closed_split", "compound", "closed_wrongly_split")
+        # Stem mutations: diacritics & keyboard
         res_diac = mutate_diacritic_ascii(cc, rng)
         if res_diac:
             add_candidate("compound_segmentation", res_diac[0], res_diac[1], "compound_closed_diac", "compound", res_diac[2])
@@ -473,19 +498,73 @@ def build_misspelled_pairs_v3(
         if res_kb:
             add_candidate("compound_segmentation", res_kb[0], res_kb[1], "compound_closed_kb", "compound", res_kb[2])
 
-        # Systematic harmonic inflections for closed compounds
+        # Phonological / voicing slips
+        if cc.endswith("z"):
+            add_candidate("compound_segmentation", cc[:-1] + "s", cc, "compound_closed_voicing", "compound", "devoicing_z_to_s")
+        if cc.endswith("üstü"):
+            add_candidate("compound_segmentation", cc[:-4] + "üsdü", cc, "compound_closed_voicing", "compound", "voicing_t_to_d")
+        if cc.endswith("altı"):
+            add_candidate("compound_segmentation", cc[:-4] + "aldı", cc, "compound_closed_voicing", "compound", "voicing_t_to_d")
+
+        # Harmonic inflections of closed compounds
         for inf_gold, label in inflect_noun(cc):
-            suff = inf_gold[len(cc):]
-            for typo in typos:
-                if " " in typo:
-                    t_parts = typo.split()
-                    t_inf = " ".join(t_parts[:-1] + [t_parts[-1] + suff])
-                else:
-                    t_inf = f"{typo}{suff}"
-                add_candidate("compound_segmentation", t_inf, inf_gold, "compound_closed_split", "compound", f"closed_wrongly_split+{label}")
             res_inf_diac = mutate_diacritic_ascii(inf_gold, rng)
             if res_inf_diac:
                 add_candidate("compound_segmentation", res_inf_diac[0], res_inf_diac[1], "compound_closed_diac", "compound", res_inf_diac[2])
+            res_inf_kb = mutate_keyboard_levenshtein(inf_gold, rng)
+            if res_inf_kb:
+                add_candidate("compound_segmentation", res_inf_kb[0], res_inf_kb[1], "compound_closed_kb", "compound", res_inf_kb[2])
+            if inf_gold.endswith("z"):
+                add_candidate("compound_segmentation", inf_gold[:-1] + "s", inf_gold, "compound_closed_voicing", "compound", f"devoicing_z+{label}")
+
+    # Single-word assimilated auxiliary compounds (ses olayıyla tek kelimeye dönüşen birleşik fiiller)
+    aux_closed_compounds = [
+        ("kaybolmak", ["kayboldu", "kayboldum", "kaybolduk", "kayboldular", "kaybolmuş", "kaybolacak", "kayboluyor", "kaybolur", "kaybolsa", "kaybolmalı", "kaybolan"]),
+        ("affetmek", ["affetti", "affettim", "affettik", "affettiler", "affetmiş", "affedecek", "affediyor", "affediyorum", "affediyoruz", "affeder", "affedildi", "affedilmek", "affetmedi"]),
+        ("hissetmek", ["hissetti", "hissettim", "hissettik", "hissettiler", "hissetmiş", "hissedecek", "hissediyor", "hissediyorum", "hissediyoruz", "hisseder", "hissedildi", "hissedilmek"]),
+        ("reddetmek", ["reddetti", "reddedildi", "reddedecek", "reddediyor", "reddetmiş", "reddedilmek", "reddeden"]),
+        ("sabretmek", ["sabretti", "sabretmiş", "sabrediyor", "sabredecek", "sabrettik", "sabretmeli", "sabreden"]),
+        ("halletmek", ["halletti", "halledildi", "halledecek", "hallediyor", "halletmiş", "halledilmek", "halleden"]),
+        ("zannetmek", ["zannetti", "zannediyor", "zannedecek", "zannetmiş", "zannederim", "zannediyoruz"]),
+        ("bahsetmek", ["bahsetti", "bahsediyor", "bahsedecek", "bahsettiğimiz", "bahsettiler", "bahseden"]),
+        ("keşfetmek", ["keşfetti", "keşfedildi", "keşfedecek", "keşfediyor", "keşfetmiş", "keşfedilen"]),
+        ("şükretmek", ["şükretti", "şükrediyor", "şükredecek", "şükretmiş", "şükrettik", "şükreden"]),
+        ("hapsetmek", ["hapsetti", "hapsedildi", "hapsediyor", "hapseylemek", "hapsedilen"]),
+        ("nakletmek", ["nakletti", "nakledildi", "naklediyor", "nakledecek", "nakledilen"]),
+        ("hallolmak", ["halloldu", "hallolacak", "hallolur", "hallolmuş"]),
+        ("defolmak", ["defoldu", "defolacak", "defolup", "defolur"]),
+        ("kahrolmak", ["kahroldu", "kahrolsun", "kahrolacak", "kahrolur", "kahrolan"]),
+        ("mahvolmak", ["mahvoldu", "mahvolmuş", "mahvolacak", "mahvolur", "mahvolan"])
+    ]
+    for verb_stem, conj_list in aux_closed_compounds:
+        for form in conj_list:
+            # Degemination error (affetti -> afetti, hissetti -> hisetti, etc.)
+            for gem in ("ff", "ss", "dd", "ll", "nn"):
+                if gem in form:
+                    degem = form.replace(gem, gem[0])
+                    add_candidate("compound_segmentation", degem, form, "compound_aux_degem", "compound", f"degem_{gem}")
+
+            # Syncopation failure / epenthesis (kayboldu -> kayıpoldu, sabretti -> sabıretti)
+            sync_map = {
+                "kaybol": "kayıpol", "sabret": "sabıret", "şükret": "şüküret",
+                "keşfet": "keşifet", "bahset": "bahiset", "hapset": "hapiset", "naklet": "nakilet"
+            }
+            for k_sync, v_sync in sync_map.items():
+                if k_sync in form:
+                    epen = form.replace(k_sync, v_sync)
+                    add_candidate("compound_segmentation", epen, form, "compound_aux_epenthesis", "compound", "syncopation_failure")
+
+            # Voicing slips (kayboldu -> kaypoldu)
+            if "kaybol" in form:
+                add_candidate("compound_segmentation", form.replace("kaybol", "kaypol"), form, "compound_aux_voicing", "compound", "voicing_b_to_p")
+
+            # Diacritic & keyboard mutations
+            res_vdiac = mutate_diacritic_ascii(form, rng)
+            if res_vdiac:
+                add_candidate("compound_segmentation", res_vdiac[0], res_vdiac[1], "compound_aux_diac", "compound", res_vdiac[2])
+            res_vkb = mutate_keyboard_levenshtein(form, rng)
+            if res_vkb:
+                add_candidate("compound_segmentation", res_vkb[0], res_vkb[1], "compound_aux_kb", "compound", res_vkb[2])
 
     print(f"     compound_segmentation candidates: {len(candidates_by_slice['compound_segmentation']):,}")
 
