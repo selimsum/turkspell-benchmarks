@@ -198,7 +198,7 @@ PURE_PROPER_NOUNS = {
     "ardahan", "artvin", "balıkesir", "bartın", "bayburt", "bilecik", "bingöl",
     "bitlis", "bolu", "burdur", "bursa", "çanakkale", "çankırı", "çorum", "diyarbakır",
     "edirne", "elazığ", "erzincan", "erzurum", "eskişehir", "gaziantep", "giresun", "gümüşhane",
-    "hakkari", "hatay", "iğdır", "isparta", "istanbul", "izmir", "kahramanmaraş", "karabük",
+    "hakkari", "hatay", "iğdır", "ığdır", "isparta", "ısparta", "istanbul", "izmir", "kahramanmaraş", "karabük",
     "kars", "kastamonu", "kayseri", "kırıkkale", "kırklareli", "kırşehir", "kilis",
     "kocaeli", "konya", "kütahya", "malatya", "manisa", "mardin",
     "nevşehir", "niğde", "osmaniye", "rize", "sakarya", "siirt", "sinop", "sivas",
@@ -208,9 +208,9 @@ PURE_PROPER_NOUNS = {
     "çin", "japonya", "yunanistan", "hollanda", "belçika", "isveç", "norveç", "danimarka",
     "finlandiya", "avusturya", "isviçre", "polonya", "macaristan", "portekiz", "romanya",
     "bulgaristan", "ukrayna", "azerbaycan", "özbekistan", "kazakistan", "türkmenistan",
-    "kırgızistan", "iran", "irak", "suriye", "lübnan", "ürdün", "israil", "filistin",
+    "kırgızistan", "iran", "irak", "ırak", "suriye", "lübnan", "ürdün", "israil", "filistin",
     "kanada", "brezilya", "meksika", "avustralya", "hindistan", "pakistan",
-    "avrupa", "asya", "afrika", "antarktika",
+    "avrupa", "asya", "afrika", "antarktika", "ispanya",
     "atatürk", "mehmet", "mustafa", "ahmet", "hüseyin", "hasan", "ibrahim", "osman",
     "ömer", "yusuf", "fatma", "ayşe", "emine", "hatice", "zeynep", "meryem", "zehra",
     "hira", "ecrin", "miray", "lina", "esra", "merve", "kübra", "büşra", "tuğba",
@@ -219,6 +219,16 @@ PURE_PROPER_NOUNS = {
     "serkan", "gökhan", "erhan", "berke", "batuhan", "furkan", "enes", "bilal",
     "harun", "davut", "yakup", "süleyman", "idris", "musa", "isa", "yahya", "zekeriya",
     "lokman", "ilyas"
+}
+
+CIRCUMFLEX_HOMOGRAPHS = {
+    "adem", "âdem", "adet", "âdet", "ala", "âlâ", "alem", "âlem", "alim", "âlim",
+    "ama", "âmâ", "amin", "âmin", "araz", "âraz", "aşık", "âşık", "ayan", "âyan",
+    "batın", "bâtın", "bekar", "bekâr", "dahi", "dâhi", "dahil", "dâhil", "emir", "emîr",
+    "fani", "fâni", "hak", "hâk", "hakim", "hâkim", "hal", "hâl", "hala", "hâlâ",
+    "harbi", "harbî", "haya", "hayâ", "kabil", "kâbil", "kam", "kâm", "kanun", "kânun",
+    "kar", "kâr", "mani", "mâni", "nadir", "nâdir", "narh", "nârh", "şura", "şûra",
+    "tabi", "tâbi", "vakıa", "vâkıa", "varis", "vâris", "yar", "yâr", "beşeri", "beşerî"
 }
 
 def build_clean_controls_v3(
@@ -245,8 +255,8 @@ def build_clean_controls_v3(
             bad_stems = set(json.load(f))
 
     authority_all = tdk_words
-    excluded_proper = (upper_only_authority or set()) | PURE_PROPER_NOUNS | bad_stems
-    excluded_stems = excluded_proper | NON_INFLECTABLE_STEMS
+    excluded_proper = (upper_only_authority or set()) | PURE_PROPER_NOUNS | bad_stems | CIRCUMFLEX_HOMOGRAPHS
+    excluded_stems = excluded_proper | NON_INFLECTABLE_STEMS | CIRCUMFLEX_HOMOGRAPHS
     clean_dict: Dict[str, Dict] = {}
 
     # 1. Tier 1: High-Frequency Core Vocabulary (Target: 5,000)
@@ -410,11 +420,11 @@ def build_misspelled_pairs_v3(
         if inp_n in global_candidate_inputs:
             return False
 
-        # Collision filter: typo cannot be a legitimate Turkish word in authority lexicons
-        # (Exception: circumflex slice, where plain form might be accepted in DD)
-        if slice_name != "orthography_circumflex":
-            if inp_n in authority_all or inp_n in cf.universe:
-                return False
+        # Collision filter: typo cannot be a legitimate Turkish word in authority lexicons or a circumflex homograph
+        if inp_n in authority_all or inp_n in cf.universe or inp_n in CIRCUMFLEX_HOMOGRAPHS or gold_n in CIRCUMFLEX_HOMOGRAPHS:
+            return False
+        if any(h in inp_n for h in ("alem", "âlem", "adet", "âdet", "aşık", "âşık", "hâlâ", "beşerî", "kâr")):
+            return False
 
         freq = freq_map.get(gold_n, 100)
         tier = categorize_frequency(freq)
@@ -740,18 +750,41 @@ def build_misspelled_pairs_v3(
 
     # 6. Slice: proper_apostrophe (Target: 2,000)
     print("  -> Compiling proper_apostrophe slice...")
-    from tools.mine_natural_errata import get_proper_case_suffixes, APOSTROPHE_PROPER_STEMS
-    extra_proper_stems = [
-        "Malatya", "Ordu", "Sivas", "Batman", "Tokat", "Elazığ", "Kütahya", "Çorum",
-        "Isparta", "Giresun", "Düzce", "Kastamonu", "Uşak", "Rize", "Amasya", "Edirne",
-        "Bolu", "Nevşehir", "Kars", "Hakkari", "Yalova", "Çanakkale", "Zonguldak", "Kırklareli",
-        "Karaman", "Kırıkkale", "Karabük", "Yusuf", "Can", "Cem", "Burak", "Kemal",
-        "Selim", "Murat", "Deniz", "Ece", "YÖK", "SGK", "BDDK", "RTÜK", "ÖSYM", "TÜİK",
-        "Amerika", "Rusya", "Çin", "İspanya", "Hollanda", "Belçika", "İsveç", "Norveç",
+    from tools.mine_natural_errata import get_proper_case_suffixes
+    # Pure Proper Nouns: Strictly exclude homographs with common nouns/adjectives (no Deniz, Aydın, Batman, Ordu, Tokat, Düzce, Uşak, Bolu, Kars, Karaman, Ece, Can, Cem, Burak, Kemal, Selim, Murat, Elif, Mersin, Samsun)
+    pure_apostrophe_stems = [
+        # Pure Provinces
+        "Adana", "Adıyaman", "Afyonkarahisar", "Aksaray", "Amasya", "Ankara", "Antalya",
+        "Ardahan", "Artvin", "Balıkesir", "Bartın", "Bayburt", "Bilecik", "Bingöl",
+        "Bitlis", "Burdur", "Bursa", "Çanakkale", "Çankırı", "Diyarbakır",
+        "Edirne", "Elazığ", "Erzincan", "Erzurum", "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane",
+        "Hakkari", "Iğdır", "Isparta", "İstanbul", "İzmir", "Kahramanmaraş", "Karabük",
+        "Kastamonu", "Kayseri", "Kırıkkale", "Kırklareli", "Kırşehir", "Kilis",
+        "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Mardin",
+        "Muğla", "Nevşehir", "Niğde", "Osmaniye", "Rize", "Sakarya", "Siirt", "Sinop", "Sivas",
+        "Şanlıurfa", "Şırnak", "Tekirdağ", "Trabzon", "Tunceli", "Yalova", "Yozgat", "Zonguldak",
+        # Pure Metropolitan Districts
+        "Kadıköy", "Beşiktaş", "Üsküdar", "Bakırköy", "Beyoğlu", "Sarıyer", "Maltepe", "Kartal", "Pendik",
+        "Çankaya", "Keçiören", "Yenimahalle", "Mamak", "Bornova", "Karşıyaka", "Konak", "Buca",
+        "Nilüfer", "Osmangazi", "Yıldırım", "Seyhan", "Yüreğir", "Çukurova", "Melikgazi", "Kocasinan", "Tepebaşı", "Odunpazarı",
+        # Pure Countries & Continents
+        "Türkiye", "Almanya", "Fransa", "İngiltere", "İtalya", "Japonya", "Yunanistan", "İspanya",
+        "Amerika", "Rusya", "Çin", "Hollanda", "Belçika", "İsveç", "Norveç",
         "Danimarka", "Finlandiya", "Avusturya", "İsviçre", "Polonya", "Macaristan",
-        "Azerbaycan", "Özbekistan", "Kazakistan", "Türkmenistan", "Kırgızistan"
+        "Portekiz", "Romanya", "Bulgaristan", "Ukrayna", "Azerbaycan", "Özbekistan",
+        "Kazakistan", "Türkmenistan", "Kırgızistan", "İran", "Irak", "Suriye", "Lübnan",
+        "Ürdün", "İsrail", "Filistin", "Kanada", "Brezilya", "Meksika", "Avustralya", "Hindistan", "Pakistan",
+        "Avrupa", "Asya", "Afrika", "Antarktika",
+        # Pure Personal Names
+        "Atatürk", "Mehmet", "Mustafa", "Ahmet", "Hüseyin", "Hasan", "İbrahim",
+        "Osman", "Ömer", "Yusuf", "Fatma", "Ayşe", "Emine", "Hatice", "Zeynep", "Meryem",
+        "Zehra", "Hira", "Ecrin", "Miray", "Lina", "Esra", "Merve", "Kübra", "Büşra", "Tuğba",
+        "Sinem", "Didem", "Nilgün", "Suzan", "Nuran", "Feride", "Halide", "Leyla", "Şeyma", "Beyza", "Feyza", "Rabia", "Cansu",
+        # Acronyms & Institutions
+        "TBMM", "TDK", "TRT", "MEB", "TÜBİTAK", "ASELSAN", "TUSAŞ", "THY", "AFAD", "TSE",
+        "YÖK", "SGK", "BDDK", "RTÜK", "ÖSYM", "TÜİK"
     ]
-    all_proper_stems = list(dict.fromkeys(APOSTROPHE_PROPER_STEMS + extra_proper_stems))
+    all_proper_stems = list(dict.fromkeys(pure_apostrophe_stems))
     for p_stem in all_proper_stems:
         for s_raw, s_apos, s_label in get_proper_case_suffixes(p_stem):
             g_prop = f"{p_stem}{s_apos}"
@@ -855,8 +888,37 @@ def build_misspelled_pairs_v3(
     dd_final_pairs: List[Dict] = []
     dd_clean_variants: List[Dict] = []
 
+    # UNIVERSAL COLLISION & INTEGRITY FILTER:
+    # Run Hunspell batch verification to ensure zero real-word collisions and 100% valid golds
+    from benchmark.runner import run_hunspell_l
+    tdk_dict_path = str(Path(config.TURKSPELL_REPO) / "dist" / "turkspell-tdk" / "tr")
+    all_candidate_inputs = [c["input"] for s in candidates_by_slice.values() for c in s.values()]
+    all_candidate_golds = [c["gold"] for s in candidates_by_slice.values() for c in s.values()]
+    print(f"  Validating {len(all_candidate_inputs):,} candidate pairs against TDK Hunspell authority...")
+    detected_typos = run_hunspell_l(all_candidate_inputs, tdk_dict_path)
+    rejected_golds = run_hunspell_l(all_candidate_golds, tdk_dict_path)
+
+    filtered_candidates_by_slice: Dict[str, List[Dict]] = {}
+    pruned_collisions = 0
+    for s_name, c_dict in candidates_by_slice.items():
+        filtered_list = []
+        for inp_key, c_data in c_dict.items():
+            inp = c_data["input"]
+            gold = c_data["gold"]
+            # Input MUST be a recognized typo (cannot be a valid inflected Turkish word like alacalardan, afetmiş, başbakanda)
+            if inp not in detected_typos:
+                pruned_collisions += 1
+                continue
+            # Gold MUST be a valid recognized word
+            if gold in rejected_golds:
+                continue
+            filtered_list.append(c_data)
+        filtered_candidates_by_slice[s_name] = filtered_list
+
+    print(f"  Pruned {pruned_collisions:,} real-word collisions (e.g. valid inflections, homographs).")
+
     for s_name, quota in quotas.items():
-        candidates = list(candidates_by_slice[s_name].values())
+        candidates = filtered_candidates_by_slice.get(s_name, [])
         rng.shuffle(candidates)
         selected = candidates[:quota]
         tdk_final_pairs.extend(selected)
@@ -869,7 +931,7 @@ def build_misspelled_pairs_v3(
         existing_inputs = {c["input"] for c in tdk_final_pairs}
         pool = []
         for s_name in ("natural_human", "phonological_confusable", "morpho_agglutination", "proper_apostrophe"):
-            for c in candidates_by_slice[s_name].values():
+            for c in filtered_candidates_by_slice.get(s_name, []):
                 if c["input"] not in existing_inputs:
                     pool.append(c)
         rng.shuffle(pool)

@@ -9,30 +9,30 @@
   "dd_clean_variants_count": 1000,
   "overgeneration_count": 1500,
   "tdk_slices": {
-    "colloquial_spoken": 409,
+    "colloquial_spoken": 400,
     "compound_segmentation": 3000,
-    "modern_lexicon": 545,
-    "morpho_agglutination": 3204,
-    "natural_human": 6703,
-    "orthography_circumflex": 2000,
-    "phonological_confusable": 2698,
-    "proper_apostrophe": 1441
+    "modern_lexicon": 423,
+    "morpho_agglutination": 2954,
+    "natural_human": 7152,
+    "orthography_circumflex": 1652,
+    "phonological_confusable": 2544,
+    "proper_apostrophe": 1875
   },
   "dd_slices": {
-    "colloquial_spoken": 409,
+    "colloquial_spoken": 400,
     "compound_segmentation": 3000,
-    "modern_lexicon": 545,
-    "morpho_agglutination": 3204,
-    "natural_human": 6703,
-    "orthography_circumflex": 2000,
-    "phonological_confusable": 2698,
-    "proper_apostrophe": 1441
+    "modern_lexicon": 423,
+    "morpho_agglutination": 2954,
+    "natural_human": 7152,
+    "orthography_circumflex": 1652,
+    "phonological_confusable": 2544,
+    "proper_apostrophe": 1875
   },
   "sha256": {
-    "bench_v3_clean.csv": "49bf53b043db46b47f8717b3a591ff34dbf2b302d6379dd31f13dfda24f32cd8",
-    "bench_v3_misspelled_tdk.csv": "f184e6a1278fcfbbb2c29ebb415fc0badcdccba216cac01964539bf95f036301",
-    "bench_v3_misspelled_dd.csv": "f3568c98fba7a00404696950c96aeaf6df6fe1cc0e25eaa0a811941a74a83f48",
+    "bench_v3_clean.csv": "13b3b76e58ab04f98969177efb6fa7a79c512ffdc052215b36f68bef2100ebb4",
+    "bench_v3_misspelled_tdk.csv": "7d7ee868c8143d47dfd33b2d802e1dfe8a6636ec0e269f66f15cedb868a10725",
+    "bench_v3_misspelled_dd.csv": "7d7ee868c8143d47dfd33b2d802e1dfe8a6636ec0e269f66f15cedb868a10725",
     "bench_v3_clean_dd_variants.csv": "45d801b063ba9bc113926e63ba903caf79faeff1c465891443bab2450bd792f2",
-    "bench_v3_overgeneration.csv": "c58ffe921c92dbe04b14a56553fe78912fc2614e8e909aec65ccc6f112757cbc"
+    "bench_v3_overgeneration.csv": "c27ff515cf38afb3c96f48113481b79c98fb139b6b33eba28aae6c4580c15e64"
   }
 }
