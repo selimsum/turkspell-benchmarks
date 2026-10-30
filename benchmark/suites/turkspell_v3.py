@@ -1,17 +1,17 @@
 # -*- coding: utf-8 -*-
 """Turkspell Benchmark v3 (TURK-FIDELITY Flagship Suite).
 
-Next-generation high-fidelity Turkish benchmark (35,000 tokens):
-  - 15,000 zero-leakage verified clean control words
-  - 20,000 authentic and balanced misspelled test pairs across 8 slices:
-      * natural_human (5,000 pairs, 25%)
-      * compound_segmentation (2,474+ pairs, 15%)
-      * morpho_agglutination (3,000 pairs, 15%)
-      * orthography_circumflex (2,000 pairs, 10%)
-      * phonological_confusable (2,500 pairs, 12.5%)
-      * proper_apostrophe (1,260+ pairs, 10%)
-      * colloquial_spoken (516+ pairs, 7.5%)
-      * modern_lexicon (707+ pairs, 5%)
+Next-generation high-fidelity Turkish benchmark (100,000 tokens):
+  - 50,000 zero-leakage verified clean control words
+  - 50,000 authentic and balanced misspelled test pairs across 8 slices:
+      * natural_human (17,500 pairs, 35%)
+      * compound_segmentation (7,000 pairs, 14%)
+      * morpho_agglutination (8,000 pairs, 16%)
+      * orthography_circumflex (3,500 pairs, 7%)
+      * phonological_confusable (6,500 pairs, 13%)
+      * proper_apostrophe (4,000 pairs, 8%)
+      * colloquial_spoken (2,000 pairs, 4%)
+      * modern_lexicon (1,500 pairs, 3%)
   - 1,500 pseudo-word affix overgeneration traps for morphological security
   - Ergonomic metrics: Top-1/3/5, MRR, Keystroke Savings (KS%), Latency
   - Dual institutional standard support: TDK Standard vs Dil Derneği Standard
@@ -52,7 +52,7 @@ class TurkspellBenchmarkV3Suite:
     name = "v3"
     display_name = "Turkspell Benchmark v3 (TURK-FIDELITY)"
     description = (
-        "High-fidelity flagship benchmark: 35,000 tokens, 8 balanced slices, "
+        "High-fidelity flagship benchmark: 100,000 tokens, 8 balanced slices, "
         "zero-leakage independent curation, Keystroke Savings (KS%), and overgeneration traps"
     )
 
@@ -70,10 +70,10 @@ class TurkspellBenchmarkV3Suite:
         if overgen_path and overgen_path.exists():
             overgen_rows = _load_csv(overgen_path)
 
-        # Flagship (TDK Standard: 15,000 clean + 20,000 misspelled)
+        # Flagship (TDK Standard: 50,000 clean + 50,000 misspelled)
         v3_flagship = _interleave(list(clean_rows), list(tdk_miss_rows), limit=limit)
 
-        # Dual-Standard / Dil Derneği Standard (16,000 clean + 20,000 misspelled)
+        # Dual-Standard / Dil Derneği Standard (51,000 clean + 50,000 misspelled)
         dd_clean_all = list(clean_rows) + list(dd_clean_variants)
         v3_dd = _interleave(dd_clean_all, list(dd_miss_rows), limit=limit)
 

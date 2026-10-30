@@ -1,38 +1,38 @@
 {
   "version": "3.0",
   "name": "Turkspell Benchmark V3 (TURK-FIDELITY)",
-  "description": "High-fidelity, zero-leakage Turkish benchmark: 35,000 tokens, 8 balanced slices, authentic errata, and overgeneration trap testing",
+  "description": "High-fidelity, zero-leakage Turkish benchmark: 100,000 tokens (50,000 clean controls, 50,000 misspelled test pairs), 8 balanced slices, authentic errata, and overgeneration trap testing",
   "seed": 20261028,
-  "clean_count": 15000,
-  "misspelled_tdk_count": 20000,
-  "misspelled_dd_count": 20000,
+  "clean_count": 50000,
+  "misspelled_tdk_count": 50000,
+  "misspelled_dd_count": 50000,
   "dd_clean_variants_count": 1000,
   "overgeneration_count": 1500,
   "tdk_slices": {
-    "colloquial_spoken": 400,
-    "compound_segmentation": 3000,
-    "modern_lexicon": 423,
-    "morpho_agglutination": 2954,
-    "natural_human": 7152,
-    "orthography_circumflex": 1652,
-    "phonological_confusable": 2544,
-    "proper_apostrophe": 1875
+    "colloquial_spoken": 2000,
+    "compound_segmentation": 7209,
+    "modern_lexicon": 835,
+    "morpho_agglutination": 8178,
+    "natural_human": 18769,
+    "orthography_circumflex": 3500,
+    "phonological_confusable": 6825,
+    "proper_apostrophe": 2684
   },
   "dd_slices": {
-    "colloquial_spoken": 400,
-    "compound_segmentation": 3000,
-    "modern_lexicon": 423,
-    "morpho_agglutination": 2954,
-    "natural_human": 7152,
-    "orthography_circumflex": 1652,
-    "phonological_confusable": 2544,
-    "proper_apostrophe": 1875
+    "colloquial_spoken": 2000,
+    "compound_segmentation": 7209,
+    "modern_lexicon": 835,
+    "morpho_agglutination": 8178,
+    "natural_human": 18769,
+    "orthography_circumflex": 3500,
+    "phonological_confusable": 6825,
+    "proper_apostrophe": 2684
   },
   "sha256": {
-    "bench_v3_clean.csv": "13b3b76e58ab04f98969177efb6fa7a79c512ffdc052215b36f68bef2100ebb4",
-    "bench_v3_misspelled_tdk.csv": "7d7ee868c8143d47dfd33b2d802e1dfe8a6636ec0e269f66f15cedb868a10725",
-    "bench_v3_misspelled_dd.csv": "7d7ee868c8143d47dfd33b2d802e1dfe8a6636ec0e269f66f15cedb868a10725",
-    "bench_v3_clean_dd_variants.csv": "45d801b063ba9bc113926e63ba903caf79faeff1c465891443bab2450bd792f2",
-    "bench_v3_overgeneration.csv": "c27ff515cf38afb3c96f48113481b79c98fb139b6b33eba28aae6c4580c15e64"
+    "bench_v3_clean.csv": "86acf954bb4178d337066c4348b808106ea1938a5f60d658b15bd07d0d372301",
+    "bench_v3_misspelled_tdk.csv": "d14bd2f07891a00f46f9c27743f2ceee03dc1110d93e8aee6ab6d4912686743d",
+    "bench_v3_misspelled_dd.csv": "528ab80cb336314524d6ef23bf036d10461e83884bd77ebdf3dd149869e00b88",
+    "bench_v3_clean_dd_variants.csv": "94f7d8532d39d3744fbccfc74141882e5f30dbadd4ff16574f5817b39387f46b",
+    "bench_v3_overgeneration.csv": "28d11e1eb64746f344fd277c1cb74aa6a99b6444515159c979bbab14adc3e281"
   }
 }

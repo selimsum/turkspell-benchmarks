@@ -29,9 +29,9 @@ def test_v3_manifest_and_files_exist():
         manifest = json.load(f)
 
     assert manifest["version"] == "3.0"
-    assert manifest["clean_count"] == 15000
-    assert manifest["misspelled_tdk_count"] == 20000
-    assert manifest["misspelled_dd_count"] in (19999, 20000)
+    assert manifest["clean_count"] == 50000
+    assert manifest["misspelled_tdk_count"] == 50000
+    assert manifest["misspelled_dd_count"] in (49999, 50000)
     assert manifest["dd_clean_variants_count"] == 1000
     assert manifest["overgeneration_count"] == 1500
 
@@ -44,12 +44,12 @@ def test_v3_manifest_and_files_exist():
 
 
 def test_v3_clean_controls_integrity():
-    """Verify clean controls have exactly 15,000 valid rows with zero data leakage."""
+    """Verify clean controls have exactly 50,000 valid rows with zero data leakage."""
     clean_path = config.DATASETS["v3_clean"]
     with open(clean_path, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
-    assert len(rows) == 15000
+    assert len(rows) == 50000
     required_cols = {"id", "input", "gold", "slice", "frequency_tier", "complexity", "source", "notes"}
     assert set(rows[0].keys()) == required_cols
 
@@ -61,12 +61,12 @@ def test_v3_clean_controls_integrity():
 
 
 def test_v3_misspelled_tdk_slices():
-    """Verify misspelled pairs cover all 8 balanced slices."""
+    """Verify misspelled pairs cover all 8 balanced slices across 50,000 rows."""
     miss_path = config.DATASETS["v3_misspelled_tdk"]
     with open(miss_path, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
-    assert len(rows) == 20000
+    assert len(rows) == 50000
     expected_slices = {
         "natural_human",
         "compound_segmentation",
