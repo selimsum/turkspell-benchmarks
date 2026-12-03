@@ -14,12 +14,14 @@ from benchmark.suites.base import load_csv_pairs
 
 class MukayeseSuite:
     name = "mukayese"
-    display_name = "Mukayese Clean (Academic)"
-    description = "Academic real-world benchmark tests V1 & V2 (curated & sanitized)"
+    display_name = "Mukayese Academic Suite (Clean & Orijinal)"
+    description = "Academic real-world benchmark tests V1 & V2 (Clean & Orijinal)"
 
     def get_subsets(self, limit: Optional[int] = None) -> Dict[str, List[dict]]:
         return {
+            "Mukayese V1 (Orijinal)": load_csv_pairs(DATASETS["mukayese_v1_original"], limit=limit),
             "Mukayese V1 (Clean)": load_csv_pairs(DATASETS["mukayese_v1_clean"], limit=limit),
+            "Mukayese V2 (Orijinal)": load_csv_pairs(DATASETS["mukayese_v2_original"], limit=limit),
             "Mukayese V2 (Clean)": load_csv_pairs(DATASETS["mukayese_v2_clean"], limit=limit),
         }
 

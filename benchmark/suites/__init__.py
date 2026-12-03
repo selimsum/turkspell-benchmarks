@@ -7,6 +7,8 @@ from benchmark.suites.corpus_coverage import CorpusCoverageSuite
 from benchmark.suites.deep_affix import DeepAffixSuite
 from benchmark.suites.gold_v4 import GoldV4Suite
 from benchmark.suites.mukayese import MukayeseSuite
+from benchmark.suites.proper_nouns import ProperNounsSuite
+from benchmark.suites.abbreviations import AbbreviationsSuite
 from benchmark.suites.turkspell_v1 import TurkspellBenchmarkV1Suite
 from benchmark.suites.turkspell_v2 import TurkspellBenchmarkV2Suite
 from benchmark.suites.turkspell_v3 import TurkspellBenchmarkV3Suite
@@ -25,6 +27,12 @@ SUITES = {
     "gold": GoldV4Suite(),
     "mukayese": MukayeseSuite(),
     "circumflex": CircumflexSuite(),
+    "proper_nouns": ProperNounsSuite(),
+    "ner": ProperNounsSuite(),
+    "apostrophe": ProperNounsSuite(),
+    "abbreviations": AbbreviationsSuite(),
+    "abbrev": AbbreviationsSuite(),
+    "trseg": AbbreviationsSuite(),
     "corpus": CorpusCoverageSuite(),
     "deep_affix": DeepAffixSuite(),
     "affix": DeepAffixSuite(),

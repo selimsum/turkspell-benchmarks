@@ -19,6 +19,12 @@ from benchmark.metrics import (
     norm_space,
     normalize_word,
 )
+from benchmark.win_spell import (
+    is_winspell_target,
+    parse_winspell_lang,
+    run_winspell_check,
+    run_winspell_suggest,
+)
 
 
 def _resolve_dict_base(dict_base: str) -> str:
@@ -38,6 +44,8 @@ def run_hunspell_l(words: List[str], dict_base: str, timeout: int = 120) -> Set[
     """Run hunspell -l on words in a single streaming pass; return unrecognized words."""
     if not words:
         return set()
+    if is_winspell_target(dict_base):
+        return run_winspell_check(words, lang=parse_winspell_lang(dict_base))
     
     # Standardize dictionary path for hunspell CLI
     dic_path = _resolve_dict_base(dict_base)
@@ -104,6 +112,8 @@ def run_hunspell_a_chunk(words: List[str], dict_base: str, timeout: int = 180) -
     """Run hunspell -a on a chunk of words and parse suggestions with timeout fallback."""
     if not words:
         return {}
+    if is_winspell_target(dict_base):
+        return run_winspell_suggest(words, lang=parse_winspell_lang(dict_base), max_workers=1)
     
     dic_path = _resolve_dict_base(dict_base)
     
@@ -139,6 +149,13 @@ def run_hunspell_a_parallel(
     """Run hunspell -a with parallel chunking to maximize throughput across CPU cores."""
     if not words:
         return {}
+    if is_winspell_target(dict_base):
+        return run_winspell_suggest(
+            words,
+            lang=parse_winspell_lang(dict_base),
+            chunk_size=min(chunk_size, 100),
+            max_workers=max_workers,
+        )
     
     if max_workers is None:
         cpu_cnt = os.cpu_count() or 4

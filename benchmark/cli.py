@@ -33,7 +33,7 @@ def prompt_dict_selection() -> str:
     print("=" * 65)
     print("  [1] Turkspell (Universal) (Default - fast single-dictionary run)")
     print("  [2] All Turkspell Profiles (Gold TDK, Dil Derneği, Universal)")
-    print("  [3] Competitor Dictionaries Only (harunzafer, selimsum/hunspell-tr-moz, tdd-ai, vdemir)")
+    print("  [3] Competitor Engines Only (harunzafer, selimsum, tdd-ai, vdemir, Windows Spell API)")
     print("  [4] Complete Comparison (All available dictionaries)")
     print("-" * 65)
     try:
@@ -63,15 +63,17 @@ def prompt_suite_selection() -> str:
     print("  [3] Deep Affixation (Agglutinative Stress Test)")
     print("  [4] Mukayese Clean (Academic V1 & V2)")
     print("  [5] Circumflex (Şapka / TDK vs Dil Derneği Standard)")
-    print("  [6] Corpus Coverage & Speed (Magazine vocabulary)")
-    print("  [7] Gold V4 (Official Synthetic Suite)")
-    print("  [8] All Benchmark Suites")
+    print("  [6] Proper Nouns & Apostrophe Inflection (NER-based)")
+    print("  [7] Abbreviations & Sentence Boundaries (trseg-41 & TDK)")
+    print("  [8] Multi-Domain Corpus Coverage & Speed (Magazine, News, Wiki)")
+    print("  [9] Gold V4 (Official Synthetic Suite)")
+    print("  [10] All Benchmark Suites")
 
 
 
     print("-" * 65)
     try:
-        choice = input("Enter choice [1-8] (default 1): ").strip()
+        choice = input("Enter choice [1-10] (default 1): ").strip()
     except (EOFError, KeyboardInterrupt):
         choice = "1"
 
@@ -81,9 +83,11 @@ def prompt_suite_selection() -> str:
         "3": "deep_affix",
         "4": "mukayese",
         "5": "circumflex",
-        "6": "corpus",
-        "7": "gold",
-        "8": "all",
+        "6": "proper_nouns",
+        "7": "abbreviations",
+        "8": "corpus",
+        "9": "gold",
+        "10": "all",
         "": "v3",
     }
     selected = mapping.get(choice, "v3")
@@ -98,6 +102,15 @@ def resolve_dictionaries(dict_arg: Optional[str], interactive: bool = True) -> D
             dict_arg = prompt_dict_selection()
         else:
             dict_arg = "turkspell"
+
+    if "," in dict_arg:
+        parts = [p.strip() for p in dict_arg.split(",") if p.strip()]
+        if not parts:
+            raise ValueError(f"No matching dictionary found for '{dict_arg}'.")
+        combined: Dict[str, str] = {}
+        for part in parts:
+            combined.update(resolve_dictionaries(part, interactive=False))
+        return combined
 
     mode = dict_arg.lower().strip()
     available_all = get_available_dictionaries("all")
@@ -134,6 +147,7 @@ def resolve_dictionaries(dict_arg: Optional[str], interactive: bool = True) -> D
         )
 
 
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Turkspell Benchmarks: Unified Turkish Spell Checking Benchmark Suite",
@@ -160,7 +174,7 @@ def build_parser() -> argparse.ArgumentParser:
         "-d",
         type=str,
         default=None,
-        help="Dictionary to evaluate: 'turkspell', 'turkspell_all', 'competitors', 'all', or substring",
+        help="Dictionary to evaluate: 'turkspell', 'turkspell_all', 'competitors', 'all', 'winspell', substring, or comma-separated list (e.g. 'turkspell,winspell')",
     )
     parser.add_argument(
         "--limit",
@@ -197,6 +211,13 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Do not prompt interactively if arguments are omitted",
     )
+    parser.add_argument(
+        "--corpus",
+        type=str,
+        default=None,
+        choices=["magazine", "news", "wiki", "all"],
+        help="Target domain corpus for corpus coverage benchmark (magazine, news, wiki, all)",
+    )
 
     return parser
 
@@ -223,19 +244,29 @@ def run_cli():
 
     print(f"Dictionaries to evaluate: {list(selected_dicts.keys())}")
 
-    canonical_suites = ["v2", "mukayese", "circumflex", "gold", "deep_affix", "corpus"]
+    canonical_suites = ["v3", "v2", "mukayese", "circumflex", "proper_nouns", "abbreviations", "gold", "deep_affix", "corpus"]
     suites_to_run = canonical_suites if suite_key == "all" else [suite_key]
     all_suite_results = {}
 
     for s_key in suites_to_run:
         suite = get_suite(s_key)
         print(f"\n>>> Running Suite: {suite.display_name}...")
-        suite_results = suite.run(
-            dictionaries=selected_dicts,
-            limit=args.limit,
-            sample_size=args.sample_size,
-            seed=args.seed,
-        )
+        run_kwargs = {
+            "dictionaries": selected_dicts,
+            "limit": args.limit,
+            "sample_size": args.sample_size,
+            "seed": args.seed,
+        }
+        if s_key == "corpus" and getattr(args, "corpus", None) and args.corpus != "all":
+            run_kwargs["selected_corpus"] = args.corpus
+        suite_results = suite.run(**run_kwargs)
+
+
+
+
+
+
+
 
         all_suite_results.update(suite_results)
 
@@ -259,6 +290,7 @@ def run_cli():
                             drops_data=drops,
                             metrics=d_res.get("metrics"),
                         )
+                
 
     # Save timestamped results and reports
     from datetime import datetime

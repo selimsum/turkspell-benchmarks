@@ -102,11 +102,20 @@ DATASETS = {
     # Mukayese clean academic suites
     "mukayese_v1_clean": ACTIVE_DATA_DIR / "mukayese_v1_clean.csv",
     "mukayese_v2_clean": ACTIVE_DATA_DIR / "mukayese_v2_clean.csv",
+    "mukayese_v1_original": ACTIVE_DATA_DIR / "mukayese_v1_original.csv",
+    "mukayese_v2_original": ACTIVE_DATA_DIR / "mukayese_v2_original.csv",
     # Specialized circumflex suites
     "circumflex_tdk": ACTIVE_DATA_DIR / "circumflex_tdk.csv",
     "circumflex_dd": ACTIVE_DATA_DIR / "circumflex_dd.csv",
     # Agglutination / deep affix stress test
     "curated_deep_affix": ACTIVE_DATA_DIR / "turkspell_curated_deep_affix.csv",
+    # Proper Nouns & Apostrophe inflections (NER-based)
+    "proper_nouns": ACTIVE_DATA_DIR / "proper_nouns_apostrophe.csv",
+    # Abbreviations & Sentence Boundaries (trseg-41)
+    "abbreviations": ACTIVE_DATA_DIR / "abbreviations_segmentation.csv",
+    # Extended Multi-domain corpora
+    "news_corpus": CORPORA_DIR / "news_corpus.txt",
+    "wiki_corpus": CORPORA_DIR / "wiki_corpus.txt",
     # Corpus coverage
     "magazine_corpus": CORPORA_DIR / "magazine_corpus.txt",
     # Turkspell Benchmark v1 (Legacy Unified Flagship)
@@ -188,7 +197,29 @@ def get_turkspell_dictionaries() -> dict:
     return dicts
 
 
+def get_system_spellcheckers() -> dict:
+    """Return platform-native spell checker engines available on the host OS."""
+    from benchmark.win_spell import (
+        DEFAULT_WINSPELL_LANG,
+        WINSPELL_DISPLAY_NAME,
+        WINSPELL_PREFIX,
+        is_winspell_supported,
+    )
+
+    engines = {}
+    if is_winspell_supported(DEFAULT_WINSPELL_LANG):
+        engines[WINSPELL_DISPLAY_NAME] = f"{WINSPELL_PREFIX}{DEFAULT_WINSPELL_LANG}"
+    return engines
+
+
 def get_competitor_dictionaries() -> dict:
+    """Return dictionary bases for installed external/competitor engines."""
+    dicts = _get_external_competitor_dictionaries()
+    dicts.update(get_system_spellcheckers())
+    return dicts
+
+
+def _get_external_competitor_dictionaries() -> dict:
     """Return dictionary bases for installed external/competitor dictionaries."""
     dicts = {}
     if not EXTERNAL_DICTS_DIR.is_dir():

@@ -4,6 +4,7 @@ import tempfile
 from pathlib import Path
 import pytest
 
+from benchmark.config import DATASETS
 from benchmark.suites import SUITES, get_suite, list_suites
 from benchmark.suites.base import load_csv_pairs
 from benchmark.suites.corpus_coverage import clean_token, get_dict_file_size_mb
@@ -11,6 +12,9 @@ from benchmark.suites.circumflex import CircumflexSuite
 from benchmark.suites.gold_v4 import GoldV4Suite
 from benchmark.suites.mukayese import MukayeseSuite
 from benchmark.suites.deep_affix import DeepAffixSuite
+from benchmark.suites.proper_nouns import ProperNounsSuite
+from benchmark.suites.abbreviations import AbbreviationsSuite
+from benchmark.suites.corpus_coverage import CorpusCoverageSuite
 
 
 def test_list_and_get_suites():
@@ -129,3 +133,171 @@ def test_load_csv_pairs_filters_empty_gold_and_interleaves():
         assert sum(1 for r in lim_rows if r["input"] != r["gold"]) == 2
         miss_cats = {r["category"] for r in lim_rows if r["input"] != r["gold"]}
         assert miss_cats == {"cat_a", "cat_b"}
+
+
+def test_proper_nouns_suite():
+    suite = ProperNounsSuite()
+    assert suite.name == "proper_nouns"
+    subsets = suite.get_subsets(limit=20)
+    assert "Proper Nouns & Apostrophe (Combined)" in subsets
+    assert "Missing Apostrophe Errors" in subsets
+    assert "False Apostrophe Traps (TDK Rules)" in subsets
+    assert "Lowercase Named Entity Traps" in subsets
+    assert "Consonant Voicing Orthography" in subsets
+
+    comb = subsets["Proper Nouns & Apostrophe (Combined)"]
+    assert len(comb) == 20
+    # Combined must contain both clean controls and misspelled test rows
+    assert any(r["input"] == r["gold"] for r in comb)
+    assert any(r["input"] != r["gold"] for r in comb)
+    # Missing apostrophe errors slice verification
+    miss_sub = subsets["Missing Apostrophe Errors"]
+    assert any("'" in r["gold"] and "'" not in r["input"] for r in miss_sub if r["category"] == "misspelled")
+
+
+def test_abbreviations_suite():
+    suite = AbbreviationsSuite()
+    assert suite.name == "abbreviations"
+    subsets = suite.get_subsets(limit=20)
+    assert "Abbreviations & Boundaries (Combined)" in subsets
+    assert "Dotted Abbreviations (vb., Dr., Prof.)" in subsets
+    assert "Acronym Punctuation (TBMM vs T.B.M.M.)" in subsets
+    assert "Abbreviation Suffix Traps (yy.da vs yy.'da)" in subsets
+    assert "Sentence Boundary Casing Controls" in subsets
+
+    comb = subsets["Abbreviations & Boundaries (Combined)"]
+    assert len(comb) == 20
+
+
+def test_multi_domain_corpus_suite():
+    suite = CorpusCoverageSuite()
+    assert suite.name == "corpus"
+    corpora = suite.get_corpora()
+    assert "magazine" in corpora
+    assert "news" in corpora
+    assert "wiki" in corpora
+
+    # Test token loading from news and wiki
+    news_tokens = suite.load_tokens("news", limit=200)
+    assert len(news_tokens) > 0
+    assert sum(news_tokens.values()) > 0
+
+    wiki_tokens = suite.load_tokens("wiki", limit=200)
+    assert len(wiki_tokens) > 0
+    assert sum(wiki_tokens.values()) > 0
+
+
+def test_proper_nouns_dataset_harmony_and_orthography():
+    rows = load_csv_pairs(DATASETS["proper_nouns"])
+    assert len(rows) > 0
+
+    # 1. No stray Unicode combining dot above (\u0307) from non-Turkish lowercasing
+    assert not any("\u0307" in r["input"] or "\u0307" in r["gold"] for r in rows)
+
+    clean_inputs = {r["input"] for r in rows if r.get("category") == "clean"}
+
+    # 2. Broken forms must NOT appear as clean controls
+    broken_clean_forms = {
+        "Atatürk'i", "Atatürk'in",
+        "Barış'da", "Barış'dan",
+        "Elif'de", "Elif'den",
+        "Fatih'de", "Fatih'den",
+        "Kahramanmaraş'da", "Kahramanmaraş'dan",
+        "Sivas'da", "Sivas'dan",
+        "Melis'de", "Melis'den",
+        "İstanbul'ı", "İstanbul'ın",
+        "İnönü'nin", "İnönü'yi",
+        "Öztürk'i", "Öztürk'in",
+        "Karabük'i", "Karabük'in",
+        "Gül'i", "Gül'in",
+        "Koç'ı", "Koç'ın",
+        "Kurt'ı", "Kurt'ın",
+        "Oğuz'ı", "Oğuz'ın",
+        "Sinop'ı", "Sinop'ın",
+        "Trabzon'ı", "Trabzon'ın",
+        "Yıldırım'e", "Yıldırım'de",
+        "Kemal'da", "Kemal'la",
+        "Alonyalı",
+        "DSİ'le", "DSİ'e",
+        "TSE'le",
+        "NATO'a", "NATO'u", "NATO'la",
+        "UNESCO'a", "UNESCO'u",
+        "TDK'te", "TDK'e",
+        "TRT'te",
+        "YÖK'i",
+        "RTÜK'i",
+    }
+    assert not (broken_clean_forms & clean_inputs)
+
+    # 3. Corrected forms MUST appear as clean controls
+    expected_clean_forms = {
+        "Atatürk'ü", "Atatürk'ün",
+        "Barış'ta",
+        "Elif'te",
+        "Fatih'te",
+        "Kahramanmaraş'ta",
+        "Sivas'ta",
+        "Melis'te",
+        "İstanbul'u", "İstanbul'un",
+        "İnönü'nün", "İnönü'yü",
+        "Öztürk'ü",
+        "Karabük'ü",
+        "Gül'ü",
+        "Koç'u",
+        "Kurt'u",
+        "Oğuz'u",
+        "Sinop'u",
+        "Trabzon'u",
+        "Yıldırım'da",
+        "Kemal'de",
+        "Alanyalı",
+        "DSİ'yle", "DSİ'ye",
+        "TSE'yle",
+        "NATO'ya", "NATO'yu",
+        "UNESCO'ya",
+        "TDK'ye", "TDK'de",
+        "TRT'de",
+        "YÖK'ün",
+        "RTÜK'ü",
+    }
+    assert expected_clean_forms <= clean_inputs
+
+    # 4. Programmatic validation over ALL clean_person_inflected and clean_location_inflected rows
+    vowels = set("aeıioöuü")
+    front_vowels = set("eiöü")
+    rounded_vowels = set("oöuü")
+    hard_consonants = set("fstkçşhp")
+    palatal_l_names = {"kemal"}
+
+    inflected_rows = [
+        r for r in rows
+        if r.get("slice") in {"clean_person_inflected", "clean_location_inflected"}
+    ]
+    assert len(inflected_rows) > 0
+
+    for row in inflected_rows:
+        stem, suffix = row["input"].split("'", 1)
+        low_stem = stem.replace("İ", "i").replace("I", "ı").lower()
+        if low_stem in palatal_l_names:
+            last_v = "e"
+        else:
+            last_v = next(ch for ch in reversed(low_stem) if ch in vowels)
+        is_front = last_v in front_vowels
+        is_rounded = last_v in rounded_vowels
+        ends_vowel = low_stem[-1] in vowels
+        hard_cons = low_stem[-1] in hard_consonants
+
+        a_v = "e" if is_front else "a"
+        i_v = ("ü" if is_rounded else "i") if is_front else ("u" if is_rounded else "ı")
+        loc_c = "t" if hard_cons else "d"
+        valid_suffixes = {
+            f"{'y' if ends_vowel else ''}{a_v}",
+            f"{loc_c}{a_v}",
+            f"{loc_c}{a_v}n",
+            f"{'y' if ends_vowel else ''}{i_v}",
+            f"{'n' if ends_vowel else ''}{i_v}n",
+            f"{'y' if ends_vowel else ''}l{a_v}",
+        }
+        assert suffix in valid_suffixes, f"Invalid inflection {row['input']!r} (expected one of {sorted(valid_suffixes)})"
+
+

@@ -30,7 +30,9 @@ turkspell-benchmarks/
 │       ├── gold_v4.py                 # Official Turkspell Gold V4 (TDK-only & TDK+DD)
 │       ├── mukayese.py                # Mukayese Clean (Academic V1 & V2)
 │       ├── circumflex.py              # Circumflex (Şapka) TDK vs Dil Derneği standard
-│       └── corpus_coverage.py         # Magazine corpus token coverage & speed
+│       ├── proper_nouns.py            # Proper Nouns & Apostrophe inflection (NER-based)
+│       ├── abbreviations.py           # Abbreviations & Sentence boundaries (trseg-41)
+│       └── corpus_coverage.py         # Multi-domain corpus coverage & speed (Magazine, News, Wiki)
 │
 ├── data/                              # Structured benchmark data repository
 │   ├── active/                        # Active sanitized canonical benchmark datasets
@@ -53,9 +55,13 @@ turkspell-benchmarks/
 │   │   ├── mukayese_v2_clean.csv      # Curated Mukayese V2 (7,655 rows)
 │   │   ├── circumflex_tdk.csv         # Circumflex benchmark - TDK Standard (611 rows)
 │   │   ├── circumflex_dd.csv          # Circumflex benchmark - DD Standard (419 rows)
+│   │   ├── proper_nouns_apostrophe.csv # Proper nouns & apostrophe inflection benchmark (2,684 rows)
+│   │   ├── abbreviations_segmentation.csv # Abbreviations & sentence boundaries (408 rows)
 │   │   └── turkspell_curated_deep_affix.csv # Deep agglutination stress test (2,039 rows)
-│   ├── corpora/                       # Raw text corpora
-│   │   └── magazine_corpus.txt        # Magazine corpus (1.76M tokens, 157.8k unique)
+│   ├── corpora/                       # Raw multi-domain text corpora
+│   │   ├── magazine_corpus.txt        # Magazine & essays corpus (1.76M tokens, 157.8k unique)
+│   │   ├── news_corpus.txt            # News & media corpus (trnews: 180k tokens)
+│   │   └── wiki_corpus.txt            # Wikipedia & academic corpus (trwiki: 182k tokens)
 │   └── references/                    # Authority metadata
 │       └── tdk_circumflex.json        # Mandatory circumflex definitions
 │
@@ -125,7 +131,9 @@ python run.py --suite v2 --dict turkspell_all
 | `gold` | **Official Turkspell Gold V4** | Evaluates TDK-only (2,091 tokens) and dual-standard TDK + Dil Derneği (2,159 tokens) accuracy on synthetic and derived vocabulary. | Detection F1, Top-1 / Top-3 Accuracy |
 | `mukayese` | **Mukayese Clean (Academic)** | Sanitized versions of academic test sets V1 (9,419 tokens) and V2 (7,655 tokens), purged of non-Turkish words and conflicting annotations. | Precision, Recall, F1, Top-1 Accuracy |
 | `circumflex` | **Circumflex (Şapka)** | Tests handling of `â`, `î`, `û` comparing strict TDK standards (611 tokens) against Dil Derneği standards (419 tokens) with homographs removed. | Precision, Recall & Top-1 Suggestion Rank |
-| `corpus` | **Corpus Coverage & Speed** | Evaluates vocabulary coverage, throughput, and footprint on `magazine_corpus.txt` (1,765,168 tokens). | Token Coverage (%) & Duration (s) |
+| `proper_nouns` / `ner` | **Proper Nouns & Apostrophe Inflection** | Evaluates proper names, cities, countries, acronyms, apostrophe inflections, consonant voicing orthography, and TDK unhyphenated plural/derivational rules (`Türkler`, `İstanbullu`, `Türkçe`) across 2,684 test tokens. | Precision, Recall, F1, Top-1 / Top-3 Accuracy |
+| `abbreviations` / `trseg` | **Abbreviations & Boundaries (trseg-41)** | Tests dotted abbreviations (`vb.`, `Dr.`, `Prof.`), acronym punctuation (`TBMM` vs `T.B.M.M.`), suffix rules (`yy.da` vs `yy.'da`), and sentence boundary casing across 408 tokens. | Precision, Recall, F1, Top-1 / Top-3 Accuracy |
+| `corpus` | **Multi-Domain Corpus Coverage & Speed** | Evaluates vocabulary coverage, throughput, and footprint across Magazine (1.76M tokens), News (`trnews`: 180k tokens), and Wikipedia (`trwiki`: 182k tokens) corpora with aggregate domain scoring. | Token Coverage (%), Unique Voc (%), Duration (s) |
 
 ---
 

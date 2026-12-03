@@ -2,6 +2,7 @@
 """Unit tests for benchmark.cli."""
 import pytest
 from benchmark.cli import build_parser, resolve_dictionaries
+from benchmark.win_spell import WINSPELL_DISPLAY_NAME, is_winspell_supported
 
 
 def test_build_parser_defaults():
@@ -42,3 +43,24 @@ def test_resolve_dictionaries_competitors():
 def test_resolve_dictionaries_unknown_raises():
     with pytest.raises(ValueError):
         resolve_dictionaries("non_existent_dict_name_12345", interactive=False)
+
+
+def test_resolve_dictionaries_comma_separated():
+    dicts = resolve_dictionaries("turkspell,tdd-ai", interactive=False)
+    assert any("Turkspell" in k for k in dicts)
+    assert "tdd-ai" in dicts
+
+
+def test_resolve_dictionaries_comma_empty_raises():
+    with pytest.raises(ValueError):
+        resolve_dictionaries(" , ", interactive=False)
+
+
+@pytest.mark.skipif(
+    not is_winspell_supported("tr-TR"),
+    reason="Windows tr-TR spell checker unavailable",
+)
+def test_resolve_dictionaries_winspell():
+    dicts = resolve_dictionaries("turkspell,winspell", interactive=False)
+    assert any("Turkspell" in k for k in dicts)
+    assert dicts.get(WINSPELL_DISPLAY_NAME) == "winspell://tr-TR"
