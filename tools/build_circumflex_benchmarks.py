@@ -32,14 +32,14 @@ def build_circumflex_benchmarks():
     tdk_words = set()
     with open(tdk_path, encoding="utf-8") as f:
         for line in f:
-            w = norm(tlc(line.strip().split('/')[0]))
+            w = norm(line.strip().split('/')[0])
             if w and " " not in w:
                 tdk_words.add(w)
                 
     dd_words = set()
     with open(dd_path, encoding="utf-8") as f:
         for line in f:
-            w = norm(tlc(line.strip().split('/')[0]))
+            w = norm(line.strip().split('/')[0])
             if w and " " not in w:
                 dd_words.add(w)
                 
@@ -52,12 +52,12 @@ def build_circumflex_benchmarks():
                 
     # 2. Identify word groups (strictly excluding homographs where unhatted form is a valid word)
     EXCLUDED_CIRCUMFLEX = {"adedî", "ahdî", "amelî"}
-    tdk_a_words = sorted([w for w in tdk_words if "â" in w and dehat(w) not in tdk_words])
-    tdk_i_words = sorted([w for w in tdk_words if "î" in w and dehat(w) not in tdk_words and w not in EXCLUDED_CIRCUMFLEX])
-    tdk_u_words = sorted([w for w in tdk_words if "û" in w and dehat(w) not in tdk_words])
+    tdk_a_words = sorted([w for w in tdk_words if ("â" in w or "Â" in w) and dehat(w) not in tdk_words])
+    tdk_i_words = sorted([w for w in tdk_words if ("î" in w or "Î" in w) and dehat(w) not in tdk_words and w not in EXCLUDED_CIRCUMFLEX])
+    tdk_u_words = sorted([w for w in tdk_words if ("û" in w or "Û" in w) and dehat(w) not in tdk_words])
     
-    dd_a_words = sorted([w for w in dd_words if "â" in w and dehat(w) not in dd_words])
-    dd_u_words = sorted([w for w in dd_words if "û" in w and dehat(w) not in dd_words])
+    dd_a_words = sorted([w for w in dd_words if ("â" in w or "Â" in w) and dehat(w) not in dd_words])
+    dd_u_words = sorted([w for w in dd_words if ("û" in w or "Û" in w) and dehat(w) not in dd_words])
     
     print(f"TDK words with â: {len(tdk_a_words)}, î: {len(tdk_i_words)}, û: {len(tdk_u_words)} (Homographs excluded)")
     print(f"DD words with â: {len(dd_a_words)}, û: {len(dd_u_words)} (Homographs excluded)")

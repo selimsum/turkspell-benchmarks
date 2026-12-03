@@ -301,3 +301,25 @@ def test_proper_nouns_dataset_harmony_and_orthography():
         assert suffix in valid_suffixes, f"Invalid inflection {row['input']!r} (expected one of {sorted(valid_suffixes)})"
 
 
+def test_inflections_and_curated_fixes():
+    from benchmark.inflections import inflect_noun
+
+    nakil_forms = dict((form, desc) for form, desc in inflect_noun("nakil"))
+    assert "naklimiz" in nakil_forms
+    assert "nakilimiz" not in nakil_forms
+
+    tuval_forms = dict((form, desc) for form, desc in inflect_noun("tuval"))
+    assert "tuvalimiz" in tuval_forms
+    assert "tuvalımız" not in tuval_forms
+
+    circ_tdk = load_csv_pairs(DATASETS["circumflex_tdk"])
+    circ_tdk_clean = {r["input"] for r in circ_tdk if r["input"] == r["gold"]}
+    assert not ({"kâbe", "lâçin", "milâs", "hakkârili", "hakkârililik", "kâzımkarabekir", "celâlilik", "habeşî", "mağribî", "muhammedî"} & circ_tdk_clean)
+    assert any(w[0].isupper() for w in circ_tdk_clean)
+
+    gold_dd = load_csv_pairs(DATASETS["gold_v4_tdk_dd"])
+    assert not any(r["input"] == "yarence" and r["gold"] == "yarence" for r in gold_dd)
+    assert any(r["input"] == "yarence" and r["gold"] == "yârence" for r in gold_dd)
+
+
+

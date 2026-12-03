@@ -22,14 +22,14 @@ PALATAL_L_WORDS = {
     "festival", "moral", "kemal", "meal", "sinyal", "lokal", "total", "spiral", "global",
     "radikal", "sosyal", "legal", "illegal", "orijinal", "kimyasal", "meşgul", "mesul",
     "mamul", "harf", "tropikal", "resmî", "ziraî", "askerî", "ticarî", "siyasî",
-    "ikmal", "mineral", "jeotermal", "helal", "cemal", "işgal", "emsal"
+    "ikmal", "mineral", "jeotermal", "helal", "cemal", "işgal", "emsal", "tuval"
 }
 
 SYNCOPE_WORDS = {
     "akıl": "akl", "boyun": "boyn", "burun": "burn", "karın": "karn", "alın": "aln",
     "ağız": "ağz", "göğüs": "göğs", "omuz": "omz", "geniz": "genz", "ömür": "ömr",
     "emir": "emr", "devir": "devr", "şehir": "şehr", "nehir": "nehr", "fikir": "fikr",
-    "zehir": "zehr", "vakit": "vakt", "nakit": "nakt", "şekil": "şekl", "cisim": "cism",
+    "zehir": "zehr", "vakit": "vakt", "nakit": "nakt", "nakil": "nakl", "şekil": "şekl", "cisim": "cism",
     "resim": "resm", "hüküm": "hükm", "zulüm": "zulm", "kısım": "kısm", "keyif": "keyf",
     "zihin": "zihn", "metin": "metn", "sabır": "sabr", "şükür": "şükr", "asıl": "asl",
     "nesil": "nesl", "isim": "ism", "kayıp": "kayb", "kutup": "kutb", "ufuk": "ufk"

@@ -1033,7 +1033,11 @@ def main():
     # 1b. Dil Derneği Clean Variants (1,000 words accepted by DD that differ from strict TDK)
     dd_only = sorted(
         w for w in (dd_words - tdk_words)
-        if is_valid_turkish_word(w) and w not in upper_only_authority and w not in PURE_PROPER_NOUNS
+        if is_valid_turkish_word(w)
+        and len(w) >= 3
+        and w not in upper_only_authority
+        and w not in PURE_PROPER_NOUNS
+        and w not in {"nerde", "burda"}
     )
     rng_dd = random.Random(SEED_V3)
     rng_dd.shuffle(dd_only)

@@ -53,8 +53,8 @@ turkspell-benchmarks/
 │   │   ├── gold_v4_tdk_dd.csv         # Modern TDK + DD dual-standard benchmark (2,159 rows)
 │   │   ├── mukayese_v1_clean.csv      # Curated Mukayese V1 (9,419 rows)
 │   │   ├── mukayese_v2_clean.csv      # Curated Mukayese V2 (7,655 rows)
-│   │   ├── circumflex_tdk.csv         # Circumflex benchmark - TDK Standard (611 rows)
-│   │   ├── circumflex_dd.csv          # Circumflex benchmark - DD Standard (419 rows)
+│   │   ├── circumflex_tdk.csv         # Circumflex benchmark - TDK Standard (760 rows)
+│   │   ├── circumflex_dd.csv          # Circumflex benchmark - DD Standard (446 rows)
 │   │   ├── proper_nouns_apostrophe.csv # Proper nouns & apostrophe inflection benchmark (2,684 rows)
 │   │   ├── abbreviations_segmentation.csv # Abbreviations & sentence boundaries (408 rows)
 │   │   └── turkspell_curated_deep_affix.csv # Deep agglutination stress test (2,039 rows)
@@ -130,7 +130,7 @@ python run.py --suite v2 --dict turkspell_all
 | `deep_affix` | **Deep Affixation Stress Test** | Evaluates long, heavily agglutinated Turkish wordforms (2,039 tokens: 402 clean controls + 1,637 deep-affix typos). | Detection F1 & Top-1 / Top-5 Accuracy |
 | `gold` | **Official Turkspell Gold V4** | Evaluates TDK-only (2,091 tokens) and dual-standard TDK + Dil Derneği (2,159 tokens) accuracy on synthetic and derived vocabulary. | Detection F1, Top-1 / Top-3 Accuracy |
 | `mukayese` | **Mukayese Clean (Academic)** | Sanitized versions of academic test sets V1 (9,419 tokens) and V2 (7,655 tokens), purged of non-Turkish words and conflicting annotations. | Precision, Recall, F1, Top-1 Accuracy |
-| `circumflex` | **Circumflex (Şapka)** | Tests handling of `â`, `î`, `û` comparing strict TDK standards (611 tokens) against Dil Derneği standards (419 tokens) with homographs removed. | Precision, Recall & Top-1 Suggestion Rank |
+| `circumflex` | **Circumflex (Şapka)** | Tests handling of `â`, `î`, `û` comparing strict TDK standards (760 tokens) against Dil Derneği standards (446 tokens) with homographs removed. | Precision, Recall & Top-1 Suggestion Rank |
 | `proper_nouns` / `ner` | **Proper Nouns & Apostrophe Inflection** | Evaluates proper names, cities, countries, acronyms, apostrophe inflections, consonant voicing orthography, and TDK unhyphenated plural/derivational rules (`Türkler`, `İstanbullu`, `Türkçe`) across 2,684 test tokens. | Precision, Recall, F1, Top-1 / Top-3 Accuracy |
 | `abbreviations` / `trseg` | **Abbreviations & Boundaries (trseg-41)** | Tests dotted abbreviations (`vb.`, `Dr.`, `Prof.`), acronym punctuation (`TBMM` vs `T.B.M.M.`), suffix rules (`yy.da` vs `yy.'da`), and sentence boundary casing across 408 tokens. | Precision, Recall, F1, Top-1 / Top-3 Accuracy |
 | `corpus` | **Multi-Domain Corpus Coverage & Speed** | Evaluates vocabulary coverage, throughput, and footprint across Magazine (1.76M tokens), News (`trnews`: 180k tokens), and Wikipedia (`trwiki`: 182k tokens) corpora with aggregate domain scoring. | Token Coverage (%), Unique Voc (%), Duration (s) |

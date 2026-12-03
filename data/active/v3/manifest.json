@@ -29,10 +29,10 @@
     "proper_apostrophe": 2684
   },
   "sha256": {
-    "bench_v3_clean.csv": "86acf954bb4178d337066c4348b808106ea1938a5f60d658b15bd07d0d372301",
+    "bench_v3_clean.csv": "eb770efe66f1552a02f519eb57e8e94049e653bb5073f47baa4ea693372fb28e",
     "bench_v3_misspelled_tdk.csv": "d14bd2f07891a00f46f9c27743f2ceee03dc1110d93e8aee6ab6d4912686743d",
     "bench_v3_misspelled_dd.csv": "528ab80cb336314524d6ef23bf036d10461e83884bd77ebdf3dd149869e00b88",
-    "bench_v3_clean_dd_variants.csv": "94f7d8532d39d3744fbccfc74141882e5f30dbadd4ff16574f5817b39387f46b",
+    "bench_v3_clean_dd_variants.csv": "f6e3330474219186326bcf645a897120bb8513c0caa5ae8e7bf02060793bfd5c",
     "bench_v3_overgeneration.csv": "28d11e1eb64746f344fd277c1cb74aa6a99b6444515159c979bbab14adc3e281"
   }
 }

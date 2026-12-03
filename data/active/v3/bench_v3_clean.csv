@@ -29724,7 +29724,7 @@ v3_clean_29722,nakibüleşraf,nakibüleşraf,clean_control,tier3_longtail,stem,t
 v3_clean_29723,nakil,nakil,clean_control,tier1_high,stem,magazine_corpus_authority,freq:13
 v3_clean_29724,nakilde,nakilde,clean_control,tier2_mid,inflected_locative,morphology_generator,stem:nakil
 v3_clean_29725,nakilden,nakilden,clean_control,tier2_mid,inflected_ablative,morphology_generator,stem:nakil
-v3_clean_29726,nakilimiz,nakilimiz,clean_control,tier2_mid,inflected_possessive_1pl,morphology_generator,stem:nakil
+v3_clean_29726,naklimiz,naklimiz,clean_control,tier2_mid,inflected_possessive_1pl,morphology_generator,stem:nakil
 v3_clean_29727,nakiller,nakiller,clean_control,tier2_mid,inflected_plural,morphology_generator,stem:nakil
 v3_clean_29728,nakillerde,nakillerde,clean_control,tier2_mid,inflected_plural+locative,morphology_generator,stem:nakil
 v3_clean_29729,nakillerden,nakillerden,clean_control,tier2_mid,inflected_plural+ablative,morphology_generator,stem:nakil
@@ -41301,7 +41301,7 @@ v3_clean_41299,tutuşumuz,tutuşumuz,clean_control,tier2_mid,inflected_possessiv
 v3_clean_41300,tutuşuvermek,tutuşuvermek,clean_control,tier3_longtail,stem,tdk_dd_authority_headword,headword
 v3_clean_41301,tuval,tuval,clean_control,tier1_high,stem,magazine_corpus_authority,freq:6
 v3_clean_41302,tuvalet,tuvalet,clean_control,tier1_high,stem,magazine_corpus_authority,freq:25
-v3_clean_41303,tuvalımız,tuvalımız,clean_control,tier2_mid,inflected_possessive_1pl,morphology_generator,stem:tuval
+v3_clean_41303,tuvalimiz,tuvalimiz,clean_control,tier2_mid,inflected_possessive_1pl,morphology_generator,stem:tuval
 v3_clean_41304,tuyuğ,tuyuğ,clean_control,tier3_longtail,stem,tdk_dd_authority_headword,headword
 v3_clean_41305,tuz,tuz,clean_control,tier1_high,stem,magazine_corpus_authority,freq:128
 v3_clean_41306,tuzak,tuzak,clean_control,tier1_high,stem,magazine_corpus_authority,freq:10
