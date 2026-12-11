@@ -354,6 +354,13 @@ python -m pytest -v
 
 ---
 
+## Attribution & Third-Party Dataset Notices
+
+- **Mukayese (`mukayese_v1_*` & `mukayese_v2_*`):** Derived from the `TRSPELL-10` spell-checking benchmark in [alisafaya/mukayese](https://github.com/alisafaya/mukayese), released under the **MIT License** (`Copyright (c) 2021 Mukayese NLP Group`). If you use the Mukayese benchmark suites in academic work, please cite:
+  > Ali Safaya, Emirhan Kurtuluş, Arda Goktogan, and Deniz Yuret. 2022. *Mukayese: Turkish NLP Strikes Back*. In Findings of the Association for Computational Linguistics: ACL 2022, pages 846–863, Dublin, Ireland. Association for Computational Linguistics. ([ACL Anthology](https://aclanthology.org/2022.findings-acl.69) / [DOI: 10.18653/v1/2022.findings-acl.69](https://doi.org/10.18653/v1/2022.findings-acl.69))
+
+---
+
 ## License
 
-Code and benchmark datasets created for this repository are released under the [MIT License](LICENSE) (Copyright (c) 2026 Selim Şumlu). `data/corpora/wiki_corpus.txt` is separately licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with attribution to Turkish Wikipedia contributors.
+Code and benchmark datasets created for this repository are released under the [MIT License](LICENSE) (Copyright (c) 2026 Selim Şumlu). The bundled Mukayese datasets (`data/active/mukayese_*.csv`) remain under the MIT License (Copyright (c) 2021 Mukayese NLP Group). `data/corpora/wiki_corpus.txt` is separately licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with attribution to Turkish Wikipedia contributors.
