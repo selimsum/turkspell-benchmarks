@@ -275,7 +275,7 @@ def _get_external_competitor_dictionaries() -> dict:
     # Well-known mapping for cleaner display names
     display_names = {
         "harunzafer": "harunzafer",
-        "selimsum": "selimsum/hunspell-tr-moz",
+        "selimsum": "hunspell-tr-moz",
         "tdd-ai": "tdd-ai",
         "vdemir": "vdemir",
     }

@@ -168,7 +168,7 @@ def test_save_text_report_only_reports_turkspell_failures():
                         "correction_drops": [],
                     },
                 },
-                "selimsum/hunspell-tr-moz": {
+                "hunspell-tr-moz": {
                     "metrics": {
                         "precision": 92.0,
                         "recall": 88.0,
@@ -199,7 +199,7 @@ def test_save_text_report_only_reports_turkspell_failures():
         # Part 1 comparison table must contain all dictionaries
         assert "Turkspell v0.6 Gold (TDK)" in content
         assert "harunzafer" in content
-        assert "selimsum/hunspell-tr-moz" in content
+        assert "hunspell-tr-moz" in content
 
         # Part 2 breakdown must ONLY contain Turkspell's drops
         assert "turkspell_fp_word" in content
@@ -209,7 +209,7 @@ def test_save_text_report_only_reports_turkspell_failures():
         assert "moz_fp_word" not in content
         assert "moz_fn_inp" not in content
         assert "DICTIONARY: harunzafer" not in content
-        assert "DICTIONARY: selimsum/hunspell-tr-moz" not in content
+        assert "DICTIONARY: hunspell-tr-moz" not in content
         assert "DICTIONARY: Turkspell v0.6 Gold (TDK)" in content
 
 

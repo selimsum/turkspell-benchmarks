@@ -30,7 +30,7 @@ DICTIONARIES: Dict[str, dict] = {
         },
     },
     "selimsum": {
-        "display_name": "selimsum/hunspell-tr-moz",
+        "display_name": "hunspell-tr-moz",
         "repo": "https://github.com/selimsum/hunspell-tr-moz",
         "license": "MPL-2.0",
         "notes": "Mozilla-derived Turkish Hunspell dictionary",
