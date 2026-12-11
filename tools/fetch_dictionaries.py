@@ -110,7 +110,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "targets",
         nargs="*",
-        choices=list(DICTIONARIES.keys()),
         metavar="DICT",
         help=f"Dictionary keys to download ({', '.join(DICTIONARIES.keys())}). Defaults to all.",
     )
@@ -139,6 +138,12 @@ def main(argv: List[str] = None) -> int:
         return 0
 
     targets = args.targets or list(DICTIONARIES.keys())
+    invalid = [t for t in targets if t not in DICTIONARIES]
+    if invalid:
+        parser.error(
+            f"invalid choice: {', '.join(repr(x) for x in invalid)} "
+            f"(choose from {', '.join(repr(k) for k in DICTIONARIES)})"
+        )
     try:
         for key in targets:
             fetch_dictionary(key, force=args.force)

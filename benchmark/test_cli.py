@@ -142,10 +142,20 @@ def test_fetch_dictionaries_registry_and_parser():
         for url in spec["files"].values():
             assert url.startswith("https://")
 
-    args = fetch_dictionaries.build_parser().parse_args([])
+    parser = fetch_dictionaries.build_parser()
+    args = parser.parse_args([])
     assert args.targets == []
     assert args.list is False
     assert args.force is False
+
+    args_list = parser.parse_args(["--list"])
+    assert args_list.list is True
+
+    args_one = parser.parse_args(["tdd-ai"])
+    assert args_one.targets == ["tdd-ai"]
+
+    with pytest.raises(SystemExit):
+        fetch_dictionaries.main(["nonexistent_dict_key"])
 
 
 @pytest.mark.skipif(
