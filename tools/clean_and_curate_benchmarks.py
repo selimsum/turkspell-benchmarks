@@ -3,11 +3,16 @@ import hashlib
 import json
 import os
 import re
+import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
 
-BASE_DIR = Path(__file__).parent.parent
+BASE_DIR = Path(__file__).parent.parent.resolve()
+sys.path.insert(0, str(BASE_DIR))
+
+from benchmark.config import get_turkspell_repo
+
 DATA_DIR = BASE_DIR / "data" / "active"
 
 def tlc(s):
@@ -29,28 +34,37 @@ def sha256_file(filepath):
             h.update(chunk)
     return h.hexdigest()
 
-# Load reference dictionaries from authoritative raw_data
-RAW_DATA_DIR = Path(r"c:\gemini\turkspell\raw_data")
-tdk_words = set()
-with open(RAW_DATA_DIR / "tdk_words.txt", encoding="utf-8") as f:
-    for line in f:
-        w = norm(tlc(line.strip().split("/")[0]))
-        if w: tdk_words.add(w)
+def load_reference_lexicons():
+    """Load optional reference dictionaries from TURKSPELL_REPO raw_data."""
+    raw_data_dir = get_turkspell_repo() / "raw_data"
+    tdk_words = set()
+    tdk_path = raw_data_dir / "tdk_words.txt"
+    if tdk_path.exists():
+        with open(tdk_path, encoding="utf-8") as f:
+            for line in f:
+                w = norm(tlc(line.strip().split("/")[0]))
+                if w:
+                    tdk_words.add(w)
 
-dd_words = set()
-with open(RAW_DATA_DIR / "dil_dernegi_words.txt", encoding="utf-8") as f:
-    for line in f:
-        w = norm(tlc(line.strip().split("/")[0]))
-        if w: dd_words.add(w)
+    dd_words = set()
+    dd_path = raw_data_dir / "dil_dernegi_words.txt"
+    if dd_path.exists():
+        with open(dd_path, encoding="utf-8") as f:
+            for line in f:
+                w = norm(tlc(line.strip().split("/")[0]))
+                if w:
+                    dd_words.add(w)
 
-zemberek_words = set()
-if (DATA_DIR / "zemberek_only_words.txt").exists():
-    with open(DATA_DIR / "zemberek_only_words.txt", encoding="utf-8") as f:
-        for line in f:
-            w = norm(tlc(line.strip().split("/")[0]))
-            if w: zemberek_words.add(w)
+    zemberek_words = set()
+    zemb_path = DATA_DIR / "zemberek_only_words.txt"
+    if zemb_path.exists():
+        with open(zemb_path, encoding="utf-8") as f:
+            for line in f:
+                w = norm(tlc(line.strip().split("/")[0]))
+                if w:
+                    zemberek_words.add(w)
 
-all_reference = tdk_words | dd_words | zemberek_words
+    return tdk_words | dd_words | zemberek_words
 
 # Words that should NOT be in clean sets (errors, slang, invalid compounds, truncated roots)
 INVALID_CLEAN_WORDS = {
@@ -276,6 +290,7 @@ def build_turkspell_benchmark_curated():
 
 
 if __name__ == "__main__":
+    load_reference_lexicons()
     clean_official_test_v1()
     clean_official_test_v2()
     build_turkspell_benchmark_curated()

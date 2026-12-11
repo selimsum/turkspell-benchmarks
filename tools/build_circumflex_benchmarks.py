@@ -2,10 +2,15 @@ import csv
 import json
 import os
 import random
+import sys
 import unicodedata
 from pathlib import Path
 
-BASE_DIR = Path(__file__).parent.parent
+BASE_DIR = Path(__file__).parent.parent.resolve()
+sys.path.insert(0, str(BASE_DIR))
+
+from benchmark.config import get_turkspell_repo
+
 DATA_DIR = BASE_DIR / "data" / "active"
 FILES_DIR = BASE_DIR / "data" / "references"
 
@@ -24,10 +29,17 @@ def build_circumflex_benchmarks():
     print("Building Circumflex Benchmarks (TDK vs Dil Derneği)...")
     
     # 1. Load reference sets from authoritative raw_data
-    RAW_DATA_DIR = Path(r"c:\gemini\turkspell\raw_data")
+    RAW_DATA_DIR = get_turkspell_repo() / "raw_data"
     tdk_path = RAW_DATA_DIR / "tdk_words.txt"
     dd_path = RAW_DATA_DIR / "dil_dernegi_words.txt"
     json_path = FILES_DIR / "tdk_circumflex.json"
+
+    for req_path in (tdk_path, dd_path):
+        if not req_path.exists():
+            raise FileNotFoundError(
+                f"Authority wordlist not found: {req_path}. "
+                "Set TURKSPELL_REPO to a local turkspell checkout containing raw_data/."
+            )
     
     tdk_words = set()
     with open(tdk_path, encoding="utf-8") as f:

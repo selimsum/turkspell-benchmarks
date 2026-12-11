@@ -1,10 +1,17 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
 
-# Competitor dictionary downloads (large, re-downloadable)
-external_dictionaries/
+# OS / Editor
+.DS_Store
+Thumbs.db
 
 # Local results and drops reports (regenerable)
 results/*.json
@@ -13,9 +20,7 @@ results/latest_report.txt
 results/drops/*.txt
 !results/drops/.gitkeep
 
-# Temporary benchmarks text outputs
-# Temporary scratch dictionary binaries
+# Temporary scratch files
 scratch/*.aff
 scratch/*.dic
 temp_*.txt
-

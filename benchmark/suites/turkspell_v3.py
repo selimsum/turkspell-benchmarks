@@ -17,6 +17,7 @@ Next-generation high-fidelity Turkish benchmark (100,000 tokens):
   - Dual institutional standard support: TDK Standard vs Dil Derneği Standard
 """
 import csv
+import time
 from typing import Dict, List, Optional
 
 from benchmark.config import DATASETS
@@ -106,29 +107,33 @@ class TurkspellBenchmarkV3Suite:
                 if is_overgen:
                     # Negatively test pseudo-words (speller MUST flag them as unrecognized)
                     pseudo_words = [r["input"].strip() for r in rows if r.get("input")]
+                    t0 = time.time()
                     unrec = run_hunspell_l(pseudo_words, dict_base)
+                    t_det = time.time() - t0
                     rejected_count = len(unrec)  # correctly flagged as typos
                     total = len(pseudo_words)
                     sec_metrics = compute_overgeneration_security(total, rejected_count)
                     results[subset_name][dict_name] = {
-                        "precision": sec_metrics["security_rate"],
-                        "recall": sec_metrics["security_rate"],
-                        "f1": sec_metrics["security_rate"],
-                        "top1": 0.0,
-                        "top3": 0.0,
-                        "top5": 0.0,
-                        "mrr": 0.0,
-                        "ks": 0.0,
-                        "time_det": 0.0,
-                        "time_sug": 0.0,
-                        "time_total": 0.0,
-                        "clean_count": 0,
-                        "misspelled_count": total,
-                        "false_positives": [],
-                        "false_negatives": [w for w in pseudo_words if w not in unrec],
-                        "correction_drops": [],
-                        "slice_metrics": {},
-                        "overgeneration_security": sec_metrics,
+                        "metrics": {
+                            "precision": sec_metrics["security_rate"],
+                            "recall": sec_metrics["security_rate"],
+                            "f1": sec_metrics["security_rate"],
+                            "top1": 0.0,
+                            "top3": 0.0,
+                            "top5": 0.0,
+                            "mrr": 0.0,
+                            "ks": 0.0,
+                            "t_detection": t_det,
+                            "t_suggestion": 0.0,
+                            "total_clean": 0,
+                            "total_misspelled": total,
+                            "overgeneration_security": sec_metrics,
+                        },
+                        "drops": {
+                            "false_positives": [],
+                            "false_negatives": [(w, "<pseudo-word>") for w in pseudo_words if w not in unrec],
+                            "correction_drops": [],
+                        },
                     }
                 else:
                     res = evaluate_spellchecker(

@@ -20,7 +20,10 @@ from typing import Dict, List, Set, Tuple
 
 BASE_DIR = Path(__file__).parent.parent.resolve()
 sys.path.insert(0, str(BASE_DIR))
-RAW_DIR = BASE_DIR.parent / "turkspell" / "raw_data"
+
+from benchmark.config import get_turkspell_repo
+
+RAW_DIR = get_turkspell_repo() / "raw_data"
 
 def tlc(s: str) -> str:
     """Turkish-aware lowercasing."""

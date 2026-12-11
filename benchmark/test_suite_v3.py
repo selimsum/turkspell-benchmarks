@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import json
+from unittest.mock import patch
 import pytest
 from pathlib import Path
 
@@ -133,3 +134,27 @@ def test_v3_single_word_token_contract():
                 assert not any(c.isspace() for c in gold), (
                     f"Whitespace found in 'gold' at {fpath.name}:{idx}: '{gold}'"
                 )
+
+
+def test_v3_overgeneration_run_returns_standard_structure():
+    """Verify V3 overgeneration traps return standard metrics/drops structure."""
+    suite = TurkspellBenchmarkV3Suite()
+    with patch("benchmark.suites.turkspell_v3.run_hunspell_l", return_value={"pseudo1", "pseudo2"}):
+        with patch.object(
+            suite,
+            "get_subsets",
+            return_value={
+                "Turkspell Benchmark v3 (Affix Overgeneration Traps)": [
+                    {"input": "pseudo1", "gold": "", "slice": "overgeneration_trap"},
+                    {"input": "pseudo2", "gold": "", "slice": "overgeneration_trap"},
+                    {"input": "leaked3", "gold": "", "slice": "overgeneration_trap"},
+                ]
+            },
+        ):
+            res = suite.run({"TestDict": "dummy_base"}, limit=3)
+
+    entry = res["Turkspell Benchmark v3 (Affix Overgeneration Traps)"]["TestDict"]
+    assert "metrics" in entry and "drops" in entry
+    assert entry["metrics"]["total_misspelled"] == 3
+    assert entry["metrics"]["precision"] == pytest.approx(66.6666, rel=1e-3)
+    assert entry["drops"]["false_negatives"] == [("leaked3", "<pseudo-word>")]

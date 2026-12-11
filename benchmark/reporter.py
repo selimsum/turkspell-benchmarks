@@ -23,10 +23,15 @@ def sanitize_filename(name: str) -> str:
     return re.sub(r"[-\s]+", "_", s)
 
 
+def _is_corpus_suite(suite_name: str) -> bool:
+    low = suite_name.lower()
+    return "corpus" in low or "aggregate coverage" in low
+
+
 def format_results_table(results_by_dict: Dict[str, dict], suite_name: str) -> str:
     """Format evaluation results into an aligned terminal comparison table."""
     lines = []
-    is_corpus = "corpus" in suite_name.lower()
+    is_corpus = _is_corpus_suite(suite_name)
 
     if is_corpus:
         lines.append("\n" + "=" * 110)
@@ -94,7 +99,7 @@ def format_markdown_table(results_by_dict: Dict[str, dict], suite_name: str) -> 
     lines = []
     lines.append(f"### {suite_name}\n")
 
-    if "corpus" in suite_name.lower():
+    if _is_corpus_suite(suite_name):
         lines.append("| Dictionary | Token Coverage (%) | Unique Vocab (%) | F1 Score (%) | File Size (MB) | Time (s) |")
         lines.append("|---|---|---|---|---|---|")
 
@@ -126,6 +131,8 @@ def save_json_results(
     timestamp: Optional[str] = None,
 ) -> Path:
     """Save run metrics to JSON in results/."""
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
     if not timestamp:
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     safe_suite = sanitize_filename(suite_name)
@@ -228,6 +235,8 @@ def save_text_report(
     timestamp: Optional[str] = None,
 ) -> Path:
     """Save complete benchmark results including summary tables and failed words as a .txt report."""
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
     if not timestamp:
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     safe_suite = sanitize_filename(suite_name)
@@ -294,6 +303,8 @@ def write_drops_report(
     output_dir: Path = REPORTS_DIR,
 ) -> Path:
     """Write an organized, human-readable drop/failure report to results/drops/."""
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
     safe_dict = sanitize_filename(dict_name)
     safe_suite = sanitize_filename(suite_name)
     filepath = output_dir / f"{safe_dict}_{safe_suite}_drops.txt"

@@ -4,6 +4,7 @@ import tempfile
 from pathlib import Path
 from benchmark.reporter import (
     format_failed_words_section,
+    format_markdown_table,
     format_results_table,
     save_text_report,
     write_drops_report,
@@ -210,4 +211,27 @@ def test_save_text_report_only_reports_turkspell_failures():
         assert "DICTIONARY: harunzafer" not in content
         assert "DICTIONARY: selimsum/hunspell-tr-moz" not in content
         assert "DICTIONARY: Turkspell v0.6 Gold (TDK)" in content
+
+
+def test_format_corpus_aggregate_tables():
+    dummy_corpus = {
+        "tdd-ai": {
+            "metrics": {
+                "precision": 94.5,
+                "recall": 82.1,
+                "f1": 87.86,
+                "file_size_mb": 36.88,
+                "t_detection": 4.2,
+            }
+        }
+    }
+    subset_name = "Corpus Coverage (Overall Multi-Domain Aggregate)"
+    txt_table = format_results_table(dummy_corpus, subset_name)
+    md_table = format_markdown_table(dummy_corpus, subset_name)
+
+    assert "Token Cov (%)" in txt_table
+    assert "Size (MB)" in txt_table
+    assert "4.2" in txt_table
+    assert "Token Coverage (%)" in md_table
+    assert "36.88" in md_table
 

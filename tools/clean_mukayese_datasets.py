@@ -1,7 +1,8 @@
-import sys, os, csv, unicodedata, io
+import sys, os, csv, unicodedata
 from pathlib import Path
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+if sys.platform == "win32" and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 BASE = Path(__file__).parent.parent
 DATA_DIR = BASE / 'data' / 'active'
@@ -104,5 +105,6 @@ def clean_file(filename):
         writer.writeheader()
         writer.writerows(cleaned_rows)
 
-clean_file('mukayese_v1_clean.csv')
-clean_file('mukayese_v2_clean.csv')
+if __name__ == "__main__":
+    clean_file('mukayese_v1_clean.csv')
+    clean_file('mukayese_v2_clean.csv')

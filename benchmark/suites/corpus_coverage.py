@@ -105,6 +105,7 @@ class CorpusCoverageSuite:
         agg_rec_tokens = {d: 0 for d in dictionaries}
         agg_unique_words = Counter()
         agg_unrecognized_by_dict = {d: set() for d in dictionaries}
+        agg_duration = {d: 0.0 for d in dictionaries}
 
         for c_key in target_keys:
             display_title, _ = corpora[c_key]
@@ -124,6 +125,7 @@ class CorpusCoverageSuite:
                 t0 = time.time()
                 unrecognized = run_hunspell_l(unique_words, dict_base, timeout=180)
                 duration = time.time() - t0
+                agg_duration[dict_name] += duration
 
                 unrec_tokens = sum(word_counter[w] for w in unrecognized)
                 rec_tokens = total_tokens - unrec_tokens
@@ -167,7 +169,7 @@ class CorpusCoverageSuite:
 
         # If more than one corpus was evaluated, compute the overall aggregate summary
         if len(target_keys) > 1 and agg_total_tokens > 0:
-            agg_subset_name = "Overall Multi-Domain Aggregate Coverage"
+            agg_subset_name = "Corpus Coverage (Overall Multi-Domain Aggregate)"
             results[agg_subset_name] = {}
             total_unique_agg = len(agg_unique_words)
 
@@ -195,7 +197,7 @@ class CorpusCoverageSuite:
                         "top3": 0.0,
                         "top5": 0.0,
                         "mrr": 0.0,
-                        "t_detection": 0.0,
+                        "t_detection": agg_duration[dict_name],
                         "t_suggestion": 0.0,
                         "file_size_mb": file_size_mb,
                         "total_tokens": agg_total_tokens,

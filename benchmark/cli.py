@@ -1,15 +1,16 @@
 # -*- coding: utf-8 -*-
 """Command-Line Interface for Turkspell Benchmark Suite."""
 import argparse
-import io
 import os
 import sys
-from typing import Dict, List, Optional
+from pathlib import Path
+from typing import Dict, Optional
 
 from benchmark.config import (
     get_available_dictionaries,
     get_competitor_dictionaries,
     get_turkspell_dictionaries,
+    resolve_custom_dictionary,
 )
 from benchmark.reporter import (
     format_markdown_table,
@@ -18,7 +19,12 @@ from benchmark.reporter import (
     save_text_report,
     write_drops_report,
 )
-from benchmark.suites import SUITES, get_suite, list_suites
+from benchmark.suites import SUITES, get_suite
+from benchmark.win_spell import (
+    is_winspell_supported,
+    is_winspell_target,
+    parse_winspell_lang,
+)
 
 # Ensure UTF-8 stdout encoding on Windows
 if sys.platform == "win32":
@@ -26,29 +32,56 @@ if sys.platform == "win32":
         sys.stdout.reconfigure(encoding="utf-8")
 
 
+_TURKSPELL_MISSING_HINT = (
+    "Local Turkspell dictionary repository was not found.\n"
+    "To benchmark Turkspell, either:\n"
+    "  1. Clone it alongside this repo: git clone https://github.com/selimsum/turkspell.git ../turkspell\n"
+    "  2. Set TURKSPELL_REPO=/path/to/turkspell or pass --turkspell-repo /path/to/turkspell\n"
+    "Or run against bundled baselines / a custom dictionary:\n"
+    "  python run.py --suite v3 --dict competitors\n"
+    "  python run.py --suite v3 --dict /path/to/tr.dic"
+)
+
+
 def prompt_dict_selection() -> str:
     """Interactively ask the user which dictionaries to benchmark."""
+    has_turkspell = bool(get_turkspell_dictionaries())
+    default_choice = "1" if has_turkspell else "3"
+    ts_note = "" if has_turkspell else " (not found — set TURKSPELL_REPO)"
+
     print("\n" + "=" * 65)
     print("  DICTIONARY SELECTION")
     print("=" * 65)
-    print("  [1] Turkspell (Universal) (Default - fast single-dictionary run)")
-    print("  [2] All Turkspell Profiles (Gold TDK, Dil Derneği, Universal)")
-    print("  [3] Competitor Engines Only (harunzafer, selimsum, tdd-ai, vdemir, Windows Spell API)")
+    print(f"  [1] Turkspell (Universal){ts_note}")
+    print(f"  [2] All Turkspell Profiles (TDK, Dil Derneği, Universal){ts_note}")
+    print("  [3] Bundled Competitor Engines (harunzafer, selimsum, tdd-ai, vdemir, WinSpell)")
     print("  [4] Complete Comparison (All available dictionaries)")
+    print("  [5] Custom Hunspell dictionary path (.dic file or directory)")
     print("-" * 65)
     try:
-        choice = input("Enter choice [1-4] (default 1): ").strip()
+        choice = input(f"Enter choice [1-5] (default {default_choice}): ").strip()
     except (EOFError, KeyboardInterrupt):
-        choice = "1"
+        choice = default_choice
+
+    if not choice:
+        choice = default_choice
+
+    if choice == "5":
+        try:
+            custom_path = input("Enter path to .dic file or dictionary folder: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            custom_path = ""
+        if custom_path:
+            print(f"Selected custom dictionary path: {custom_path}\n")
+            return custom_path
 
     mapping = {
         "1": "turkspell",
         "2": "turkspell_all",
         "3": "competitors",
         "4": "all",
-        "": "turkspell",
     }
-    selected = mapping.get(choice, "turkspell")
+    selected = mapping.get(choice, "turkspell" if has_turkspell else "competitors")
     print(f"Selected dictionary mode: {selected}\n")
     return selected
 
@@ -58,7 +91,7 @@ def prompt_suite_selection() -> str:
     print("=" * 65)
     print("  BENCHMARK SUITE SELECTION")
     print("=" * 65)
-    print("  [1] Turkspell Benchmark v3 (TURK-FIDELITY: 35k tokens, 8 slices) [Recommended]")
+    print("  [1] Turkspell Benchmark v3 (TURK-FIDELITY: 100k tokens, 8 slices) [Recommended]")
     print("  [2] Turkspell Benchmark v2 (Legacy Flagship: 25k tokens, 7 slices)")
     print("  [3] Deep Affixation (Agglutinative Stress Test)")
     print("  [4] Mukayese Clean (Academic V1 & V2)")
@@ -68,9 +101,6 @@ def prompt_suite_selection() -> str:
     print("  [8] Multi-Domain Corpus Coverage & Speed (Magazine, News, Wiki)")
     print("  [9] Gold V4 (Official Synthetic Suite)")
     print("  [10] All Benchmark Suites")
-
-
-
     print("-" * 65)
     try:
         choice = input("Enter choice [1-10] (default 1): ").strip()
@@ -100,8 +130,13 @@ def resolve_dictionaries(dict_arg: Optional[str], interactive: bool = True) -> D
     if not dict_arg:
         if interactive and sys.stdin.isatty():
             dict_arg = prompt_dict_selection()
-        else:
+        elif get_turkspell_dictionaries():
             dict_arg = "turkspell"
+        else:
+            print(
+                "Note: Local TURKSPELL_REPO not found; falling back to bundled competitor baselines."
+            )
+            dict_arg = "competitors"
 
     if "," in dict_arg:
         parts = [p.strip() for p in dict_arg.split(",") if p.strip()]
@@ -118,13 +153,16 @@ def resolve_dictionaries(dict_arg: Optional[str], interactive: bool = True) -> D
     competitors = get_competitor_dictionaries()
 
     if mode in ("turkspell", "universal", "gold", "default"):
-        # Just Turkspell Default (Universal)
+        if not turkspell_all:
+            raise ValueError(_TURKSPELL_MISSING_HINT)
         for name, path in turkspell_all.items():
             if "Universal" in name:
                 return {name: path}
-        return dict(list(turkspell_all.items())[:1]) if turkspell_all else {}
+        return dict(list(turkspell_all.items())[:1])
 
     elif mode in ("turkspell_all", "profiles"):
+        if not turkspell_all:
+            raise ValueError(_TURKSPELL_MISSING_HINT)
         return turkspell_all
 
     elif mode in ("competitors", "ext", "external"):
@@ -134,6 +172,19 @@ def resolve_dictionaries(dict_arg: Optional[str], interactive: bool = True) -> D
         return available_all
 
     else:
+        if is_winspell_target(dict_arg):
+            lang = parse_winspell_lang(dict_arg)
+            if not is_winspell_supported(lang):
+                raise ValueError(
+                    f"Windows Spell Checking API is unavailable or does not support '{lang}' on this OS."
+                )
+            return {f"Windows Spell API ({lang})": f"winspell://{lang}"}
+
+        custom = resolve_custom_dictionary(dict_arg)
+        if custom is not None:
+            disp_name, dict_base = custom
+            return {disp_name: dict_base}
+
         # Match specific substring in available dictionary names
         matched = {
             k: v for k, v in available_all.items()
@@ -143,9 +194,9 @@ def resolve_dictionaries(dict_arg: Optional[str], interactive: bool = True) -> D
             return matched
         raise ValueError(
             f"No matching dictionary found for '{dict_arg}'. "
-            f"Available dictionaries: {list(available_all.keys())}"
+            f"Available dictionaries: {list(available_all.keys())} "
+            f"(or pass a path to a .dic file or dictionary folder)."
         )
-
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -153,11 +204,11 @@ def build_parser() -> argparse.ArgumentParser:
         description="Turkspell Benchmarks: Unified Turkish Spell Checking Benchmark Suite",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Examples:
-  python run.py                             # Interactive suite & dictionary prompts
-  python run.py --suite gold                # Run Gold V4 suite
-  python run.py --suite circumflex --limit 50  # Quick smoke test of circumflex suite
-  python run.py --suite all --dict all      # Run complete comparison leaderboard
-  python run.py --suite corpus              # Test vocabulary coverage on magazine corpus
+  python run.py                                        # Interactive suite & dictionary prompts
+  python run.py --suite v3 --dict competitors --limit 50  # Smoke test bundled baselines
+  python run.py --suite v3 --dict /path/to/tr.dic      # Benchmark a custom Hunspell dictionary
+  python run.py --suite all --dict all --non-interactive  # Run complete comparison leaderboard
+  python run.py --suite corpus --corpus magazine       # Test vocabulary coverage on magazine corpus
 """,
     )
 
@@ -167,14 +218,20 @@ def build_parser() -> argparse.ArgumentParser:
         type=str,
         default=None,
         choices=list(SUITES.keys()) + ["all"],
-        help="Benchmark suite to run (gold, mukayese, circumflex, corpus, v4, all)",
+        help="Benchmark suite to run (v3, v2, mukayese, circumflex, proper_nouns, abbreviations, gold, deep_affix, corpus, all)",
     )
     parser.add_argument(
         "--dict",
         "-d",
         type=str,
         default=None,
-        help="Dictionary to evaluate: 'turkspell', 'turkspell_all', 'competitors', 'all', 'winspell', substring, or comma-separated list (e.g. 'turkspell,winspell')",
+        help="Dictionary to evaluate: 'turkspell', 'turkspell_all', 'competitors', 'all', 'winspell', a .dic/folder path, substring, or comma-separated list",
+    )
+    parser.add_argument(
+        "--turkspell-repo",
+        type=str,
+        default=None,
+        help="Path to local turkspell dictionary repository (overrides TURKSPELL_REPO)",
     )
     parser.add_argument(
         "--limit",
@@ -226,6 +283,9 @@ def run_cli():
     parser = build_parser()
     args = parser.parse_args()
 
+    if args.turkspell_repo:
+        os.environ["TURKSPELL_REPO"] = str(Path(args.turkspell_repo).expanduser().resolve())
+
     interactive = not args.non_interactive
 
     # 1. Resolve Suite
@@ -234,17 +294,32 @@ def run_cli():
         if interactive and sys.stdin.isatty():
             suite_key = prompt_suite_selection()
         else:
-            suite_key = "v2"
+            suite_key = "v3"
 
     # 2. Resolve Dictionaries
-    selected_dicts = resolve_dictionaries(args.dict, interactive=interactive)
+    try:
+        selected_dicts = resolve_dictionaries(args.dict, interactive=interactive)
+    except (ValueError, RuntimeError, FileNotFoundError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        sys.exit(1)
+
     if not selected_dicts:
-        print("Error: No dictionaries found to evaluate.")
+        print("Error: No dictionaries found to evaluate.", file=sys.stderr)
         sys.exit(1)
 
     print(f"Dictionaries to evaluate: {list(selected_dicts.keys())}")
 
-    canonical_suites = ["v3", "v2", "mukayese", "circumflex", "proper_nouns", "abbreviations", "gold", "deep_affix", "corpus"]
+    canonical_suites = [
+        "v3",
+        "v2",
+        "mukayese",
+        "circumflex",
+        "proper_nouns",
+        "abbreviations",
+        "gold",
+        "deep_affix",
+        "corpus",
+    ]
     suites_to_run = canonical_suites if suite_key == "all" else [suite_key]
     all_suite_results = {}
 
@@ -259,14 +334,12 @@ def run_cli():
         }
         if s_key == "corpus" and getattr(args, "corpus", None) and args.corpus != "all":
             run_kwargs["selected_corpus"] = args.corpus
-        suite_results = suite.run(**run_kwargs)
 
-
-
-
-
-
-
+        try:
+            suite_results = suite.run(**run_kwargs)
+        except (ValueError, RuntimeError, FileNotFoundError) as exc:
+            print(f"Error while running suite '{s_key}': {exc}", file=sys.stderr)
+            sys.exit(1)
 
         all_suite_results.update(suite_results)
 
@@ -290,10 +363,10 @@ def run_cli():
                             drops_data=drops,
                             metrics=d_res.get("metrics"),
                         )
-                
 
     # Save timestamped results and reports
     from datetime import datetime
+
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     json_path = save_json_results(all_suite_results, suite_key, timestamp=timestamp)
     txt_path = save_text_report(all_suite_results, suite_key, timestamp=timestamp)

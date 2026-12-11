@@ -67,6 +67,14 @@ class TestRunnerParser(unittest.TestCase):
         resolved = _resolve_dict_base("path/to/my_dict")
         self.assertEqual(resolved, "path/to/my_dict")
 
+    @patch("benchmark.runner.find_hunspell_bin", return_value=None)
+    def test_missing_hunspell_raises_helpful_error(self, _mock_find):
+        with self.assertRaises(RuntimeError) as ctx:
+            run_hunspell_l(["kitap"], "dummy")
+        msg = str(ctx.exception)
+        self.assertIn("HUNSPELL_BIN", msg)
+        self.assertIn("apt-get install hunspell", msg)
+
 
 if __name__ == "__main__":
     unittest.main()

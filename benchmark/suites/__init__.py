@@ -1,15 +1,14 @@
 # -*- coding: utf-8 -*-
 """Benchmark Suites Registry."""
-from typing import Dict, List
+from typing import List
 
+from benchmark.suites.abbreviations import AbbreviationsSuite
 from benchmark.suites.circumflex import CircumflexSuite
 from benchmark.suites.corpus_coverage import CorpusCoverageSuite
 from benchmark.suites.deep_affix import DeepAffixSuite
 from benchmark.suites.gold_v4 import GoldV4Suite
 from benchmark.suites.mukayese import MukayeseSuite
 from benchmark.suites.proper_nouns import ProperNounsSuite
-from benchmark.suites.abbreviations import AbbreviationsSuite
-from benchmark.suites.turkspell_v1 import TurkspellBenchmarkV1Suite
 from benchmark.suites.turkspell_v2 import TurkspellBenchmarkV2Suite
 from benchmark.suites.turkspell_v3 import TurkspellBenchmarkV3Suite
 
@@ -18,12 +17,9 @@ SUITES = {
     "turkspell_v3": TurkspellBenchmarkV3Suite(),
     "fidelity": TurkspellBenchmarkV3Suite(),
     "flagship_v3": TurkspellBenchmarkV3Suite(),
+    "flagship": TurkspellBenchmarkV3Suite(),
     "v2": TurkspellBenchmarkV2Suite(),
     "turkspell_v2": TurkspellBenchmarkV2Suite(),
-    "flagship": TurkspellBenchmarkV2Suite(),
-    "v1": TurkspellBenchmarkV1Suite(),
-    "turkspell_v1": TurkspellBenchmarkV1Suite(),
-    "flagship_v1": TurkspellBenchmarkV1Suite(),
     "gold": GoldV4Suite(),
     "mukayese": MukayeseSuite(),
     "circumflex": CircumflexSuite(),

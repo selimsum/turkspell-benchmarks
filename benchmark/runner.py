@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from benchmark.config import find_hunspell_bin
 from benchmark.metrics import (
     compute_detection_metrics,
     compute_suggestion_metrics,
@@ -40,19 +41,36 @@ def _resolve_dict_base(dict_base: str) -> str:
     return str(p).replace("\\", "/")
 
 
+def _require_hunspell_bin() -> str:
+    """Return the Hunspell CLI binary path or raise a clear installation error."""
+    bin_path = find_hunspell_bin()
+    if not bin_path:
+        raise RuntimeError(
+            "Hunspell CLI binary ('hunspell') was not found on PATH.\n"
+            "Install Hunspell and retry (or set the HUNSPELL_BIN environment variable):\n"
+            "  - Linux (Debian/Ubuntu): sudo apt-get install hunspell\n"
+            "  - Linux (Fedora):        sudo dnf install hunspell\n"
+            "  - macOS:                 brew install hunspell\n"
+            "  - Windows:               winget install -e --id ezwinports.hunspell  (or Scoop/MSYS2)\n"
+            "On Windows 10/11, you can also run without Hunspell using: --dict winspell"
+        )
+    return bin_path
+
+
 def run_hunspell_l(words: List[str], dict_base: str, timeout: int = 120) -> Set[str]:
     """Run hunspell -l on words in a single streaming pass; return unrecognized words."""
     if not words:
         return set()
     if is_winspell_target(dict_base):
         return run_winspell_check(words, lang=parse_winspell_lang(dict_base))
-    
+
     # Standardize dictionary path for hunspell CLI
+    hunspell_bin = _require_hunspell_bin()
     dic_path = _resolve_dict_base(dict_base)
-    
+
     try:
         p = subprocess.run(
-            ["hunspell", "-d", dic_path, "-l"],
+            [hunspell_bin, "-d", dic_path, "-l"],
             input="\n".join(words) + "\n",
             capture_output=True,
             text=True,
@@ -114,12 +132,13 @@ def run_hunspell_a_chunk(words: List[str], dict_base: str, timeout: int = 180) -
         return {}
     if is_winspell_target(dict_base):
         return run_winspell_suggest(words, lang=parse_winspell_lang(dict_base), max_workers=1)
-    
+
+    hunspell_bin = _require_hunspell_bin()
     dic_path = _resolve_dict_base(dict_base)
-    
+
     try:
         p = subprocess.run(
-            ["hunspell", "-d", dic_path, "-a"],
+            [hunspell_bin, "-d", dic_path, "-a"],
             input="\n".join(words) + "\n",
             capture_output=True,
             text=True,
