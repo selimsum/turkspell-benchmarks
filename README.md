@@ -32,8 +32,14 @@ You can run directly with `python run.py` without installing anything. Optionall
 pip install -e ".[dev]"
 ```
 
-### 3. Benchmarking Turkspell (Optional)
-Four open-source competitor Hunspell baselines (`harunzafer`, `selimsum/hunspell-tr-moz`, `tdd-ai`, `vdemir`) are bundled under `external_dictionaries/`, so you can run benchmarks immediately on any PC without cloning any extra repositories.
+### 3. Target Dictionaries (Custom, Baselines, or Turkspell)
+You can benchmark any local Hunspell dictionary immediately by passing `--dict /path/to/tr.dic` (or on Windows 10/11, `--dict winspell`).
+
+Third-party competitor dictionary binaries are **not** bundled in git (see [Third-Party Dictionaries & Upstream Licenses](#third-party-dictionaries--upstream-licenses)). Download them on demand into the gitignored `external_dictionaries/` directory with [`tools/fetch_dictionaries.py`](tools/fetch_dictionaries.py):
+```bash
+# Download all third-party baselines (or pass e.g. `tdd-ai` for a single one)
+python tools/fetch_dictionaries.py
+```
 
 If you also want to benchmark **Turkspell** profiles (`Universal`, `TDK`, `DD`), clone the [selimsum/turkspell](https://github.com/selimsum/turkspell) repository alongside this folder (or point `TURKSPELL_REPO` / `--turkspell-repo` to it):
 ```bash
@@ -44,16 +50,17 @@ git clone https://github.com/selimsum/turkspell.git ../turkspell
 
 ## Quick Start
 
-### Run Immediately (Bundled Baselines or Custom Dictionary)
+### Run with Baselines or a Custom Dictionary
 ```bash
-# Fast 50-row smoke test on all bundled competitor baselines (works out-of-the-box)
-python run.py --suite v3 --dict competitors --limit 50 --non-interactive
-
 # Benchmark your own custom Hunspell dictionary (.dic file or directory)
 python run.py --suite v3 --dict /path/to/your/tr.dic
 
-# Benchmark a specific bundled baseline
-python run.py --suite v3 --dict tdd-ai --limit 100
+# Fetch competitor baselines and run a fast 50-row smoke test
+python tools/fetch_dictionaries.py tdd-ai
+python run.py --suite v3 --dict tdd-ai --limit 50 --non-interactive
+
+# Benchmark all downloaded competitor baselines
+python run.py --suite v3 --dict competitors --limit 50 --non-interactive
 ```
 
 ### Interactive Mode
@@ -74,7 +81,7 @@ python run.py --suite circumflex
 python run.py --suite mukayese
 python run.py --suite gold
 python run.py --suite deep_affix
-python run.py --suite corpus --corpus magazine
+python run.py --suite corpus --corpus wiki
 
 # Evaluate all three Turkspell profiles (Universal, TDK, DD)
 python run.py --suite v3 --dict turkspell_all --turkspell-repo /path/to/turkspell
@@ -93,7 +100,7 @@ Available CLI flags:
 - `--limit`, `-n`: Cap rows per subset for fast slice-balanced smoke tests
 - `--sample-size`: Misspelled words sampled for suggestion ranking (default: `1000`)
 - `--seed`: Random seed for suggestion sampling (default: `42`)
-- `--corpus`: Target corpus for `--suite corpus` (`magazine`, `news`, `wiki`, or `all`)
+- `--corpus`: Target corpus for `--suite corpus` (`wiki` [bundled], `news` [local], `magazine` [local], or `all`)
 - `--format`: Console output format (`table`, `markdown`, or `json`)
 - `--no-report`: Skip writing individual drop logs to `results/drops/`
 - `--non-interactive`: Never prompt on stdin
@@ -131,7 +138,7 @@ turkspell-benchmarks/
 │   │   ├── circumflex.py              # Circumflex (Şapka) TDK vs Dil Derneği standard
 │   │   ├── proper_nouns.py            # Proper Nouns & Apostrophe inflection (NER-based)
 │   │   ├── abbreviations.py           # Abbreviations & Sentence boundaries (trseg-41)
-│   │   └── corpus_coverage.py         # Multi-domain corpus coverage & speed (Magazine, News, Wiki)
+│   │   └── corpus_coverage.py         # Multi-domain corpus coverage & speed (Wikipedia + optional local corpora)
 │   └── test_*.py                      # Comprehensive unit & dataset contract test suite
 │
 ├── data/                              # Canonical benchmark datasets & corpora
@@ -160,14 +167,15 @@ turkspell-benchmarks/
 │   │   ├── proper_nouns_apostrophe.csv # Proper nouns & apostrophe inflection (2,684 rows)
 │   │   ├── abbreviations_segmentation.csv # Abbreviations & boundaries (408 rows)
 │   │   └── turkspell_curated_deep_affix.csv # Deep agglutination stress test (2,039 rows)
-│   ├── corpora/                       # Multi-domain raw text corpora
-│   │   ├── magazine_corpus.txt        # Magazine & essays corpus (1,765,168 tokens)
-│   │   ├── news_corpus.txt            # News & media corpus (173,567 tokens)
-│   │   └── wiki_corpus.txt            # Wikipedia & academic corpus (174,414 tokens)
+│   ├── corpora/                       # Domain text corpora (see Corpora Provenance below)
+│   │   ├── wiki_corpus.txt            # Bundled Turkish Wikipedia corpus (174,414 tokens, CC BY-SA 4.0)
+│   │   ├── news_corpus.txt            # Optional local news corpus (gitignored; excluded due to copyright)
+│   │   └── magazine_corpus.txt        # Optional local magazine corpus (gitignored; excluded due to copyright)
 │   └── references/
 │       └── tdk_circumflex.json        # Mandatory circumflex definitions
 │
-├── tools/                             # Dataset compilation & curation scripts
+├── tools/                             # Dataset compilation, fetch, & curation scripts
+│   ├── fetch_dictionaries.py          # On-demand fetcher for third-party baseline dictionaries
 │   ├── build_turkspell_v3.py          # Deterministic V3 compiler & zero-leakage gate
 │   ├── build_turkspell_v2.py          # Deterministic V2 compiler & collision gate
 │   ├── build_proper_nouns_dataset.py  # Proper nouns & apostrophe compiler
@@ -181,11 +189,8 @@ turkspell-benchmarks/
 ├── results/                           # Benchmark outputs (gitignored except .gitkeep)
 │   └── drops/                         # Granular linguistic failure logs (*_drops.txt)
 │
-└── external_dictionaries/             # Bundled baseline Hunspell dictionaries
-    ├── harunzafer/
-    ├── selimsum/                      # selimsum/hunspell-tr-moz
-    ├── tdd-ai/
-    └── vdemir/
+└── external_dictionaries/             # Downloaded baseline Hunspell dictionaries (gitignored; see README)
+    └── README.md
 ```
 
 ---
@@ -202,7 +207,7 @@ turkspell-benchmarks/
 | `mukayese` | **Mukayese (Original & Clean)** | Evaluates academic Mukayese V1 and V2 datasets both in original form (10,000 rows each) and curated clean form (V1: 9,419 rows; V2: 7,655 rows). | Precision, Recall, F1, Top-1/3/5, MRR |
 | `gold` | **Official Turkspell Gold V4** | Evaluates TDK-only (2,091 tokens) and dual-standard TDK + Dil Derneği (2,159 tokens) accuracy on synthetic and derived vocabulary. | Precision, Recall, F1, Top-1/3/5, MRR |
 | `deep_affix` | **Deep Affixation Stress Test** | Evaluates long, heavily agglutinated Turkish wordforms (2,039 tokens). | Precision, Recall, F1, Top-1/3/5, MRR |
-| `corpus` | **Multi-Domain Corpus Coverage & Speed** | Evaluates vocabulary coverage, throughput, and footprint across Magazine (1.76M tokens), News (`trnews`: 173k tokens), and Wikipedia (`trwiki`: 174k tokens) corpora with aggregate scoring. | Token Coverage (%), Unique Vocab (%), F1, Size (MB), Time (s) |
+| `corpus` | **Multi-Domain Corpus Coverage & Speed** | Evaluates vocabulary coverage, throughput, and footprint on the bundled Wikipedia corpus (`wiki_corpus.txt`, 174k tokens), plus optional local `news_corpus.txt` and `magazine_corpus.txt` corpora when present. | Token Coverage (%), Unique Vocab (%), F1, Size (MB), Time (s) |
 
 ---
 
@@ -280,6 +285,8 @@ All 8 evaluated engines (`Turkspell (Universal / TDK / DD)`, `harunzafer`, `seli
 
 ### 6. Multi-Domain Corpus Coverage (Magazine, News, Wikipedia) & Footprint
 
+> **Note:** Wikipedia coverage (`wiki_corpus.txt`) runs directly out of the box. The Magazine and News columns below reflect runs executed with those local corpora prior to public release (see [Corpora Provenance, Copyright & Licensing](#corpora-provenance-copyright--licensing)).
+
 | Dictionary | Magazine Token Cov (%) | News Token Cov (%) | Wiki Token Cov (%) | Aggregate F1 (%) | `.aff` Size | `.dic` Size | Total Size |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Turkspell (Universal)** | 92.53 | 88.68 | 88.03 | 83.07 | 1.23 MB | 8.11 MB | **9.34 MB** |
@@ -293,13 +300,46 @@ All 8 evaluated engines (`Turkspell (Universal / TDK / DD)`, `harunzafer`, `seli
 
 ---
 
+## Third-Party Dictionaries & Upstream Licenses
+
+Third-party competitor dictionaries are linked rather than redistributed in this repository. Use `python tools/fetch_dictionaries.py` to download them directly from upstream:
+
+| Dictionary Key | Upstream Repository | License | Notes |
+|---|---|---|---|
+| `harunzafer` | [harunzafer/hunspell-tr](https://github.com/harunzafer/hunspell-tr) | **MIT** | Prebuilt `.aff`/`.dic` mirrored via [wooorm/dictionaries](https://github.com/wooorm/dictionaries/tree/main/dictionaries/tr) |
+| `selimsum` | [selimsum/hunspell-tr-moz](https://github.com/selimsum/hunspell-tr-moz) | **MPL-2.0** | Mozilla-derived Turkish Hunspell dictionary |
+| `tdd-ai` | [tdd-ai/hunspell-tr](https://github.com/tdd-ai/hunspell-tr) | **MPL-2.0** | Turkish Data Depository Hunspell dictionary |
+| `vdemir` | [vdemir/hunspell-tr](https://github.com/vdemir/hunspell-tr) | **CC BY-NC-ND 4.0** | Non-commercial / no-derivatives license upstream |
+
+---
+
+## Corpora Provenance, Copyright & Licensing
+
+Only openly redistributable text is committed in `data/corpora/`. Two larger corpora used during local evaluation (`magazine_corpus.txt` and `news_corpus.txt`) are **excluded from this public repository** (and listed in `.gitignore`) due to copyright restrictions:
+
+- **`wiki_corpus.txt` (Included — CC BY-SA 4.0):**
+  - **How it was obtained:** 174,414 tokens compiled from 50 Turkish Wikipedia articles fetched via the Wikimedia API (`https://tr.wikipedia.org/w/api.php`) using [`tools/build_extended_corpora.py`](tools/build_extended_corpora.py).
+  - **License:** Licensed under **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)** (not MIT), with attribution to Turkish Wikipedia contributors (`https://tr.wikipedia.org`).
+
+- **`magazine_corpus.txt` (Excluded — Publisher Copyright):**
+  - **How it was obtained:** 1,765,168 tokens extracted locally from published Turkish popular science, culture, and essay magazine issues.
+  - **Why it is not included:** The source articles remain under their original publishers' copyright and cannot be redistributed publicly.
+  - **Local use:** `CorpusCoverageSuite` automatically detects `data/corpora/magazine_corpus.txt` if you place your own local UTF-8 text corpus at that path.
+
+- **`news_corpus.txt` (Excluded — Unlicensed / Publisher Copyright):**
+  - **How it was obtained:** 173,567 tokens streamed from the academic [`batubayk/TR-News`](https://huggingface.co/datasets/batubayk/TR-News) dataset (Baykara & Güngör, 2022) via [`tools/build_extended_corpora.py`](tools/build_extended_corpora.py).
+  - **Why it is not included:** Upstream `TR-News` does not declare an open redistribution license and consists of full-text newspaper articles owned by their respective publishers.
+  - **Local use:** Researchers can generate `data/corpora/news_corpus.txt` locally on demand (gitignored) by running `python tools/build_extended_corpora.py`.
+
+---
+
 ## Dataset Regeneration (`tools/`)
 
-All datasets under `data/active/` and `data/corpora/` are pre-built and versioned with SHA-256 verification manifests (`data/active/v2/manifest.json`, `data/active/v3/manifest.json`).
+All active benchmark CSVs under `data/active/` and `data/corpora/wiki_corpus.txt` are pre-built, and the V2/V3 datasets are versioned with SHA-256 verification manifests (`data/active/v2/manifest.json`, `data/active/v3/manifest.json`).
 
 If you wish to regenerate datasets deterministically from scratch:
 - Datasets that require only local Python code (`build_proper_nouns_dataset.py`, `build_abbreviations_dataset.py`) run standalone.
-- Extended corpora (`build_extended_corpora.py`) stream public datasets from Hugging Face (`TR-News`) and Wikimedia APIs.
+- `build_extended_corpora.py` builds `wiki_corpus.txt` from Wikimedia APIs and optionally generates `news_corpus.txt` locally from Hugging Face (`batubayk/TR-News`).
 - Authority-backed dataset compilers (`build_turkspell_v3.py`, `build_turkspell_v2.py`, `build_circumflex_benchmarks.py`) read authority wordlists from `TURKSPELL_REPO/raw_data/`.
 
 ---
@@ -316,4 +356,4 @@ python -m pytest -v
 
 ## License
 
-Released under the [MIT License](LICENSE). Copyright (c) 2026 Selim Şumlu.
+Code and benchmark datasets created for this repository are released under the [MIT License](LICENSE) (Copyright (c) 2026 Selim Şumlu). `data/corpora/wiki_corpus.txt` is separately licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with attribution to Turkish Wikipedia contributors.

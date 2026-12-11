@@ -173,18 +173,22 @@ def test_multi_domain_corpus_suite():
     suite = CorpusCoverageSuite()
     assert suite.name == "corpus"
     corpora = suite.get_corpora()
-    assert "magazine" in corpora
-    assert "news" in corpora
     assert "wiki" in corpora
 
-    # Test token loading from news and wiki
-    news_tokens = suite.load_tokens("news", limit=200)
-    assert len(news_tokens) > 0
-    assert sum(news_tokens.values()) > 0
-
+    # Test token loading from bundled Wikipedia corpus
     wiki_tokens = suite.load_tokens("wiki", limit=200)
     assert len(wiki_tokens) > 0
     assert sum(wiki_tokens.values()) > 0
+
+    # Optional local corpora are tested only if present
+    for opt_key in ("magazine", "news"):
+        if opt_key in corpora:
+            opt_tokens = suite.load_tokens(opt_key, limit=200)
+            assert len(opt_tokens) > 0
+            assert sum(opt_tokens.values()) > 0
+        else:
+            with pytest.raises(FileNotFoundError, match="copyright"):
+                suite.run({"dummy": "dummy"}, selected_corpus=opt_key)
 
 
 def test_proper_nouns_dataset_harmony_and_orthography():

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """Extended Multi-Domain Corpus Coverage & Speed Benchmark Suite.
 
-Evaluates vocabulary coverage, detection speed, and memory footprint
-across multiple real-world Turkish domains:
-1. Magazine Corpus (Cultural, literary, journal Turkish - 1.76M tokens)
-2. News Corpus (Contemporary news media, economy, politics - Mukayese trnews-64)
-3. Wikipedia Corpus (Academic, encyclopedic, science, history - Mukayese trwiki-67)
+Evaluates vocabulary coverage, detection speed, and memory footprint across
+real-world Turkish text domains:
+1. Wikipedia Corpus (Academic, encyclopedic, science, history - bundled CC BY-SA 4.0)
+2. News Corpus (Optional local corpus from TR-News; excluded from repo due to copyright)
+3. Magazine Corpus (Optional local corpus; excluded from repo due to copyright)
 """
 import os
 import re
@@ -46,7 +46,7 @@ def get_dict_file_size_mb(dict_base: str) -> float:
 class CorpusCoverageSuite:
     name = "corpus"
     display_name = "Corpus Coverage & Speed (Multi-Domain)"
-    description = "Vocabulary coverage across Magazine, News (trnews), and Wikipedia (trwiki) corpora"
+    description = "Vocabulary coverage across bundled Wikipedia (trwiki) and optional local News/Magazine corpora"
 
     def __init__(self):
         self._tokens_cache = {}
@@ -62,7 +62,7 @@ class CorpusCoverageSuite:
             corpora["wiki"] = ("Wikipedia Corpus (Academic & Science - trwiki)", DATASETS["wiki_corpus"])
         return corpora
 
-    def load_tokens(self, corpus_key: str = "magazine", limit: Optional[int] = None) -> Counter:
+    def load_tokens(self, corpus_key: str = "wiki", limit: Optional[int] = None) -> Counter:
         cache_key = (corpus_key, limit)
         if cache_key in self._tokens_cache:
             return self._tokens_cache[cache_key]
@@ -96,6 +96,23 @@ class CorpusCoverageSuite:
         corpora = self.get_corpora()
         if not corpora:
             raise FileNotFoundError("No corpus files found in data/corpora directory.")
+
+        if selected_corpus and selected_corpus != "all" and selected_corpus not in corpora:
+            if selected_corpus == "news":
+                raise FileNotFoundError(
+                    "News corpus (data/corpora/news_corpus.txt) is excluded from this repository "
+                    "due to copyright. Generate it locally with 'python tools/build_extended_corpora.py' "
+                    "or run with '--corpus wiki'."
+                )
+            if selected_corpus == "magazine":
+                raise FileNotFoundError(
+                    "Magazine corpus (data/corpora/magazine_corpus.txt) is excluded from this repository "
+                    "due to copyright. Place a local UTF-8 text corpus at data/corpora/magazine_corpus.txt "
+                    "or run with '--corpus wiki'."
+                )
+            raise FileNotFoundError(
+                f"Corpus '{selected_corpus}' is not available. Available: {list(corpora.keys())}"
+            )
 
         target_keys = [selected_corpus] if (selected_corpus and selected_corpus in corpora) else list(corpora.keys())
         results = {}

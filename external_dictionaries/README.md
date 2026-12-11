@@ -1,20 +1,35 @@
-# Bundled Baseline Hunspell Dictionaries
+# Third-Party Baseline Hunspell Dictionaries
 
-This directory contains four open-source Turkish Hunspell dictionary baselines tracked in the repository so anyone can run comparative benchmarks immediately after cloning:
+Third-party Hunspell dictionary binaries are **not** committed to this repository so each upstream project retains its own repository, versioning, and license boundaries.
 
-| Folder | Dictionary | Description |
-|---|---|---|
-| `harunzafer/` | `harunzafer` (`tr_TR.aff` / `tr_TR.dic`) | Classic Turkish Hunspell dictionary |
-| `selimsum/` | `selimsum/hunspell-tr-moz` (`tr.aff` / `tr.dic`) | Mozilla-derived Turkish Hunspell dictionary with static affix tables |
-| `tdd-ai/` | `tdd-ai` (`tr_TR.aff` / `tr_TR.dic`) | Large surface-form Turkish Hunspell dictionary |
-| `vdemir/` | `vdemir` (`tr_TR.aff` / `tr_TR.dic`) | Lightweight Turkish Hunspell dictionary |
+## Supported Baseline Dictionaries
+
+| Key | Upstream Repository | License | Description |
+|---|---|---|---|
+| `harunzafer` | [harunzafer/hunspell-tr](https://github.com/harunzafer/hunspell-tr) | **MIT** | Classic Turkish Hunspell dictionary (prebuilt `.aff`/`.dic` mirrored via [wooorm/dictionaries](https://github.com/wooorm/dictionaries/tree/main/dictionaries/tr)) |
+| `selimsum` | [selimsum/hunspell-tr-moz](https://github.com/selimsum/hunspell-tr-moz) | **MPL-2.0** | Mozilla-derived Turkish Hunspell dictionary |
+| `tdd-ai` | [tdd-ai/hunspell-tr](https://github.com/tdd-ai/hunspell-tr) | **MPL-2.0** | Turkish Data Depository Hunspell dictionary |
+| `vdemir` | [vdemir/hunspell-tr](https://github.com/vdemir/hunspell-tr) | **CC BY-NC-ND 4.0** | Wordlist-based Turkish Hunspell dictionary (non-commercial / no-derivatives upstream) |
+
+## Downloading Baselines On Demand
+
+Use [`tools/fetch_dictionaries.py`](../tools/fetch_dictionaries.py) to fetch any or all baselines (along with each upstream `LICENSE` file) into this gitignored directory:
+
+```bash
+# List available baselines and licenses
+python tools/fetch_dictionaries.py --list
+
+# Download all baseline dictionaries
+python tools/fetch_dictionaries.py
+
+# Download a single baseline (e.g., tdd-ai)
+python tools/fetch_dictionaries.py tdd-ai
+```
 
 ## Benchmarking Your Own Dictionary
 
-You do not need to copy files into this folder to benchmark your own dictionary—pass a `.dic` file or folder directly via `--dict`:
+You do not need to place files inside this folder to benchmark your own dictionary—pass any `.dic` file or folder directly via `--dict`:
 
 ```bash
 python run.py --suite v3 --dict /path/to/your/tr.dic
 ```
-
-Alternatively, placing a subfolder containing `<name>.aff` and `<name>.dic` inside `external_dictionaries/` will automatically register it under `--dict competitors` and `--dict all`.

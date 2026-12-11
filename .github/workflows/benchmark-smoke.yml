@@ -36,17 +36,23 @@ jobs:
       - name: Install test dependencies
         run: python -m pip install pytest
 
-      - name: Run unit tests (standalone, without turkspell repo)
+      - name: Run unit tests (standalone, bare checkout)
         run: python -m pytest -v
 
-      - name: Benchmark smoke (v3 Flagship - bundled baseline tdd-ai, 50 rows)
+      - name: Fetch baseline dictionary (tdd-ai)
+        run: python tools/fetch_dictionaries.py tdd-ai
+
+      - name: Benchmark smoke (v3 Flagship - tdd-ai, 50 rows)
         run: python run.py --suite v3 --limit 50 --dict tdd-ai --non-interactive
 
-      - name: Benchmark smoke (Proper Nouns - bundled baseline tdd-ai, 20 rows)
+      - name: Benchmark smoke (Proper Nouns - tdd-ai, 20 rows)
         run: python run.py --suite proper_nouns --limit 20 --dict tdd-ai --non-interactive
 
-      - name: Benchmark smoke (Abbreviations - bundled baseline tdd-ai, 20 rows)
+      - name: Benchmark smoke (Abbreviations - tdd-ai, 20 rows)
         run: python run.py --suite abbreviations --limit 20 --dict tdd-ai --non-interactive
+
+      - name: Benchmark smoke (Corpus Wikipedia - tdd-ai, 200 lines)
+        run: python run.py --suite corpus --corpus wiki --limit 200 --dict tdd-ai --non-interactive
 
       - name: Checkout turkspell dictionary repository (optional)
         uses: actions/checkout@v4

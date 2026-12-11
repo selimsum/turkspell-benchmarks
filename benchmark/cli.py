@@ -37,7 +37,8 @@ _TURKSPELL_MISSING_HINT = (
     "To benchmark Turkspell, either:\n"
     "  1. Clone it alongside this repo: git clone https://github.com/selimsum/turkspell.git ../turkspell\n"
     "  2. Set TURKSPELL_REPO=/path/to/turkspell or pass --turkspell-repo /path/to/turkspell\n"
-    "Or run against bundled baselines / a custom dictionary:\n"
+    "Or download baseline competitor dictionaries / pass a custom dictionary:\n"
+    "  python tools/fetch_dictionaries.py\n"
     "  python run.py --suite v3 --dict competitors\n"
     "  python run.py --suite v3 --dict /path/to/tr.dic"
 )
@@ -54,7 +55,7 @@ def prompt_dict_selection() -> str:
     print("=" * 65)
     print(f"  [1] Turkspell (Universal){ts_note}")
     print(f"  [2] All Turkspell Profiles (TDK, Dil Derneği, Universal){ts_note}")
-    print("  [3] Bundled Competitor Engines (harunzafer, selimsum, tdd-ai, vdemir, WinSpell)")
+    print("  [3] Competitor Engines (external_dictionaries/ or WinSpell)")
     print("  [4] Complete Comparison (All available dictionaries)")
     print("  [5] Custom Hunspell dictionary path (.dic file or directory)")
     print("-" * 65)
@@ -98,7 +99,7 @@ def prompt_suite_selection() -> str:
     print("  [5] Circumflex (Şapka / TDK vs Dil Derneği Standard)")
     print("  [6] Proper Nouns & Apostrophe Inflection (NER-based)")
     print("  [7] Abbreviations & Sentence Boundaries (trseg-41 & TDK)")
-    print("  [8] Multi-Domain Corpus Coverage & Speed (Magazine, News, Wiki)")
+    print("  [8] Multi-Domain Corpus Coverage & Speed (Wikipedia + optional local corpora)")
     print("  [9] Gold V4 (Official Synthetic Suite)")
     print("  [10] All Benchmark Suites")
     print("-" * 65)
@@ -134,7 +135,7 @@ def resolve_dictionaries(dict_arg: Optional[str], interactive: bool = True) -> D
             dict_arg = "turkspell"
         else:
             print(
-                "Note: Local TURKSPELL_REPO not found; falling back to bundled competitor baselines."
+                "Note: Local TURKSPELL_REPO not found; falling back to competitor engines."
             )
             dict_arg = "competitors"
 
@@ -166,9 +167,21 @@ def resolve_dictionaries(dict_arg: Optional[str], interactive: bool = True) -> D
         return turkspell_all
 
     elif mode in ("competitors", "ext", "external"):
+        if not competitors:
+            raise ValueError(
+                "No competitor dictionaries found in external_dictionaries/. "
+                "Fetch baseline dictionaries with 'python tools/fetch_dictionaries.py' "
+                "or pass a custom dictionary path via '--dict /path/to/tr.dic'."
+            )
         return competitors
 
     elif mode in ("all", "*"):
+        if not available_all:
+            raise ValueError(
+                "No dictionaries found. Fetch baseline dictionaries with "
+                "'python tools/fetch_dictionaries.py', set TURKSPELL_REPO, "
+                "or pass '--dict /path/to/tr.dic'."
+            )
         return available_all
 
     else:
@@ -208,7 +221,7 @@ def build_parser() -> argparse.ArgumentParser:
   python run.py --suite v3 --dict competitors --limit 50  # Smoke test bundled baselines
   python run.py --suite v3 --dict /path/to/tr.dic      # Benchmark a custom Hunspell dictionary
   python run.py --suite all --dict all --non-interactive  # Run complete comparison leaderboard
-  python run.py --suite corpus --corpus magazine       # Test vocabulary coverage on magazine corpus
+  python run.py --suite corpus --corpus wiki           # Test vocabulary coverage on Wikipedia corpus
 """,
     )
 
@@ -273,7 +286,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=str,
         default=None,
         choices=["magazine", "news", "wiki", "all"],
-        help="Target domain corpus for corpus coverage benchmark (magazine, news, wiki, all)",
+        help="Target domain corpus for corpus coverage benchmark (wiki [bundled], news [local], magazine [local], all)",
     )
 
     return parser

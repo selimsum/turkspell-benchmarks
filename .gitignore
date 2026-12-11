@@ -13,6 +13,13 @@ venv/
 .DS_Store
 Thumbs.db
 
+# Optional local corpora (excluded from public repo due to copyright)
+data/corpora/magazine_corpus.txt
+data/corpora/news_corpus.txt
+
+# Downloaded third-party dictionaries (fetch via tools/fetch_dictionaries.py)
+external_dictionaries/*/
+
 # Local results and drops reports (regenerable)
 results/*.json
 results/*.txt
